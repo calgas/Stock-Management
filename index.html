@@ -1147,6 +1147,7 @@
   .app-switch button.is-active { background: var(--accent, #b4652f); color: #fff; }
   .perm-grid { display: grid; gap: 4px; margin-top: 6px; }
   .perm-group-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); margin: 10px 0 2px; }
+  .perm-group-note { font-size: 12px; color: var(--ink-faint); margin: 0 0 4px; }
   .perm-row { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
   .perm-row input[type="checkbox"] { width: 17px; height: 17px; flex: none; }
   .perm-row label { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 600; color: var(--ink); margin: 0; text-transform: none; letter-spacing: 0; }
@@ -1935,6 +1936,54 @@
 @keyframes apShake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
 @media (prefers-reduced-motion: reduce) { .ap-overlay *, .ap-strip, .ap-strip *, .ap-shake { animation: none !important; } }
   /* APP-PROMPTS-CSS:END */
+  /* CALGAS-APPS-CSS:BEGIN */
+/* ---------- CALGAS Apps (shared by every app; follows the app's light or dark theme) ---------- */
+.ca-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.ca-card { --ca: #55606c; position: relative; display: flex; flex-direction: column; gap: 10px; padding: 16px 16px 14px; border-radius: 14px;
+  border: 1px solid color-mix(in srgb, currentColor 13%, transparent); background: color-mix(in srgb, var(--ca) 5%, transparent);
+  color: inherit; text-decoration: none; overflow: hidden; transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+.ca-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--ca); }
+a.ca-card:hover { border-color: color-mix(in srgb, var(--ca) 55%, transparent); transform: translateY(-2px); box-shadow: 0 8px 22px -14px color-mix(in srgb, var(--ca) 70%, transparent); }
+a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
+.ca-card.is-here { border-style: dashed; }
+.ca-top { display: flex; align-items: center; gap: 12px; }
+.ca-icon { flex: none; width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; color: #fff; box-shadow: inset 0 -2px 0 rgba(0,0,0,.14); }
+.ca-icon svg { width: 22px; height: 22px; }
+.ca-head { min-width: 0; }
+.ca-name { font-weight: 700; font-size: 15px; line-height: 1.25; }
+.ca-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.ca-tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; color: var(--ca); background: color-mix(in srgb, var(--ca) 14%, transparent); }
+.ca-beta { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #8a5a00; background: #ffe7a8; border: 1px solid #f2c75c; }
+.ca-desc { margin: 0; font-size: 13px; line-height: 1.5; opacity: .78; flex: 1; }
+.ca-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+.ca-sign { opacity: .62; }
+.ca-open { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--ca); }
+.ca-open.is-here { opacity: .55; color: inherit; }
+.ca-note { margin: 14px 0 0; font-size: 12.5px; opacity: .6; }
+[data-theme="dark"] .ca-beta { color: #ffd77a; background: rgba(255, 196, 61, .14); border-color: rgba(255, 196, 61, .4); }
+[data-theme="dark"] .ca-tag { color: color-mix(in srgb, var(--ca) 55%, #fff); background: color-mix(in srgb, var(--ca) 24%, transparent); }
+[data-theme="dark"] .ca-open:not(.is-here) { color: color-mix(in srgb, var(--ca) 55%, #fff); }
+@media (prefers-reduced-motion: reduce) { .ca-card { transition: none; } a.ca-card:hover { transform: none; } }
+@media (max-width: 520px) { .ca-grid { grid-template-columns: 1fr; } }
+/* ---------- Files on feedback and bug reports (shared/calgas-files.js) ---------- */
+.cf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 2px; }
+.cf-add { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 10px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  color: inherit; background: color-mix(in srgb, currentColor 6%, transparent); border: 1px dashed color-mix(in srgb, currentColor 35%, transparent); }
+.cf-add:hover:not(:disabled) { background: color-mix(in srgb, currentColor 10%, transparent); }
+.cf-add:disabled { opacity: .45; cursor: default; }
+.cf-hint { font-size: 12px; opacity: .6; }
+.cf-list { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+.cf-list:empty { display: none; }
+.cf-item { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 6px; border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 14%, transparent); max-width: 100%; }
+.cf-item img, .cf-doc { width: 40px; height: 40px; border-radius: 7px; object-fit: cover; flex: none; }
+.cf-doc { display: grid; place-items: center; font-size: 10px; font-weight: 800; background: color-mix(in srgb, currentColor 10%, transparent); }
+.cf-name { display: flex; flex-direction: column; min-width: 0; font-size: 13px; font-weight: 600; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cf-name small { font-weight: 400; opacity: .6; font-size: 11.5px; }
+.cf-x { width: 28px; height: 28px; flex: none; border: 0; border-radius: 8px; background: transparent; color: inherit; font-size: 18px; line-height: 1; cursor: pointer; opacity: .65; }
+.cf-x:hover { opacity: 1; background: color-mix(in srgb, currentColor 10%, transparent); }
+.cf-err { flex-basis: 100%; font-size: 12.5px; color: #c2410c; }
+.cf-err:empty { display: none; }
+  /* CALGAS-APPS-CSS:END */
 </style>
 </head>
 <body>
@@ -2052,8 +2101,8 @@
       <button type="button" class="nav-group-head" aria-expanded="true"><svg class="nav-icon" width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 3.5h10M3 8h10M3 12.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M11.5 11l1.3 1.3 2.2-2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">Tools</span><svg class="nav-caret" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="nav-sub">
       <a href="#" class="nav-link nav-sub-link" data-page="count" data-perm="stock.count"><span class="nav-dot" aria-hidden="true"></span><span class="label">Stock count</span><span class="nav-abbr" aria-hidden="true">CNT</span></a>
-      <a href="#" class="nav-link nav-sub-link" data-page="reorder"><span class="nav-dot" aria-hidden="true"></span><span class="label">Reorder list</span><span class="nav-abbr" aria-hidden="true">ORD</span></a>
-      <a href="#" class="nav-link nav-sub-link" data-page="costs" data-perm="stock.cost.view,items"><span class="nav-dot" aria-hidden="true"></span><span class="label">Standard costs</span><span class="nav-abbr" aria-hidden="true">&#8377;</span></a>
+      <a href="#" class="nav-link nav-sub-link" data-page="reorder" data-perm="stock.tool.reorder"><span class="nav-dot" aria-hidden="true"></span><span class="label">Reorder list</span><span class="nav-abbr" aria-hidden="true">ORD</span></a>
+      <a href="#" class="nav-link nav-sub-link" data-page="costs" data-perm="stock.tool.costs,stock.cost.view,items"><span class="nav-dot" aria-hidden="true"></span><span class="label">Standard costs</span><span class="nav-abbr" aria-hidden="true">&#8377;</span></a>
       <a href="#" class="nav-link nav-sub-link hidden" data-page="partcodes" data-perm="partcodes"><span class="nav-dot" aria-hidden="true"></span><span class="label">Part codes</span><span class="nav-abbr" aria-hidden="true">PC</span></a>
       </div>
     </div>
@@ -2069,8 +2118,8 @@
       <button type="button" class="nav-group-head" aria-expanded="true"><svg class="nav-icon" width="18" height="18" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1.3" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" rx="1.3" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" rx="1.3" stroke="currentColor" stroke-width="1.5"/><circle cx="11.5" cy="11.5" r="2.6" stroke="currentColor" stroke-width="1.5"/></svg><span class="label">More</span><svg class="nav-caret" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="nav-sub">
       <a href="#" class="nav-link nav-sub-link nav-phone-only" data-page="count" data-perm="stock.count"><span class="nav-dot" aria-hidden="true"></span><span class="label">Stock count</span><span class="nav-abbr" aria-hidden="true">CNT</span></a>
-      <a href="#" class="nav-link nav-sub-link nav-phone-only" data-page="reorder"><span class="nav-dot" aria-hidden="true"></span><span class="label">Reorder list</span><span class="nav-abbr" aria-hidden="true">ORD</span></a>
-      <a href="#" class="nav-link nav-sub-link nav-phone-only" data-page="costs" data-perm="stock.cost.view,items"><span class="nav-dot" aria-hidden="true"></span><span class="label">Standard costs</span><span class="nav-abbr" aria-hidden="true">&#8377;</span></a>
+      <a href="#" class="nav-link nav-sub-link nav-phone-only" data-page="reorder" data-perm="stock.tool.reorder"><span class="nav-dot" aria-hidden="true"></span><span class="label">Reorder list</span><span class="nav-abbr" aria-hidden="true">ORD</span></a>
+      <a href="#" class="nav-link nav-sub-link nav-phone-only" data-page="costs" data-perm="stock.tool.costs,stock.cost.view,items"><span class="nav-dot" aria-hidden="true"></span><span class="label">Standard costs</span><span class="nav-abbr" aria-hidden="true">&#8377;</span></a>
       <a href="#" class="nav-link nav-sub-link nav-phone-only" data-page="dropdowns" data-perm="stock.dropdowns"><span class="nav-dot" aria-hidden="true"></span><span class="label">Dropdowns</span><span class="nav-abbr" aria-hidden="true">DD</span></a>
       <a href="#" class="nav-link nav-sub-link nav-phone-only hidden" data-page="partcodes" data-perm="partcodes"><span class="nav-dot" aria-hidden="true"></span><span class="label">Part codes</span><span class="nav-abbr" aria-hidden="true">PC</span></a>
       <a href="#" class="nav-link nav-sub-link" data-page="apps"><span class="nav-dot" aria-hidden="true"></span><span class="label">Apps</span><span class="nav-abbr" aria-hidden="true">APP</span></a>
@@ -2499,7 +2548,7 @@
 
     <section class="page page-doc hidden" id="page-apps">
       <div class="page-head"><h2>Apps</h2><p>The other CALGAS apps. Each one opens in a new tab.</p></div>
-      <div class="page-doc-body"><div class="app-gallery" id="appGallery"></div></div>
+      <div class="page-doc-body"><div id="appGallery"></div></div>
     </section>
 
     <section class="page page-doc hidden" id="page-about">
@@ -2554,6 +2603,7 @@
           <form id="feedbackForm" novalidate>
             <div class="field"><label for="fbSubject">Subject <span style="text-transform:none;letter-spacing:0;font-weight:500">(optional)</span></label><input type="text" id="fbSubject" maxlength="120" autocomplete="off"></div>
             <div class="field"><label for="fbMessage" id="fbMessageLabel">Your message</label><textarea id="fbMessage" maxlength="4000" rows="7"></textarea><div class="hint" id="fbHint"></div></div>
+            <div class="field"><label>Screenshots or files <span style="text-transform:none;letter-spacing:0;font-weight:500">(optional)</span></label><div id="fbFiles"></div></div>
             <p class="fb-meta" id="fbMeta"></p>
             <div class="form-error" id="fbError"></div>
             <div class="modal-actions"><button type="submit" class="btn-primary btn-compact" id="fbSendBtn">Send</button></div>
@@ -2899,7 +2949,7 @@
 /* =========================================================================
    CONFIG & PWA SETUP
    ========================================================================= */
-const APP_VERSION = '3.37.0';
+const APP_VERSION = '3.38.0';
 const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbzs_aW0G-NvVvs-_Yk41d4esq1lkKVBTzQEQTrbbIKe7kQfoYdXD3cuhd6Wt2UQ6MU0/exec';
 const COMPANY_NAME = 'CALGAS CAPACITORS';
 const COMPANY_LOGO_ICON_URL = './logo/icon-192.png';
@@ -2909,7 +2959,7 @@ const PAGE_SIZE = 50;
 const ALERT_CARD_LIMIT = 30;
 const API_TIMEOUT_MS = 30000;
 // A file is far bigger than an entry, and a phone may be on a weak signal.
-const ACTION_TIMEOUT_MS = { uploadAttachment: 180000, getAttachmentFile: 120000, postStockCount: 120000, sendReorderList: 90000, getArchivedLedger: 60000, saveDropdownList: 60000 };
+const ACTION_TIMEOUT_MS = { sendFeedback: 120000, uploadAttachment: 180000, getAttachmentFile: 120000, postStockCount: 120000, sendReorderList: 90000, getArchivedLedger: 60000, saveDropdownList: 60000 };
 const REDUCE_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const _scriptCache = {};
@@ -3238,6 +3288,153 @@ AppPrompts.init({
   isBusy: function () { return !!document.querySelector('.modal-backdrop[data-form="1"]:not(.hidden)'); }
 });
 /* APP-PROMPTS-JS:END */
+/* CALGAS-APPS-JS:BEGIN */
+/* ---------- CALGAS Apps (4 Dec 2026) ----------
+   One list of the CALGAS apps for every app's Apps page. The list lives in
+   shared/apps.json (apps-backend); each build carries a copy, so the page
+   works offline, and the live copy on the Stock Management site
+   (calgas.github.io/Stock-Management/apps.json) is read when online, so a
+   new app or a changed address shows everywhere without a new build. */
+var CalgasApps = (function () {
+  var LIVE = 'https://calgas.github.io/Stock-Management/apps.json';
+  var KEY = 'calgas_apps_v1';
+  var BUILT = /*APPS_JSON*/{"updated": "2026-12-04", "apps": [{"id": "stock", "name": "Stock Management", "category": "Stock", "color": "#B4602A", "url": "https://calgas.github.io/Stock-Management/", "signin": "calgas", "desc": "RM, FG and Trade stock, indents, every movement in the ledger, and balances that add up.", "icon": "<path d=\"M12 3 20.5 7.5v9L12 21l-8.5-4.5v-9L12 3Z\"/><path d=\"M3.8 7.7 12 12l8.2-4.3M12 12v9\"/>"}, {"id": "orders", "name": "Orders & Dispatch", "category": "Orders", "color": "#3A64A8", "url": "https://calgas.github.io/Orders-Dispatch/", "signin": "calgas", "desc": "Customer orders, the batches made for them, finished batches into stores, and dispatches with a printable delivery note.", "icon": "<path d=\"M3 6h11v10H3zM14 9h4l3 3v4h-7\"/><circle cx=\"7\" cy=\"17.5\" r=\"1.8\"/><circle cx=\"17\" cy=\"17.5\" r=\"1.8\"/>"}, {"id": "bct", "name": "Batch Card Tracker", "category": "Production", "color": "#2E8562", "url": "https://calgas.github.io/Batch-Card-Tracker/", "signin": "calgas", "desc": "The batch card for every capacitor batch, stage by stage from winding to final QA, with PQA sign-off.", "icon": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18M8 15h3\"/>"}, {"id": "tasks", "name": "Calgas Tasks", "category": "Tasks", "color": "#B04A66", "url": "https://calgas.github.io/Tasks/", "signin": "tasks", "desc": "Tasks with who does them and who follows up, tracked until they are closed.", "icon": "<path d=\"M9 6h11M9 12h11M9 18h11\"/><path d=\"M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17\"/>"}, {"id": "workforce", "name": "CALGAS Workforce", "category": "HR", "color": "#7653A8", "url": "https://calgas.github.io/Workforce/", "signin": "workforce", "desc": "Attendance, leave, payslips and HR for the factory team.", "icon": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5\"/><path d=\"M16 4.5a3.2 3.2 0 0 1 0 6.4M18 14.8c1.9.7 3 2.5 3 5.2\"/>"}, {"id": "caphub", "name": "CapHub", "category": "Engineering", "color": "#17818C", "url": "https://calgas.github.io/CapHub/", "signin": "pin", "beta": true, "badge": "Beta testing", "desc": "Capacitor design: winding, potting, zinc spray and discharge, with a 3D view of each design before production.", "icon": "<path d=\"M9 3v18M15 3v18\"/><path d=\"M3 12h6M15 12h6\"/>"}, {"id": "website", "name": "calgascapacitors.com", "category": "Website", "color": "#55606C", "url": "https://calgascapacitors.com/", "signin": "", "desc": "The company website: products, applications and contact details.", "icon": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/>"}]}/*END_APPS_JSON*/;
+  var SIGNIN = { calgas: 'CALGAS sign-in', tasks: 'Own sign-in', workforce: 'Own sign-in', pin: 'Shop-floor PIN', '': 'Public website' };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function good(d) { return d && Array.isArray(d.apps) && d.apps.length && d.apps.every(function (a) { return a && a.id && a.name && /^https:\/\//.test(a.url || ''); }); }
+  function list() {
+    try { var c = JSON.parse(localStorage.getItem(KEY) || 'null'); if (good(c)) return c.apps; } catch (e) {}
+    return BUILT.apps;
+  }
+  function byId(id) { return list().filter(function (a) { return a.id === id; })[0] || BUILT.apps.filter(function (a) { return a.id === id; })[0]; }
+  function refresh() {
+    // Only on the live site: the list is read from the same origin there.
+    if (typeof fetch !== 'function' || location.hostname !== 'calgas.github.io') return Promise.resolve(list());
+    return fetch(LIVE, { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (good(d)) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} } return list(); })
+      .catch(function () { return list(); });
+  }
+  function signinText(a, here) {
+    var cur = byId(here) || {};
+    if (a.id === here) return 'You are here';
+    if (a.signin && a.signin === cur.signin && a.signin !== 'pin') return 'Same sign-in';
+    return SIGNIN[a.signin || ''] || '';
+  }
+  function card(a, here) {
+    var me = a.id === here;
+    var top = '<div class="ca-top"><span class="ca-icon" style="background:' + esc(a.color) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (a.icon || '') + '</svg></span>' +
+      '<div class="ca-head"><div class="ca-name">' + esc(a.name) + '</div><div class="ca-tags"><span class="ca-tag">' + esc(a.category || '') + '</span>' +
+      (a.beta ? '<span class="ca-beta">' + esc(a.badge || 'Beta') + '</span>' : '') + '</div></div></div>' +
+      '<p class="ca-desc">' + esc(a.desc || '') + '</p>' +
+      '<div class="ca-foot"><span class="ca-sign">' + esc(signinText(a, here)) + '</span>' +
+      (me ? '<span class="ca-open is-here">Open now</span>' : '<span class="ca-open">Open <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>') + '</div>';
+    var style = ' style="--ca:' + esc(a.color) + '"';
+    return me ? '<div class="ca-card is-here"' + style + '>' + top + '</div>'
+              : '<a class="ca-card" href="' + esc(a.url) + '" target="_blank" rel="noopener"' + style + '>' + top + '</a>';
+  }
+  function html(here) {
+    return '<div class="ca-grid">' + list().map(function (a) { return card(a, here); }).join('') + '</div>' +
+      '<p class="ca-note">Each app opens in a new tab. The same list shows in every CALGAS app.</p>';
+  }
+  // Fills el now from what the device has, then again if the live list differs.
+  function mount(el, here) {
+    if (!el) return;
+    var before = html(here);
+    el.innerHTML = before;
+    refresh().then(function () { var now = html(here); if (now !== before && el.isConnected) el.innerHTML = now; });
+  }
+  return { list: list, byId: byId, refresh: refresh, html: html, mount: mount, LIVE: LIVE };
+})();
+
+/* ---------- Files on feedback and bug reports (4 Dec 2026) ----------
+   CalgasFiles.mount(el) puts an "Add a screenshot or file" picker in el and
+   returns { files() → Promise<[{ name, type, data }]>, clear(), count() }.
+   Up to 3 files, 8 MB in all; photos and screenshots are made smaller
+   (1600 px, JPEG) so they send quickly. A screenshot pasted into the page
+   (Ctrl+V) is added too. */
+var CalgasFiles = (function () {
+  var MAX = 3, MAX_BYTES = 8 * 1024 * 1024;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function size(n) { return n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB'; }
+  function readAsDataUrl(blob) { return new Promise(function (ok, bad) { var r = new FileReader(); r.onload = function () { ok(String(r.result)); }; r.onerror = bad; r.readAsDataURL(blob); }); }
+  // A photo or screenshot, at most 1600 px on its longer side, as JPEG.
+  function shrink(file) {
+    if (!/^image\/(png|jpe?g|webp|bmp|gif|heic|heif)$/i.test(file.type)) return Promise.resolve(null);
+    return new Promise(function (ok) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { ok(b && b.size < file.size ? b : null); }, 'image/jpeg', 0.82);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); ok(null); };
+      img.src = url;
+    });
+  }
+  function mount(el, opts) {
+    opts = opts || {};
+    var items = [];
+    el.innerHTML = '<div class="cf"><input type="file" multiple accept="image/*,.pdf,.txt,.csv,.log,.xlsx,.xls,.docx" hidden>' +
+      '<button type="button" class="cf-add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1 12.2 20.3a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>Add a screenshot or file</button>' +
+      '<span class="cf-hint">Up to 3, 8 MB in all. You can also paste a screenshot (Ctrl+V).</span><div class="cf-list"></div><div class="cf-err" role="alert"></div></div>';
+    var input = el.querySelector('input'), list = el.querySelector('.cf-list'), err = el.querySelector('.cf-err'), addBtn = el.querySelector('.cf-add');
+    function total() { return items.reduce(function (n, x) { return n + x.blob.size; }, 0); }
+    function draw() {
+      list.innerHTML = items.map(function (x, i) {
+        return '<div class="cf-item">' + (x.thumb ? '<img src="' + x.thumb + '" alt="">' : '<span class="cf-doc">' + esc((x.name.split('.').pop() || 'file').slice(0, 4).toUpperCase()) + '</span>') +
+          '<span class="cf-name">' + esc(x.name) + '<small>' + size(x.blob.size) + '</small></span><button type="button" class="cf-x" data-cf="' + i + '" aria-label="Remove ' + esc(x.name) + '">&times;</button></div>';
+      }).join('');
+      addBtn.disabled = items.length >= MAX;
+    }
+    function add(fileList) {
+      err.textContent = '';
+      var files = Array.prototype.slice.call(fileList || []);
+      return files.reduce(function (p, f) {
+        return p.then(function () {
+          if (items.length >= MAX) { err.textContent = 'Up to ' + MAX + ' files.'; return; }
+          return shrink(f).then(function (small) {
+            var blob = small || f, name = f.name || 'screenshot.png';
+            if (small) name = name.replace(/\.[^.]+$/, '') + '.jpg';
+            if (total() + blob.size > MAX_BYTES) { err.textContent = name + ' is too big: keep the files under 8 MB together.'; return; }
+            var it = { name: name, type: small ? 'image/jpeg' : (f.type || 'application/octet-stream'), blob: blob, thumb: /^image\//.test(f.type) ? URL.createObjectURL(blob) : '' };
+            items.push(it);
+          });
+        });
+      }, Promise.resolve()).then(draw);
+    }
+    addBtn.addEventListener('click', function () { input.click(); });
+    input.addEventListener('change', function () { add(input.files).then(function () { input.value = ''; }); });
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cf]'); if (!b) return;
+      var it = items.splice(Number(b.dataset.cf), 1)[0]; if (it && it.thumb) URL.revokeObjectURL(it.thumb);
+      err.textContent = ''; draw();
+    });
+    var onPaste = function (e) {
+      if (!el.isConnected) { document.removeEventListener('paste', onPaste); return; }
+      var fs = Array.prototype.slice.call((e.clipboardData && e.clipboardData.files) || []).filter(function (f) { return /^image\//.test(f.type); });
+      if (!fs.length) return;
+      e.preventDefault();
+      add(fs.map(function (f, i) { try { return new File([f], 'screenshot-' + (items.length + i + 1) + '.png', { type: f.type }); } catch (x) { return f; } }));
+    };
+    document.addEventListener('paste', onPaste);
+    draw();
+    return {
+      count: function () { return items.length; },
+      clear: function () { items.forEach(function (x) { if (x.thumb) URL.revokeObjectURL(x.thumb); }); items = []; err.textContent = ''; draw(); },
+      files: function () {
+        return Promise.all(items.map(function (x) {
+          return readAsDataUrl(x.blob).then(function (d) { return { name: x.name, type: x.type, data: d.slice(d.indexOf(',') + 1) }; });
+        }));
+      }
+    };
+  }
+  return { mount: mount };
+})();
+/* CALGAS-APPS-JS:END */
 
 const RM_CONFIG_UI = {
   key: 'rm', codeField: 'RM_Code', idField: 'ID_No.', nameField: 'RM_Name', categoryField: 'Category',
@@ -4290,6 +4487,14 @@ async function init() {
   setLoaderProgress(100, 'Ready');
   await hideInitialLoader();
   document.getElementById('appShell').classList.add('hidden');
+  // The welcome mail's button (3.38.0): ?setpw=<username> opens "Enter your
+  // code" with the username filled in, so a new person sets a password at once.
+  const setpw = new URLSearchParams(location.search).get('setpw');
+  if (setpw && !startupMessage) {
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+    showResetScreen(setpw.slice(0, 80), false);
+    return;
+  }
   document.getElementById('loginScreen').classList.remove('hidden');
   const errEl = document.getElementById('loginError');
   if (startupMessage) errEl.textContent = startupMessage;
@@ -8887,7 +9092,8 @@ function renderPermGrid(container, values, baseline, options) {
   });
 
   container.innerHTML = groups.map(function (g) {
-    return '<div class="perm-group-title">' + escapeHtml(g.name) + '</div>' + g.items.map(function (p) {
+    return '<div class="perm-group-title">' + escapeHtml(g.name) + '</div>' +
+      (g.name === 'Tools' ? '<div class="perm-group-note">Off for everyone until an Admin turns it on. Admins always have them.</div>' : '') + g.items.map(function (p) {
       const on = !!values[p.key];
       const base = baseline ? !!baseline[p.key] : on;
       const differs = baseline && on !== base;
@@ -9255,14 +9461,20 @@ function permOk(spec) {
     if (p === 'items') return STOCK_KINDS.some(function (k) { return can(uiConfig(k).itemsPerm); });
     if (p === 'indents') return canIndents();
     // Part codes (3.36.0): any of the three ticks opens the page.
-    if (p === 'partcodes') return ['stock.partcodes', 'stock.partcodes.fg', 'stock.partcodes.trade'].some(function (k) { return can(k); });
+    // 3.38.0: or just the Part codes tool, to look things up.
+    if (p === 'partcodes') return ['stock.tool.partcodes', 'stock.partcodes', 'stock.partcodes.fg', 'stock.partcodes.trade'].some(function (k) { return can(k); });
     return can(p);
   });
 }
 function syncPermLinks() {
   document.querySelectorAll('[data-perm]').forEach(function (el) { el.classList.toggle('hidden', !permOk(el.dataset.perm)); });
+  // A group with nothing in it for this person (Tools, 3.38.0) isn't shown.
+  document.querySelectorAll('.nav-group').forEach(function (g) {
+    const links = Array.from(g.querySelectorAll('.nav-sub > .nav-link:not(.nav-phone-only)'));
+    if (links.length) g.classList.toggle('hidden', links.every(function (a) { return a.classList.contains('hidden'); }));
+  });
 }
-const PAGE_PERMS = { count: 'stock.count', costs: 'stock.cost.view,items', dropdowns: 'stock.dropdowns', indents: 'indents', partcodes: 'partcodes' };
+const PAGE_PERMS = { count: 'stock.count', reorder: 'stock.tool.reorder', costs: 'stock.tool.costs,stock.cost.view,items', dropdowns: 'stock.dropdowns', indents: 'indents', partcodes: 'partcodes' };
 
 function kindSeg(kinds, current, withAll) {
   return (withAll ? ['all'] : []).concat(kinds).map(function (k) {
@@ -11659,42 +11871,10 @@ function stepZoom(dir) {
 }
 
 // ---- Apps ----
-// The other CALGAS apps. To add, change or drop one, edit this list.
-const APP_GALLERY = [
-  { name: 'Stock Management', tag: 'You are here', here: true, color: '#b5652e',
-    desc: 'RM, FG and Trade stock, every movement in the ledger, and balances that add up.',
-    icon: '<path d="M12 3 20.5 7.5v9L12 21l-8.5-4.5v-9L12 3Z"/><path d="M3.8 7.7 12 12l8.2-4.3M12 12v9"/>' },
-  { name: 'Orders & Dispatch', tag: 'Same sign-in', color: '#3e6e97', url: 'https://calgas.github.io/Orders-Dispatch/',
-    desc: 'Customer orders, the batches made for them, receiving finished batches into stores, and dispatches with a printable delivery note.',
-    icon: '<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>' },
-  { name: 'Batch Card Tracker', tag: 'Same sign-in', color: '#2f8a6a', url: 'https://calgas.github.io/Batch-Card-Tracker/',
-    desc: 'The batch card for every capacitor batch, stage by stage from winding to final QA, with a material request to Stores for each batch.',
-    icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 15h3"/>' },
-  { name: 'CALGAS Workforce', tag: 'HR', color: '#a2733b', url: 'https://calgas.github.io/Workforce/',
-    desc: 'Attendance, payroll and HR for the factory team.',
-    icon: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.5a3.2 3.2 0 0 1 0 6.4M18 14.8c1.9.7 3 2.5 3 5.2"/>' },
-  { name: 'Calgas Tasks', tag: 'Tasks', color: '#7a6a58', url: 'https://calgas.github.io/Tasks/',
-    desc: 'Tasks with who does them and who follows up, tracked until they are closed.',
-    icon: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/>' },
-  { name: 'CapHub', tag: 'Engineering', color: '#3b7f9a', url: 'https://vangaprasannakumar.github.io/CapHub/',
-    desc: 'Capacitor design calculations: winding, potting and zinc spray.',
-    icon: '<path d="M9 3v18M15 3v18"/><path d="M3 12h6M15 12h6"/>' },
-  { name: 'calgascapacitors.com', tag: 'Website', color: '#55606c', url: 'https://calgascapacitors.com',
-    desc: 'The company website: products, applications and contact details.',
-    icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>' }
-];
+// The CALGAS apps: one list for every app (shared/apps.json, 3.38.0). The
+// live copy is apps.json beside this page; CalgasApps reads it when online.
 function renderAppsPage() {
-  const el = document.getElementById('appGallery');
-  if (el.dataset.ready) return;
-  el.innerHTML = APP_GALLERY.map(function (a) {
-    const inner = '<div class="app-card-top"><span class="app-icon" style="background:' + a.color + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + a.icon + '</svg></span>' +
-      '<div><div class="app-name">' + escapeHtml(a.name) + '</div><span class="app-tag">' + escapeHtml(a.tag) + '</span></div></div>' +
-      '<p class="app-desc">' + escapeHtml(a.desc) + '</p>' +
-      '<span class="app-open">' + (a.here ? 'Open now' : 'Open <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3h7v7M13 3 4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>') + '</span>';
-    return a.here ? '<div class="app-card is-here">' + inner + '</div>'
-                  : '<a class="app-card" href="' + escapeHtml(a.url) + '" target="_blank" rel="noopener">' + inner + '</a>';
-  }).join('');
-  el.dataset.ready = '1';
+  CalgasApps.mount(document.getElementById('appGallery'), 'stock');
 }
 
 // ---- About ----
@@ -11732,7 +11912,10 @@ function renderFeedbackPage() {
   document.getElementById('fbMeta').textContent = 'Sent with it: your name, the screen you came from (' + (state.feedbackFrom || 'overview') +
     '), the app version and your device, so a problem can be found quickly.';
   document.getElementById('fbError').textContent = '';
+  // Screenshots and files with it (3.38.0).
+  if (!fbFiles || !document.getElementById('fbFiles').querySelector('.cf')) fbFiles = CalgasFiles.mount(document.getElementById('fbFiles'));
 }
+let fbFiles = null;
 function feedbackDevice() {
   const ua = navigator.userAgent || '';
   const browser = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Browser';
@@ -11751,10 +11934,12 @@ async function sendFeedbackForm(e) {
   const btn = document.getElementById('fbSendBtn');
   setBtnLoading(btn, 'Sending…');
   try {
+    const files = fbFiles ? await fbFiles.files() : [];
     await api('sendFeedback', {
       kind: state.feedbackKind, subject: document.getElementById('fbSubject').value.trim(), message: msg,
-      page: state.feedbackFrom || 'home', appVersion: APP_VERSION, device: feedbackDevice()
+      page: state.feedbackFrom || 'home', appVersion: APP_VERSION, device: feedbackDevice(), files: files
     });
+    if (fbFiles) fbFiles.clear();
     const bug = state.feedbackKind === 'bug';
     document.getElementById('fbDoneTitle').textContent = bug ? 'Bug reported' : 'Thank you';
     document.getElementById('fbDoneText').textContent = bug
@@ -12024,7 +12209,7 @@ function afterIndentSave(no) {
   api('sendPendingPush', {}).catch(function () {});
   loadIndents(true).then(function () {
     const m = document.getElementById('indentModal');
-    if (no && m && m.dataset.ind === no && !m.dataset.touched && indentFind(no)) openIndentDetail(no);
+    if (no && m && m.dataset.ind === no && !m.dataset.touched && !m.dataset.busy && !indentBusy[no] && indentFind(no)) openIndentDetail(no);
   });
 }
 function indentLinesOf(no) { return ((indentView.data && indentView.data.lines) || []).filter(function (l) { return l.Indent_No === no; }).sort(function (a, b) { return a.Line_No - b.Line_No; }); }
@@ -12170,6 +12355,8 @@ function renderIndentsPage() {
   }).join('') : '<div class="db-card tool-empty"><div class="db-allclear">' + (indentView.filter === 'me' ? '✓ Nothing waiting for you.' : 'No indents here.') + '</div></div>';
 }
 
+// Indents with a save in flight, and the issue id kept for each (3.38.0).
+const indentBusy = {}, indentIssueTxn = {};
 function indentModal(html, wide) {
   closeIndentModal();
   const bg = document.createElement('div');
@@ -12450,16 +12637,29 @@ function openIndentDetail(no) {
     c.addEventListener('change', sync); sync();
   });
   const err = m.querySelector('#indDErr');
-  const issueTxn = newClientTxnId();
+  // One issue id per indent until it goes through (3.38.0). The dialog can be
+  // drawn again (fresh figures arriving) while an Issue is still saving; with
+  // the same id a second tap is the same request, never a second issue.
+  const issueTxn = indentIssueTxn[no] || (indentIssueTxn[no] = newClientTxnId());
+  if (indentBusy[no]) m.querySelectorAll('.ind-actions button').forEach(function (x) { x.disabled = true; });
   async function run(btn, action, params, done) {
+    if (indentBusy[no]) return;
     err.textContent = ''; setBtnLoading(btn, 'Saving…');
+    indentBusy[no] = action; m.dataset.busy = '1';
+    m.querySelectorAll('.ind-actions button').forEach(function (x) { if (x !== btn) x.disabled = true; });
     try {
       const r = await api(action, Object.assign({ indentNo: no }, params));
-      mergeIndentReply(r); toast(done); openIndentDetail(no); afterIndentSave(no);
+      if (action === 'issueIndent') delete indentIssueTxn[no];
+      delete indentBusy[no];
+      mergeIndentReply(r); toast(r && r.already ? (r.message || 'Already issued — nothing was posted twice.') : done); openIndentDetail(no); afterIndentSave(no);
       if ((action === 'issueIndent' || action === 'returnIndent') && typeof refreshStockData === 'function') refreshStockData('rm');
       return r;
     }
-    catch (x) { err.textContent = x.message; } finally { clearBtnLoading(btn); }
+    catch (x) { err.textContent = x.message; }
+    finally {
+      delete indentBusy[no]; delete m.dataset.busy; clearBtnLoading(btn);
+      m.querySelectorAll('.ind-actions button').forEach(function (x) { x.disabled = false; });
+    }
   }
   // A short question inside the dialog (a reason, or what came back).
   function ask(html, okLabel, onOk) {
@@ -12701,8 +12901,9 @@ function openNotifLink(link) {
   loadIndents(true).then(function () {
     const open = document.getElementById('indentModal');
     if (!indentFind(no)) { if (!open) toast(no + ' isn’t in your indent list.', true); return; }
-    // Show the fresh figures, unless someone has started typing in it.
-    if (!open || (open.dataset.ind === no && !open.dataset.touched)) openIndentDetail(no);
+    // Show the fresh figures, unless someone has started typing in it or a
+    // save from it is still on its way (3.38.0: that redraw let Issue go twice).
+    if (!open || (open.dataset.ind === no && !open.dataset.touched && !open.dataset.busy && !indentBusy[no])) openIndentDetail(no);
   });
 }
 async function onNotifPanelClick(e) {
