@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-09",
   "apps": [
     {
       "id": "stock",
@@ -50,6 +50,16 @@
       "signin": "workforce",
       "desc": "Attendance, leave, payslips and HR for the factory team.",
       "icon": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5\"/><path d=\"M16 4.5a3.2 3.2 0 0 1 0 6.4M18 14.8c1.9.7 3 2.5 3 5.2\"/>"
+    },
+    {
+      "id": "products",
+      "name": "Product Library",
+      "category": "Engineering",
+      "color": "#8A6A16",
+      "url": "https://calgas.github.io/Product-Library/",
+      "signin": "calgas",
+      "desc": "Every product's BOM and drawings, released by revision, with the RM check for each batch: what is in stock, low or short.",
+      "icon": "<path d=\"M7 3h7l5 5v13H7z\"/><path d=\"M14 3v5h5M10 12h6M10 16h6\"/>"
     },
     {
       "id": "caphub",
