@@ -871,6 +871,11 @@
   .ind-f-item { grid-area: item; min-width: 0; } .ind-f-qty { grid-area: qty; } .ind-unit { grid-area: unit; font-size: 13px; } .ind-rm { grid-area: rm; }
   .ind-f-note { grid-area: note; } .ind-line .ind-line-info { grid-area: info; margin: -2px 0 0; }
   .ind-line .ind-line-info:empty { display: none; } .ind-line-info.warn { color: #c0392b; }
+  #indFromBom { margin-top: 6px; font-size: 13px; }
+  .ind-bom { margin: 4px 0 12px; padding: 12px 14px; border-radius: 12px; background: var(--copper-soft, #f6efe3); font-size: 13px; color: var(--ink-soft); }
+  .ind-bom p { margin: 6px 0 0; } .ind-bom ul { margin: 4px 0 0; padding-left: 18px; } .ind-bom li { margin: 2px 0; }
+  .ind-bom-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; color: var(--ink); } .ind-bom-head a { margin-left: auto; font-size: 12.5px; }
+  .ind-bom-warn { margin-top: 8px; color: #9a4a12; } .ind-bom-warn b { color: #9a4a12; }
   .ind-meta { font-size: 13px; margin-bottom: 10px; line-height: 1.6; }
   /* One card per item (3.30): the figures in a row of tiles and the approve
      or issue box under them, so nothing runs off a phone screen. */
@@ -1577,6 +1582,9 @@
   .pc-cat-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
   .pc-cat-head h3 { margin: 0; font-size: 15px; } .pc-cat-head .mono { color: var(--copper-ink); font-weight: 700; }
   .pc-chip { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--line-soft); color: var(--ink-soft); white-space: nowrap; }
+  .pc-devcheck { display: flex !important; align-items: center; gap: 8px; text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; color: var(--ink) !important; font-weight: 600; }
+  .pc-devcheck input { width: 18px; height: 18px; accent-color: var(--copper); }
+  .pc-dev-btn { font-size: 12.5px; white-space: nowrap; }
   .pc-chip.is-prop { background: var(--low-soft); color: var(--low-ink); }
   .pc-chip.is-req { background: var(--copper-soft); color: var(--copper-ink); }
   .pc-dets { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
@@ -1722,6 +1730,19 @@
   .cost-sug .sug-div button { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 99px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
   .cost-sug .sug-div button:hover { border-color: var(--copper); color: var(--copper); }
   .tool-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .tool-scroll { overflow-x: auto; }
+  .tool-table th.r, .tool-table td.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .plan-table td.neg { color: #c0392b; font-weight: 600; }
+  .plan-table .ro-status { margin-right: 6px; vertical-align: middle; }
+  .plan-name { font-size: 12px; color: var(--ink-faint); margin-top: 2px; }
+  .plan-st.is-critical { color: var(--critical-ink); } .plan-st.is-low { color: var(--low-ink); } .plan-st.is-ok { color: var(--ok-ink); }
+  .plan-for { font-size: 12px; color: var(--ink-soft); max-width: 220px; }
+  .plan-h { font-size: 14px; margin: 18px 0 8px; }
+  .plan-warn { padding: 12px 14px; margin-bottom: 10px; font-size: 13px; color: var(--low-ink); }
+  .tool-sum .sub-critical { color: var(--critical-ink); }
+  .ro-status.is-needed { background: var(--low); outline: 2px solid var(--low); outline-offset: 1px; }
+  .ro-status.is-ok { background: var(--ok, #2e9e63); }
+  .pc-dev-chip { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: #e8e6fb; color: #4b3fb0; vertical-align: middle; }
   .tool-table th, .tool-table td { padding: 8px 6px; border-bottom: 1px solid var(--line-soft); text-align: left; }
   .tool-table th { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.05em; }
   .count-review { max-height: calc(46vh / var(--app-zoom, 1)); overflow: auto; margin-bottom: 8px; }
@@ -2483,9 +2504,10 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
     </section>
 
     <section class="page page-doc hidden" id="page-reorder">
-      <div class="page-head"><h2>Reorder list</h2><p>Everything at or below its minimum quantity, grouped by supplier, with how much to order.</p></div>
+      <div class="page-head"><h2 id="reorderTitle">Reorder list</h2><p id="reorderLead">Everything at or below its minimum quantity, or short for the open batches and orders, grouped by supplier, with how much to order.</p></div>
       <div class="page-doc-body tool-page">
         <div class="tool-bar">
+          <div class="seg" id="reorderMode" role="group" aria-label="View"><button type="button" data-mode="list">Reorder list</button><button type="button" data-mode="plan">Material plan</button></div>
           <div class="seg" id="reorderKind" role="group" aria-label="Ledgers"></div>
           <div class="seg" id="reorderCover" role="group" aria-label="Order enough for">
             <button type="button" data-cover="15">15 days</button><button type="button" data-cover="30">30 days</button><button type="button" data-cover="60">60 days</button>
@@ -2499,9 +2521,10 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
           <div class="form-error" id="reorderMailError"></div>
           <div class="modal-actions"><button type="button" class="btn-primary btn-compact" id="reorderSendBtn">Send</button></div>
         </div>
-        <p class="tool-note">Suggested quantity: enough for the chosen days at the last 90 days&rsquo; use, and at least twice the minimum, less what is on hand. Change any figure before you send it.</p>
+        <p class="tool-note" id="reorderNoteList">Suggested quantity: enough for the chosen days at the last 90 days&rsquo; use, at least twice the minimum, and for RM what the open batches and orders still need from their BOMs, less what is on hand. Change any figure before you send it.</p>
         <div class="tool-sum" id="reorderSummary"></div>
         <div id="reorderList"></div>
+        <div id="reorderPlan" class="hidden"></div>
       </div>
     </section>
 
@@ -2949,7 +2972,7 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
 /* =========================================================================
    CONFIG & PWA SETUP
    ========================================================================= */
-const APP_VERSION = '3.39.0';
+const APP_VERSION = '3.40.0';
 const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbzs_aW0G-NvVvs-_Yk41d4esq1lkKVBTzQEQTrbbIKe7kQfoYdXD3cuhd6Wt2UQ6MU0/exec';
 const COMPANY_NAME = 'CALGAS CAPACITORS';
 const COMPANY_LOGO_ICON_URL = './logo/icon-192.png';
@@ -4665,6 +4688,8 @@ function applyBootstrap(data, at) {
   if (data.users) state.users = data.users;
   // Part codes waiting for an Admin (3.36.1); not sent to anyone else.
   state.pcWaiting = Array.isArray(data.partCodesWaiting) ? data.partCodesWaiting : null;
+  // RM codes kept for products in development (3.40.0).
+  state.rmDev = Array.isArray(data.rmDev) ? data.rmDev : [];
   syncPcWaiting();
   const when = at ? new Date(at) : new Date();
   state.rmLastUpdated = when; state.fgLastUpdated = when; state.tradeLastUpdated = when;
@@ -9733,7 +9758,28 @@ function wireCountPage() {
 }
 
 // ---- Reorder list ----
-const reorderView = { scope: 'all', cover: 30, qty: {} };
+const reorderView = { scope: 'all', cover: 30, qty: {}, mode: 'list' };
+// 3.40.0: what the open batches and the order lines with no batch yet need,
+// from their BOMs in Product Library (getBomDemand; kept two minutes).
+const bomDemand = { data: null, at: 0, loading: null, err: '' };
+function loadBomDemand(fresh) {
+  if (bomDemand.loading) return bomDemand.loading;
+  bomDemand.loading = api('getBomDemand', { fresh: !!fresh }).then(function (d) { bomDemand.data = d; bomDemand.at = Date.now(); bomDemand.err = ''; })
+    .catch(function (e) { bomDemand.err = e.message; })
+    .then(function () { bomDemand.loading = null; if (!document.getElementById('page-reorder').classList.contains('hidden')) renderReorderPage(); });
+  return bomDemand.loading;
+}
+function bomDemandMap() {
+  const m = {};
+  ((bomDemand.data && bomDemand.data.rows) || []).forEach(function (r) { m[String(r.code).toUpperCase()] = r; });
+  return m;
+}
+// RM codes kept for products in development (3.40.0, from start-up).
+function rmDevSet() {
+  const m = {};
+  (state.rmDev || []).forEach(function (x) { m[String(x.code).toUpperCase()] = x; });
+  return m;
+}
 function readReorderTo() { try { return localStorage.getItem('stock_reorder_to') || ''; } catch (e) { return ''; } }
 
 function reorderRows() {
@@ -9748,11 +9794,13 @@ function reorderRows() {
     const master = {};
     (state[config.masterKey] || []).forEach(function (m) { master[m[config.codeField]] = m; });
     const prices = (costSuggest && costSuggest[k]) || {};
+    const dm = k === 'rm' ? bomDemandMap() : {};
     mergeStock(state[config.masterKey] || [], state[config.stockKey] || [], config, false)
-      .filter(function (i) { return i.status === 'Low' || i.status === 'Critical'; })
+      .filter(function (i) { const d = dm[String(i.code).toUpperCase()]; return i.status === 'Low' || i.status === 'Critical' || (d && i.balance < d.demand + i.reorder - 1e-9); })
       .forEach(function (i) {
         const perDay = (use && use[i.code]) || 0;
-        const target = Math.max(i.reorder * 2, perDay * reorderView.cover);
+        const d = dm[String(i.code).toUpperCase()];
+        const target = Math.max(i.reorder * 2, perDay * reorderView.cover, d ? d.demand + i.reorder : 0);
         let suggest = Math.ceil(Math.max(0, target - i.balance));
         if (!suggest && i.reorder > 0) suggest = Math.ceil(Math.max(0, i.reorder - i.balance));
         // Out of stock with no minimum and no use lately: nothing to reorder.
@@ -9762,8 +9810,9 @@ function reorderRows() {
         const p = prices[i.code];
         const std = Number(m.StandardCost);
         rows.push({
-          key: key, kind: k, code: i.code, name: i.name || '', unit: i.unit, status: i.status, onHand: i.balance, minimum: i.reorder,
-          perDay: perDay, suggest: suggest, order: hasOwn(reorderView.qty, key) ? reorderView.qty[key] : suggest,
+          key: key, kind: k, code: i.code, name: i.name || '', unit: i.unit, status: i.status === 'Low' || i.status === 'Critical' ? i.status : 'Needed', onHand: i.balance, minimum: i.reorder,
+          perDay: perDay, suggest: suggest, order: hasOwn(reorderView.qty, key) ? reorderView.qty[key] : suggest, forBoms: d ? d.demand : 0,
+          forWhat: d ? d.batches.map(function (b) { return b.no; }).concat(d.orderRefs.map(function (o) { return o.no; })).filter(function (v, n, a) { return a.indexOf(v) === n; }).join(', ') : '',
           supplier: String((k === 'trade' && m.Supplier) || (p && p.supplier) || (sup[i.code] && sup[i.code].name) || ''),
           rate: p && p.rate ? Number(p.rate) : (std > 0 ? std : 0)
         });
@@ -9774,6 +9823,17 @@ function reorderRows() {
 function hasOwn(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
 
 function renderReorderPage() {
+  const plan = reorderView.mode === 'plan';
+  document.querySelectorAll('#reorderMode [data-mode]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.mode === reorderView.mode); });
+  ['reorderKind', 'reorderCover', 'reorderNoteList', 'reorderSummary', 'reorderList'].forEach(function (id) { document.getElementById(id).classList.toggle('hidden', plan); });
+  document.getElementById('reorderPlan').classList.toggle('hidden', !plan);
+  document.getElementById('reorderEmailBtn').classList.toggle('hidden', plan || !can('stock.export'));
+  if (plan) document.getElementById('reorderMail').classList.add('hidden');
+  document.getElementById('reorderTitle').textContent = plan ? 'Material plan' : 'Reorder list';
+  document.getElementById('reorderLead').textContent = plan ? 'What the open batches, and the order lines no batch has been opened for yet, need from their BOMs in Product Library, against stock and the minimum.'
+    : 'Everything at or below its minimum quantity, or short for the open batches and orders, grouped by supplier, with how much to order.';
+  if ((reorderView.scope === 'all' || reorderView.scope === 'rm' || plan) && !bomDemand.loading && !bomDemand.err && (!bomDemand.data || Date.now() - bomDemand.at > 120000)) loadBomDemand(false);
+  if (plan) { document.getElementById('reorderExportBtn').classList.toggle('hidden', !can('stock.export')); renderReorderPlan(); return; }
   document.getElementById('reorderKind').innerHTML = kindSeg(STOCK_KINDS, reorderView.scope, true);
   document.querySelectorAll('#reorderCover [data-cover]').forEach(function (b) { b.classList.toggle('is-on', Number(b.dataset.cover) === reorderView.cover); });
   document.getElementById('reorderExportBtn').classList.toggle('hidden', !can('stock.export'));
@@ -9786,7 +9846,10 @@ function renderReorderPage() {
   const names = Object.keys(groups).sort();
   const totalValue = r.rows.reduce(function (s, x) { return s + x.rate * (Number(x.order) || 0); }, 0);
   document.getElementById('reorderSummary').innerHTML = r.rows.length
-    ? '<span><b>' + formatNum(r.rows.length) + '</b> item' + (r.rows.length === 1 ? '' : 's') + ' at or below the minimum, from <b>' + formatNum(names.length) + '</b> supplier' + (names.length === 1 ? '' : 's') +
+    ? '<span><b>' + formatNum(r.rows.length) + '</b> item' + (r.rows.length === 1 ? '' : 's') + (function () {
+        const need = r.rows.filter(function (x) { return x.status === 'Needed'; }).length, low = r.rows.length - need;
+        return need ? ' to order (' + (low ? formatNum(low) + ' at or below the minimum, ' : '') + formatNum(need) + ' short for the open batches and orders)' : ' at or below the minimum';
+      })() + ', from <b>' + formatNum(names.length) + '</b> supplier' + (names.length === 1 ? '' : 's') +
       (costs && totalValue ? ' · about <b>' + compactINR(totalValue) + '</b> at the last rate' : '') +
       (r.usageReady ? '' : ' · <span class="sub-zero">usage figures follow once the ledgers have loaded</span>') + '</span>'
     : '';
@@ -9800,11 +9863,69 @@ function renderReorderPage() {
             (reorderView.scope === 'all' ? '<span class="ro-kind" style="color:' + seriesColor(x.kind) + '">' + uiConfig(x.kind).label + '</span>' : '') + '</div>' +
           '<div class="ro-fig"><span class="cr-lab">On hand / min</span><span>' + qtyPlain(x.onHand) + ' / ' + qtyPlain(x.minimum) + '</span></div>' +
           '<div class="ro-fig"><span class="cr-lab">Used a day</span><span>' + (x.perDay ? qtyPlain(x.perDay) : '—') + '</span></div>' +
+          (x.forBoms ? '<div class="ro-fig" title="' + escapeHtml(x.forWhat) + '"><span class="cr-lab">Batches &amp; orders</span><span>' + qtyPlain(x.forBoms) + '</span></div>' : '') +
           '<div class="cr-count"><input type="number" inputmode="decimal" min="0" step="any" data-order="' + escapeHtml(x.key) + '" value="' + x.order + '" aria-label="Order quantity for ' + escapeHtml(x.code) + '"><span class="cr-unit">' + escapeHtml(x.unit) + '</span></div>' +
           (costs ? '<div class="ro-fig"><span class="cr-lab">Last rate</span><span>' + (x.rate ? '₹' + formatNum(x.rate) : '—') + '</span></div>' : '') +
           '</div>';
       }).join('') + '</div>';
-  }).join('') : '<div class="db-card tool-empty"><div class="db-allclear">✓ Nothing is at or below its minimum quantity.</div></div>';
+  }).join('') : '<div class="db-card tool-empty"><div class="db-allclear">✓ Nothing is at or below its minimum quantity' + (bomDemand.data ? ', and the open batches and orders have what they need' : '') + '.</div></div>';
+}
+
+// The material plan (3.40.0).
+const PLAN_STATES = { short: ['Short for batches', 'is-critical'], orders: ['Short once orders are made', 'is-low'], min: ['Below minimum after', 'is-low'], ok: ['Enough', 'is-ok'], nocode: ['Not in RM Master', 'is-critical'] };
+function planRowsSorted() {
+  const rank = { short: 0, nocode: 1, orders: 2, min: 3, ok: 4 };
+  return ((bomDemand.data && bomDemand.data.rows) || []).slice().sort(function (a, b) { return rank[a.state] - rank[b.state] || String(a.code).localeCompare(String(b.code)); });
+}
+function planFor(r) { return r.batches.map(function (b) { return b.no; }).concat(r.orderRefs.map(function (o) { return o.no; })).filter(function (v, n, a) { return a.indexOf(v) === n; }); }
+function renderReorderPlan() {
+  const el = document.getElementById('reorderPlan'), d = bomDemand.data;
+  if (!d) {
+    el.innerHTML = bomDemand.err ? '<div class="db-card tool-empty"><p>' + escapeHtml(bomDemand.err) + '</p><button type="button" class="btn-ghost btn-compact" data-plan="retry">Try again</button></div>'
+      : '<div class="db-card tool-empty"><span class="spinner spinner-dark"></span>Reading the BOMs, the open batches and the orders…</div>';
+    return;
+  }
+  const rows = planRowsSorted(), c = {};
+  rows.forEach(function (r) { c[r.state] = (c[r.state] || 0) + 1; });
+  const devSet = rmDevSet();
+  const fig = function (v) { return v ? qtyPlain(v) : '—'; };
+  el.innerHTML =
+    '<div class="tool-sum"><span><b>' + formatNum(d.batches.length) + '</b> open batch' + (d.batches.length === 1 ? '' : 'es') + ' and <b>' + formatNum(d.orders.length) + '</b> order line' + (d.orders.length === 1 ? '' : 's') + ' with no batch yet need <b>' + formatNum(rows.length) + '</b> item' + (rows.length === 1 ? '' : 's') +
+      (c.short ? ' · <span class="sub-critical"><b>' + c.short + '</b> short for the open batches</span>' : '') + (c.orders ? ' · <span class="sub-low"><b>' + c.orders + '</b> short once the orders are made</span>' : '') +
+      (c.min ? ' · <b>' + c.min + '</b> below the minimum after' : '') + '</span>' +
+      '<span class="tool-sum-actions"><span class="muted" style="font-size:12.5px">As at ' + escapeHtml(timeAgo(new Date(d.at))) + '</span><button type="button" class="btn-ghost btn-compact" data-plan="refresh">Refresh</button><a class="btn-ghost btn-compact" href="' + escapeHtml(d.link) + '" target="_blank" rel="noopener">Product Library</a></span></div>' +
+    (d.noBom.length ? '<div class="db-card plan-warn"><b>No released BOM yet</b> — these aren’t in the plan: ' + d.noBom.map(function (x) { return escapeHtml((x.kind === 'batch' ? 'batch ' : x.kind === 'order' ? 'order ' : '') + x.no + (x.fg ? ' (' + x.fg + (x.qty ? ', ' + formatNum(x.qty) + ' pcs' : '') + ')' : ' ' + x.product)); }).join('; ') + '.</div>' : '') +
+    (rows.length ? '<div class="db-card"><div class="tool-scroll"><table class="tool-table plan-table"><thead><tr><th>Item</th><th class="r">In stock</th><th class="r">Open batches</th><th class="r">Orders</th><th class="r">Left after</th><th class="r">Minimum</th><th class="r">To buy</th><th>For</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        const st = PLAN_STATES[r.state] || ['', ''], forWhat = planFor(r);
+        return '<tr><td><span class="ro-status ' + st[1] + '" title="' + escapeHtml(st[0]) + '"></span><span class="mono">' + escapeHtml(r.code) + '</span>' + (devSet[String(r.code).toUpperCase()] ? ' <span class="pc-dev-chip" title="Kept for products in development">Dev</span>' : '') + '<div class="plan-name">' + escapeHtml(r.name) + ' · <span class="plan-st ' + st[1] + '">' + escapeHtml(st[0]) + '</span></div></td>' +
+          '<td class="r">' + qtyPlain(r.balance) + ' <span class="muted">' + escapeHtml(r.unit) + '</span></td><td class="r">' + fig(r.batch) + '</td><td class="r">' + fig(r.orders) + '</td>' +
+          '<td class="r' + (r.free < 0 ? ' neg' : '') + '">' + qtyPlain(r.free) + '</td><td class="r">' + fig(r.reorder) + '</td><td class="r"><b>' + (r.buy ? qtyPlain(r.buy) : '—') + '</b></td>' +
+          '<td class="plan-for">' + escapeHtml(forWhat.slice(0, 4).join(', ') + (forWhat.length > 4 ? ' +' + (forWhat.length - 4) : '')) + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>'
+      : '<div class="db-card tool-empty"><div class="db-allclear">No open batch or order has a released BOM to plan from yet.</div></div>') +
+    (d.batches.length ? '<h3 class="plan-h">Open batches</h3><div class="db-card"><div class="tool-scroll"><table class="tool-table"><thead><tr><th>Batch</th><th>Product</th><th class="r">Pcs</th><th>BOM</th><th class="r">Items still to issue</th></tr></thead><tbody>' +
+      d.batches.map(function (b) { return '<tr><td class="mono">' + escapeHtml(b.no) + '</td><td>' + escapeHtml(b.product || b.fg) + '<div class="plan-name mono">' + escapeHtml(b.fg) + '</div></td><td class="r">' + formatNum(b.qty) + '</td><td>Rev ' + escapeHtml(b.rev) + '</td><td class="r">' + b.left + ' of ' + b.items + '</td></tr>'; }).join('') +
+      '</tbody></table></div></div>' : '') +
+    (d.orders.length ? '<h3 class="plan-h">Order lines with no batch yet</h3><div class="db-card"><div class="tool-scroll"><table class="tool-table"><thead><tr><th>Order</th><th>Product</th><th class="r">Pcs to make</th><th>BOM</th></tr></thead><tbody>' +
+      d.orders.map(function (o) { return '<tr><td class="mono">' + escapeHtml(o.no) + '<div class="plan-name">' + escapeHtml(o.customer || '') + '</div></td><td>' + escapeHtml(o.product || o.fg) + '<div class="plan-name mono">' + escapeHtml(o.fg) + '</div></td><td class="r">' + formatNum(o.qty) + '</td><td>Rev ' + escapeHtml(o.rev) + '</td></tr>'; }).join('') +
+      '</tbody></table></div></div>' : '');
+}
+async function exportMaterialPlan() {
+  const rows = planRowsSorted().map(function (r) {
+    return { code: r.code, name: r.name, unit: r.unit, state: (PLAN_STATES[r.state] || [''])[0], stock: r.balance, batches: r.batch, orders: r.orders, free: r.free, minimum: r.reorder, buy: r.buy, forWhat: planFor(r).join(', ') };
+  });
+  if (!rows.length) { toast('Nothing in the plan.', true); return; }
+  const btn = document.getElementById('reorderExportBtn');
+  setBtnLoading(btn, 'Exporting…', true);
+  try {
+    const columns = [{ key: 'code', label: 'Code', width: 120 }, { key: 'name', label: 'Item', width: 220 }, { key: 'unit', label: 'Unit', width: 55, align: 'center' }, { key: 'state', label: 'State', width: 150 },
+      { key: 'stock', label: 'In stock', width: 80, align: 'right' }, { key: 'batches', label: 'Open batches', width: 90, align: 'right' }, { key: 'orders', label: 'Orders', width: 80, align: 'right' },
+      { key: 'free', label: 'Left after', width: 80, align: 'right' }, { key: 'minimum', label: 'Minimum', width: 75, align: 'right' }, { key: 'buy', label: 'To buy', width: 75, align: 'right' }, { key: 'forWhat', label: 'For', width: 200 }];
+    const result = await api('exportStyledWorkbook', { filename: 'Material_plan', sheets: [{ name: 'Material plan', title: COMPANY_NAME + ' — Material plan',
+      subtitle: localDayISO(new Date()) + ' · ' + bomDemand.data.batches.length + ' open batches, ' + bomDemand.data.orders.length + ' order lines with no batch', columns: columns, rows: rows }] });
+    downloadBase64File(result.filename, result.base64);
+  } catch (err) { toast(err.message, true); } finally { clearBtnLoading(btn); }
 }
 
 function reorderExportRows() {
@@ -9856,7 +9977,15 @@ function wireReorderPage() {
     reorderView.qty[i.dataset.order] = i.value === '' ? 0 : Number(i.value);
   });
   document.getElementById('reorderList').addEventListener('change', function (e) { if (e.target.closest('[data-order]')) renderReorderPage(); });
-  document.getElementById('reorderExportBtn').addEventListener('click', exportReorderList);
+  document.getElementById('reorderExportBtn').addEventListener('click', function () { if (reorderView.mode === 'plan') exportMaterialPlan(); else exportReorderList(); });
+  document.getElementById('reorderMode').addEventListener('click', function (e) { const b = e.target.closest('[data-mode]'); if (!b) return; reorderView.mode = b.dataset.mode; renderReorderPage(); });
+  document.getElementById('reorderPlan').addEventListener('click', function (e) {
+    const b = e.target.closest('[data-plan]'); if (!b) return;
+    bomDemand.err = '';
+    if (b.dataset.plan === 'refresh') setBtnLoading(b, 'Refreshing…', true);
+    loadBomDemand(true);
+    if (b.dataset.plan === 'retry') renderReorderPlan();
+  });
   document.getElementById('reorderEmailBtn').addEventListener('click', function () {
     const box = document.getElementById('reorderMail');
     box.classList.toggle('hidden');
@@ -9998,7 +10127,7 @@ function wireCostsPage() {
 // (types, sizes in use, detail codes) is held by the backend; the code and
 // name are built here as the sheet's formulas did, for the preview, and
 // again by the backend when it is made.
-const pcView = { data: null, loading: null, kind: '', tab: 'new', cat: '', search: '', f: { cat: '', type: '', size: '', detail: '', newDetail: '', newMeaning: '', unit: '', min: '', hsn: '', gst: '18', note: '' }, txn: null, busy: false,
+const pcView = { data: null, loading: null, kind: '', tab: 'new', cat: '', search: '', f: { cat: '', type: '', size: '', detail: '', newDetail: '', newMeaning: '', unit: '', min: '', hsn: '', gst: '18', note: '', dev: false }, txn: null, busy: false,
   // 3.36.0: FG & Trade codes, and approvals.
   fgTab: 'new', fgFilter: '', fgSearch: '', fgTxn: null, focus: '',
   // 3.37.0: the index one list at a time; loading kept on the device.
@@ -10389,6 +10518,7 @@ function renderPcNewNow() {
       '<div class="field"><label for="pcfGst">GST %</label><input id="pcfGst" type="number" inputmode="decimal" min="0" max="28" step="any" value="' + escapeHtml(f.gst) + '"></div>' +
       (function () { const sp = gstSplit(String(f.gst).trim()); return '<div class="field full"><label>IGST · CGST · SGST %</label><div class="pc-gst3">' + ['IGST', 'CGST', 'SGST'].map(function (k) { return '<label>' + k + '<input id="pcf' + k + '" type="number" readonly tabindex="-1" class="is-derived" title="Worked out from GST %" value="' + escapeHtml(sp[k]) + '"></label>'; }).join('') + '</div><div class="hint">From GST %: IGST is the full rate, CGST and SGST half each.</div></div>'; })() +
       (pcWho().admin ? '' : '<div class="field full"><label for="pcfNote">Note for the Admin</label><input id="pcfNote" maxlength="300" value="' + escapeHtml(f.note) + '" placeholder="Optional: what it is for"></div>') +
+      '<div class="field full"><label class="pc-devcheck"><input type="checkbox" id="pcfDev"' + (f.dev ? ' checked' : '') + '> For a product in development</label><div class="hint">Not part of our standard range yet: the code is kept apart (marked Dev here and in Product Library) until the product goes into production.</div></div>' +
     '</div></div>' +
     '<div class="db-card pc-prev" id="pcPrev"></div></div>';
   ['pcfCat', 'pcfType', 'pcfDetail', 'pcfUnit'].forEach(function (id) { const el = document.getElementById(id); if (el) enhanceSelect_(el); });
@@ -10396,7 +10526,7 @@ function renderPcNewNow() {
 }
 // Reset (3.37.0): everything entered or picked on the form is cleared, to
 // start a new code afresh. FG & Trade keep the FG / Trade choice.
-const PC_F_EMPTY = { cat: '', type: '', size: '', detail: '', newDetail: '', newMeaning: '', unit: '', min: '', hsn: '', gst: '18', note: '', newCat: null, newType: null };
+const PC_F_EMPTY = { cat: '', type: '', size: '', detail: '', newDetail: '', newMeaning: '', unit: '', min: '', hsn: '', gst: '18', note: '', dev: false, newCat: null, newType: null };
 const FG_F_EMPTY = { type: '', construction: '', ratingUnit: '', rating: '', detuning: '', voltage: '', frequency: '', canDia: '', canHt: '', customer: '', customerCode: '', customerTag: '',
   unit: 'NOS', min: '', hsn: '', gst: '18', note: '', newType: null, newConstruction: null, newRatingUnit: null };
 function pcFormTop(title, kind) {
@@ -10487,6 +10617,8 @@ function pcReadForm() {
     const val = v({ size: 'pcfSize', min: 'pcfMin', hsn: 'pcfHsn', gst: 'pcfGst', newDetail: 'pcfNewDetail', newMeaning: 'pcfNewMeaning', note: 'pcfNote' }[k]);
     if (val !== undefined) f[k] = val;
   });
+  const dev = document.getElementById('pcfDev');
+  if (dev) f.dev = dev.checked;
 }
 function pcPickType(cat, type) {
   const f = pcView.f;
@@ -10528,6 +10660,7 @@ async function pcCreate() {
     const newCat = f.cat === '__new', newType = f.type === '__new';
     const r = await api('createPartCode', { catCode: newCat ? '' : f.cat, typeCode: newType ? '' : f.type, size: f.size, detail: f.detail === '__new' ? f.newDetail : f.detail,
       detailMeaning: f.detail === '__new' ? f.newMeaning : '', unit: f.unit, minQty: f.min, hsn: f.hsn, gst: f.gst, note: f.note, clientTxnId: pcView.txn,
+      development: !!f.dev, devNote: f.dev ? (f.note || 'Made for a product in development') : '',
       newCategory: newCat ? { name: (f.newCat || {}).name, code: (f.newCat || {}).code } : null,
       newType: newType ? Object.assign({}, f.newType) : null });
     if (r.pending) { toast(r.code + ' sent for approval (' + r.requestId + '). The Admins have been told.'); api('sendPendingPush', {}).catch(function () {}); pcLocalRequest(r, f.note); }
@@ -10541,8 +10674,9 @@ async function pcCreate() {
         parts: { cat: t0.Category_Code, type: t0.Type_Code, size: b.size, detail: b.detail } });
       if (b.newDetail) pcView.data.details.push({ Category_Code: t0.Category_Code, Type_Code: t0.Type_Code, Detail_Code: b.detail, Detail_Meaning: f.newMeaning });
     }
+    if (!r.pending && r.development) state.rmDev = (state.rmDev || []).concat([{ code: r.code, note: 'Made for a product in development' }]);
     pcView.txn = null;
-    f.size = ''; f.detail = ''; f.newDetail = ''; f.newMeaning = ''; f.min = ''; f.note = '';
+    f.size = ''; f.detail = ''; f.newDetail = ''; f.newMeaning = ''; f.min = ''; f.note = ''; f.dev = false;
     const t = pcType(f.cat, f.type);
     if (t && pcIsSerial(t)) f.size = pcNextSerial(f.cat, f.type);
     pcRefresh('');
@@ -10561,16 +10695,18 @@ function pcFiltered() {
 function renderPcCodes() {
   const rows = pcFiltered(), shown = rows.slice(0, 500);
   const off = pcView.data.items.filter(function (i) { return !i.parts; }).length;
+  const devSet = rmDevSet(), canDev = pcWho().admin || pcWho().rm, nDev = pcView.data.items.filter(function (i) { return devSet[String(i.code).toUpperCase()]; }).length;
   document.getElementById('pcBody').innerHTML = '<div class="tool-sum"><span><b>' + formatNum(rows.length) + '</b> code' + (rows.length === 1 ? '' : 's') +
-    (off && !pcView.cat ? ' · <span class="sub-low">' + formatNum(off) + ' don’t follow the system</span>' : '') + '</span></div>' +
-    '<div class="db-card pc-table-wrap"><table class="pc-table"><thead><tr><th>Code</th><th>Name</th><th>Category · type</th><th>Size / spec</th><th>Detail</th><th>Unit</th><th>Item</th></tr></thead><tbody>' +
+    (off && !pcView.cat ? ' · <span class="sub-low">' + formatNum(off) + ' don’t follow the system</span>' : '') + (nDev ? ' · <b>' + formatNum(nDev) + '</b> for products in development' : '') + '</span></div>' +
+    '<div class="db-card pc-table-wrap"><table class="pc-table"><thead><tr><th>Code</th><th>Name</th><th>Category · type</th><th>Size / spec</th><th>Detail</th><th>Unit</th><th>Item</th>' + (canDev ? '<th>Range</th>' : '') + '</tr></thead><tbody>' +
     (shown.length ? shown.map(function (i) {
-      const t = i.parts ? pcType(i.parts.cat, i.parts.type) : null;
-      return '<tr class="' + (i.active ? '' : 'is-off') + '"><td class="mono">' + escapeHtml(i.code) + '</td><td>' + escapeHtml(i.name) + (i.active ? '' : ' <span class="pc-chip">Retired</span>') + '</td>' +
+      const t = i.parts ? pcType(i.parts.cat, i.parts.type) : null, dev = devSet[String(i.code).toUpperCase()];
+      return '<tr class="' + (i.active ? '' : 'is-off') + '"><td class="mono">' + escapeHtml(i.code) + '</td><td>' + escapeHtml(i.name) + (i.active ? '' : ' <span class="pc-chip">Retired</span>') + (dev ? ' <span class="pc-dev-chip" title="' + escapeHtml(dev.note || 'For a product in development') + '">Dev</span>' : '') + '</td>' +
         '<td>' + (t ? escapeHtml(t.Category_Name + ' · ' + t.Type_Name) : '<span class="sub-low">Not in the system</span>') + '</td>' +
         '<td class="mono">' + escapeHtml(i.parts ? i.parts.size : '') + '</td><td class="mono">' + escapeHtml(i.parts ? i.parts.detail : '') + '</td>' +
-        '<td>' + escapeHtml(i.unit) + '</td><td class="mono">' + escapeHtml(i.id) + '</td></tr>';
-    }).join('') : '<tr><td colspan="7" class="tool-empty">No codes match.</td></tr>') + '</tbody></table></div>' +
+        '<td>' + escapeHtml(i.unit) + '</td><td class="mono">' + escapeHtml(i.id) + '</td>' +
+        (canDev ? '<td><button type="button" class="link-btn pc-dev-btn" data-dev="' + escapeHtml(i.code) + '" data-on="' + (dev ? '0' : '1') + '">' + (dev ? 'Make standard' : 'Mark Dev') + '</button></td>' : '') + '</tr>';
+    }).join('') : '<tr><td colspan="' + (canDev ? 8 : 7) + '" class="tool-empty">No codes match.</td></tr>') + '</tbody></table></div>' +
     (rows.length > shown.length ? '<div class="tool-more">Showing 500 of ' + formatNum(rows.length) + '. Search to narrow it down.</div>' : '');
 }
 // The index (3.37.0): one category at a time, picked from a list beside it
@@ -10741,6 +10877,18 @@ function wirePartCodesPage() {
   }, 150));
   document.getElementById('pcAddType').addEventListener('click', function () { openPcTypeForm(null); });
   const body = document.getElementById('pcBody');
+  // 3.40.0: an RM code for a product in development, marked or cleared.
+  body.addEventListener('click', async function (e) {
+    const b = e.target.closest('[data-dev]'); if (!b || pcView.kind !== 'rm') return;
+    const on = b.dataset.on === '1';
+    setBtnLoading(b, on ? 'Marking…' : 'Clearing…', true);
+    try {
+      const r = await api('setRmDevelopment', { code: b.dataset.dev, development: on, note: on ? 'Marked in Part codes' : '' });
+      state.rmDev = r.rmDev || [];
+      toast(r.code + (on ? ' is marked as a development code.' : ' is a standard code again.'));
+      renderPcCodes();
+    } catch (err) { toast(err.message, true); clearBtnLoading(b); }
+  });
   body.addEventListener('change', function (e) {
     if (pcView.kind !== 'rm') return;
     const id = e.target.id, f = pcView.f;
@@ -12431,11 +12579,13 @@ function openIndentForm(pre) {
   const m = indentModal(indentHead('NEW INDENT', 'Ask Stores for material', 'Pick the batch it is for. Stores approves and issues it.') +
     '<div class="ind-form">' +
       '<div class="field"><label for="indDept">Department <span class="req">*</span></label><select id="indDept" ' + (anyDept ? '' : 'disabled') + '>' + (startDept ? '' : '<option value="">Pick the department</option>') + depts.map(function (x) { return '<option ' + (x === startDept ? 'selected' : '') + '>' + escapeHtml(x) + '</option>'; }).join('') + '</select><div class="hint" id="indDeptHint">' + (!ownListed && startDept ? 'The department you used last.' : '') + '</div></div>' +
-      '<div class="field"><label for="indBatch">For batch</label><select id="indBatch"><option value="">Not for a batch</option></select><div class="hint" id="indBatchHint"></div></div>' +
+      '<div class="field"><label for="indBatch">For batch</label><select id="indBatch"><option value="">Not for a batch</option></select><div class="hint" id="indBatchHint"></div>' +
+        '<button type="button" class="link-btn hidden" id="indFromBom">Fill from the batch’s BOM</button></div>' +
       '<div class="field hidden" id="indReasonWrap"><label for="indReason">Why isn’t it for a batch? <span class="req">*</span></label><input id="indReason" maxlength="300" placeholder="e.g. maintenance of winding machine M-2"></div>' +
       '<div class="field"><label for="indDue">Needed by</label><input type="date" id="indDue"></div>' +
       '<div class="field"><label>Priority</label><div class="seg" id="indPri"><button type="button" class="is-on" data-p="Normal">Normal</button><button type="button" data-p="Urgent">Urgent</button></div></div>' +
     '</div>' +
+    '<div class="ind-bom hidden" id="indBomBox"></div>' +
     '<div class="ind-lines-head"><b>Material</b><span class="muted">Type a code or name; the stock shows beside it.</span></div>' +
     '<div id="indLines"></div><button type="button" class="btn-ghost btn-compact" id="indAddLine">+ Add item</button>' +
     '<div class="field" style="margin-top:12px"><label for="indRemarks">Remarks</label><input id="indRemarks" maxlength="500"></div>' +
@@ -12523,6 +12673,8 @@ function openIndentForm(pre) {
       }
     }
     m.querySelector('#indReasonWrap').classList.toggle('hidden', !!sel.value);
+    m.querySelector('#indFromBom').classList.toggle('hidden', !sel.value);
+    if (m._bomFor && m._bomFor !== sel.value) { m.querySelector('#indBomBox').classList.add('hidden'); m._bomFor = ''; }
     m.querySelector('#indBatchHint').textContent = !indentView.data ? 'Loading the open batches…'
       : b && b.extra ? 'Not in the open batches; it’s checked when you send.'
       : b ? (b.product || b.part) + ' · ' + formatNum(b.qty) + ' pcs · stage ' + Math.min(8, Math.floor(b.step / 2) + 1) + ' of 8'
@@ -12543,6 +12695,49 @@ function openIndentForm(pre) {
     lines.querySelectorAll('.ind-line select[data-k="code"]').forEach(function (c) { if (c.value) c.dispatchEvent(new Event('change')); });
   }
   sel.addEventListener('change', syncBatch);
+  // 3.40.0: the batch's BOM from Product Library — what it still needs, less
+  // what was issued to it and what open indents already ask for, up to what
+  // is in stock. Elements are made here, so they are never asked for.
+  m.querySelector('#indFromBom').addEventListener('click', async function () {
+    const btn = this, box = m.querySelector('#indBomBox'), no = sel.value;
+    if (!no) return;
+    btn.disabled = true; btn.textContent = 'Reading the BOM…';
+    try {
+      const r = await api('getBatchBom', { batchNo: no });
+      m._bomFor = no;
+      box.classList.remove('hidden');
+      if (!r.bom) {
+        box.innerHTML = '<b>' + escapeHtml(no) + ' has no released BOM yet.</b> Design releases it in Product Library. <a href="' + escapeHtml(r.link) + '" target="_blank" rel="noopener">Open Product Library</a>';
+        return;
+      }
+      const buy = r.lines.filter(function (l) { return !l.made && l.code !== 'TBC'; });
+      const known = buy.filter(function (l) { return l.inMaster && rmByCode(l.code); });
+      const ask = known.filter(function (l) { return l.canAsk > 0; });
+      const short = known.filter(function (l) { return l.toAsk > l.canAsk + 1e-9; });
+      const done = known.filter(function (l) { return l.toAsk <= 0; });
+      const nocode = r.lines.filter(function (l) { return !l.made && (l.code === 'TBC' || !l.inMaster || !rmByCode(l.code)); });
+      const made = r.lines.filter(function (l) { return l.made; });
+      lines.innerHTML = '';
+      ask.forEach(function (l) {
+        const row = addLine(), c = row.querySelector('[data-k="code"]');
+        c.value = rmByCode(l.code).code; c.dispatchEvent(new Event('change'));
+        const q = row.querySelector('[data-k="qty"]');
+        q.value = String(Math.round(l.canAsk * 1000) / 1000); q.dispatchEvent(new Event('input'));
+        if (l.dev) row.querySelector('[data-k="remarks"]').placeholder = 'Development code';
+      });
+      if (!ask.length) addLine();
+      const li = function (arr, f) { return '<ul>' + arr.map(function (l) { return '<li><span class="mono">' + escapeHtml(l.code) + '</span> ' + escapeHtml(l.desc) + (f ? ' — ' + f(l) : '') + '</li>'; }).join('') + '</ul>'; };
+      box.innerHTML = '<div class="ind-bom-head"><b>' + escapeHtml(r.bom.fg) + ' · BOM Rev ' + escapeHtml(r.bom.rev) + '</b> for ' + formatNum(r.batch.qty) + ' pcs <a href="' + escapeHtml(r.link) + '" target="_blank" rel="noopener">Product Library</a></div>' +
+        '<p>' + (ask.length ? plural(ask.length, 'item') + ' filled in with what ' + escapeHtml(no) + ' still needs: the BOM’s quantity, less what was issued to it and what open indents already ask for.' : 'Nothing left to ask for: everything on the BOM is issued or already asked for.') + '</p>' +
+        (short.length ? '<div class="ind-bom-warn"><b>Short in stock</b> — asked for what there is:' + li(short, function (l) { return 'needs ' + qtyPlain(l.toAsk) + ' ' + escapeHtml(l.unit) + ', ' + qtyPlain(l.balance) + ' in stock'; }) + '</div>' : '') +
+        (nocode.length ? '<div class="ind-bom-warn"><b>No RM code yet</b> — ask for these another way:' + li(nocode) + '</div>' : '') +
+        '<p class="muted">' + [done.length ? plural(done.length, 'item') + ' already issued or asked for' : '', made.length ? plural(made.length, 'element') + ' made here (not indented)' : ''].filter(Boolean).join(' · ') + '</p>';
+      saveIndentDraftSoon();
+    } catch (e) {
+      box.classList.remove('hidden');
+      box.textContent = e.message;
+    } finally { btn.disabled = false; btn.textContent = 'Fill from the batch’s BOM'; }
+  });
   fillBatches();
   indentFormRefill = fillBatches;
   if (!indentView.data || Date.now() - indentView.loadedAt > 60000) loadIndents(true);
