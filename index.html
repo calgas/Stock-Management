@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f3f0ea" id="metaThemeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="app-version" content="3.40.1">
+<meta name="app-version" content="3.40.2">
 <link rel="manifest" href="./manifest.json">
 <title>Stock Management</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
@@ -2009,6 +2009,38 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
 .cf-err { flex-basis: 100%; font-size: 12.5px; color: #c2410c; }
 .cf-err:empty { display: none; }
   /* CALGAS-APPS-CSS:END */
+
+  /* CALGAS brand (10 Dec 2026): the app's own icon and name; the company's TM
+     logo and name at the foot of the loader, under the sign-in card and at the
+     bottom of the sidebar (white on the always-dark sidebar, colour on light). */
+  .app-icon { border-radius: 22.4% !important; box-shadow: 0 0 0 1px rgba(255,255,255,0.12) !important; object-fit: cover; }
+  .splash-logo-inner img.app-icon { width: 72px; height: 72px; animation: none; }
+  .splash-title { font-weight: 800; }
+  .auth-brand { gap: 14px; margin-bottom: 24px; }
+  .auth-brand img.app-icon { height: 52px; width: 52px; padding: 0; background: none; box-sizing: border-box; }
+  [data-theme="dark"] .auth-brand img.app-icon { background: none; padding: 0; }
+  .auth-brand-name { font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; line-height: 1.2; }
+  .auth-brand .auth-brand-sub { margin-top: 3px; }
+  .rail-brand img.app-icon { height: 40px; width: 40px; }
+  .rail-brand-name { font-size: 15.5px; font-weight: 800; color: #fff; }
+  .rail-brand-sub { color: var(--rail-soft); text-transform: none; letter-spacing: 0.01em; font-weight: 500; font-size: 11.5px; }
+  .mobile-brand img.app-icon { height: 34px; width: 34px; }
+  .mobile-brand-name { font-size: 14.5px; font-weight: 800; }
+  .about-hero img.app-icon { border-radius: 22.4%; }
+  .co-logo { display: block; height: 30px; width: auto; }
+  .co-name { display: block; font-size: 11px; line-height: 1.4; letter-spacing: 0.03em; color: var(--ink-soft); }
+  .co-on-dark { display: none; }
+  [data-theme="dark"] .co-on-dark { display: block; }
+  [data-theme="dark"] .co-on-light { display: none; }
+  .splash-co { position: absolute; left: 0; right: 0; bottom: calc(30px + env(safe-area-inset-bottom)); z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; opacity: 0.92; }
+  .center-screen { flex-direction: column; gap: 26px; }
+  .login-co { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .login-co .co-logo { height: 32px; }
+  .rail-co { padding: 4px 6px 16px; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .rail-co .co-logo { height: 27px; opacity: 0.95; }
+  .rail-co .co-name { margin-top: 7px; color: var(--rail-soft); }
+  .rail.collapsed .rail-co { display: none; }
+  @media (max-height: 520px) { .splash-co { display: none; } }
 </style>
 </head>
 <body>
@@ -2026,23 +2058,24 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
       <div class="cap-spark" aria-hidden="true"></div>
       <div class="splash-ring"></div>
       <div class="splash-logo-inner">
-        <img class="js-company-logo-icon" alt="">
+        <img class="js-app-icon app-icon" alt="">
       </div>
       <div class="cap-plate cap-plate-right" aria-hidden="true"></div>
     </div>
-    <h2 class="splash-title js-company-name"></h2>
-    <p class="splash-sub">Stock Management</p>
+    <h2 class="splash-title">Stock Management</h2>
+    <p class="splash-sub">RM, FG and trade stock</p>
     <div class="splash-pct" id="splashPct" aria-hidden="true">0%</div>
     <div class="splash-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="splashProgress">
       <div class="splash-progress-bar" id="splashProgressBar"></div>
     </div>
     <p class="splash-status" id="splashStatus">Starting up…</p>
   </div>
+  <div class="splash-co"><img class="co-logo co-on-light" src="./icons/calgas-logo.png" alt="CALGAS Capacitors" width="135" height="32"><img class="co-logo co-on-dark" src="./icons/calgas-logo-white.png" alt="CALGAS Capacitors" width="135" height="32"><span class="co-name">CALGAS Mobility Pvt. Ltd.</span></div>
 </div>
 
 <div id="setupScreen" class="center-screen hidden">
   <div class="auth-card setup-card">
-    <div class="auth-brand"><img class="js-company-logo-full" alt=""><div class="auth-brand-sub">Setup required</div></div>
+    <div class="auth-brand"><img class="js-app-icon app-icon" alt=""><div><div class="auth-brand-name">Stock Management</div><div class="auth-brand-sub">Setup required</div></div></div>
     <h1>One thing before this works</h1>
     <p class="lede">This page needs your Apps Script Web App URL. Open this file, find the line near the top of the script:</p>
     <code>const GOOGLE_API_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';</code>
@@ -2052,7 +2085,7 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
 
 <div id="loginScreen" class="center-screen hidden">
   <div class="auth-card">
-    <div class="auth-brand"><img class="js-company-logo-full" alt=""><div class="auth-brand-sub">Stock Management</div></div>
+    <div class="auth-brand"><img class="js-app-icon app-icon" alt=""><div><div class="auth-brand-name">Stock Management</div><div class="auth-brand-sub">CALGAS Capacitors</div></div></div>
     <h1>Sign in</h1>
     <p class="lede">Raw material and finished goods stock, in one place.</p>
     <form id="loginForm">
@@ -2063,11 +2096,12 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
     </form>
     <div class="auth-foot auth-foot-split"><button class="link-btn" id="showForgotBtn">Forgot password?</button><button class="link-btn" id="showEnterCodeBtn">Already have a code?</button></div>
   </div>
+  <div class="login-co"><img class="co-logo co-on-light" src="./icons/calgas-logo.png" alt="CALGAS Capacitors" width="135" height="32"><img class="co-logo co-on-dark" src="./icons/calgas-logo-white.png" alt="CALGAS Capacitors" width="135" height="32"><span class="co-name">CALGAS Mobility Pvt. Ltd.</span></div>
 </div>
 
 <div id="forgotScreen" class="center-screen hidden">
   <div class="auth-card">
-    <div class="auth-brand"><img class="js-company-logo-full" alt=""><div class="auth-brand-sub">Password reset</div></div>
+    <div class="auth-brand"><img class="js-app-icon app-icon" alt=""><div><div class="auth-brand-name">Stock Management</div><div class="auth-brand-sub">Password reset</div></div></div>
     <h1>Forgot password</h1>
     <p class="lede">Enter your username or email — if the account has an email on file, we'll send a 6-digit code.</p>
     <form id="forgotForm">
@@ -2077,11 +2111,12 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
     </form>
     <div class="auth-foot"><button class="link-btn" id="backToLoginBtn">Back to sign in</button></div>
   </div>
+  <div class="login-co"><img class="co-logo co-on-light" src="./icons/calgas-logo.png" alt="CALGAS Capacitors" width="135" height="32"><img class="co-logo co-on-dark" src="./icons/calgas-logo-white.png" alt="CALGAS Capacitors" width="135" height="32"><span class="co-name">CALGAS Mobility Pvt. Ltd.</span></div>
 </div>
 
 <div id="resetScreen" class="center-screen hidden">
   <div class="auth-card">
-    <div class="auth-brand"><img class="js-company-logo-full" alt=""><div class="auth-brand-sub">Password reset</div></div>
+    <div class="auth-brand"><img class="js-app-icon app-icon" alt=""><div><div class="auth-brand-name">Stock Management</div><div class="auth-brand-sub">Password reset</div></div></div>
     <h1>Enter your code</h1>
     <p class="lede">Enter your username or email, the 6-digit code from your inbox, and a new password.</p>
     <form id="resetForm">
@@ -2093,12 +2128,13 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
     </form>
     <div class="auth-foot"><button class="link-btn" id="resendOtpBtn">Resend code</button></div>
   </div>
+  <div class="login-co"><img class="co-logo co-on-light" src="./icons/calgas-logo.png" alt="CALGAS Capacitors" width="135" height="32"><img class="co-logo co-on-dark" src="./icons/calgas-logo-white.png" alt="CALGAS Capacitors" width="135" height="32"><span class="co-name">CALGAS Mobility Pvt. Ltd.</span></div>
 </div>
 
 </div>
 <div id="appShell" class="hidden">
   <nav class="rail">
-    <div class="rail-brand"><img class="js-company-logo-icon" alt=""><div><div class="rail-brand-name js-company-name"></div><div class="rail-brand-sub">Stock Management</div></div></div>
+    <div class="rail-brand"><img class="js-app-icon app-icon" alt=""><div><div class="rail-brand-name">Stock Management</div><div class="rail-brand-sub">RM, FG and trade stock</div></div></div>
 
     <div class="nav-indicator" id="navIndicator"></div>
     <a href="#" class="nav-link active" data-page="home">
@@ -2161,6 +2197,7 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
     </div>
 
     <div class="rail-footer">
+      <div class="rail-co"><img class="co-logo" src="./icons/calgas-logo-white.png" alt="CALGAS Capacitors" width="114" height="27"><span class="co-name">CALGAS Mobility Pvt. Ltd.</span></div>
       <button id="railToggleBtn" class="rail-btn rail-toggle" title="Collapse sidebar">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>Collapse</span>
@@ -2172,8 +2209,8 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
   <div class="main">
     <div class="topbar">
       <div class="mobile-brand hidden-desktop">
-        <img class="js-company-logo-icon" alt="">
-        <div><div class="mobile-brand-name js-company-name"></div><div class="mobile-brand-sub">Stock Management</div></div>
+        <img class="js-app-icon app-icon" alt="">
+        <div><div class="mobile-brand-name">Stock Management</div><div class="mobile-brand-sub">CALGAS Capacitors</div></div>
       </div>
       <div class="topbar-title" id="topbarTitle">
         <h2 id="topbarTitleText"></h2>
@@ -2582,7 +2619,7 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
       <div class="page-head"><h2>About</h2><p>What this app does, what it runs on, and who made it.</p></div>
       <div class="page-doc-body">
         <div class="db-card about-hero">
-          <img class="js-company-logo-icon" alt="">
+          <img class="js-app-icon app-icon" alt="">
           <div><h3>Stock Management</h3><p class="js-company-name"></p></div>
           <div class="about-chips"><span class="about-chip" id="aboutAppVersion"></span><span class="about-chip" id="aboutServerVersion">server …</span><span class="about-chip" id="aboutMode"></span></div>
         </div>
@@ -2976,11 +3013,12 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
 /* =========================================================================
    CONFIG & PWA SETUP
    ========================================================================= */
-const APP_VERSION = '3.40.1';
+const APP_VERSION = '3.40.2';
 const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbzs_aW0G-NvVvs-_Yk41d4esq1lkKVBTzQEQTrbbIKe7kQfoYdXD3cuhd6Wt2UQ6MU0/exec';
 const COMPANY_NAME = 'CALGAS CAPACITORS';
 const COMPANY_LOGO_ICON_URL = './logo/icon-192.png';
 const COMPANY_LOGO_FULL_URL = './logo/calgas-tm-logo.png';
+const APP_ICON_URL = './icons/icon-192.png'; // the app's own icon (10 Dec 2026)
 const PAGE_SIZE = 50;
 // Overview shows at most this many low/critical cards, most urgent first.
 const ALERT_CARD_LIMIT = 30;
@@ -3267,7 +3305,10 @@ const AppPrompts = (function () {
     watchFormErrors(cfg.errorSel || '.form-error, .modal-error');
     if (/[?&]u=\d+/.test(location.search)) { try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {} }
     build();
-    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; scheduleInstall('prompt'); });
+    // The browser only offers to install an app that isn't installed, so an
+    // offer means it was uninstalled since we noted it (uninstalling keeps the
+    // site's storage): forget the note and show the card again (10 Dec 2026).
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; if (!standalone()) store('installed'); scheduleInstall('prompt'); });
     window.addEventListener('appinstalled', () => { store('installed', '1'); hideInstall(); });
     if (isIOS() && !standalone()) scheduleInstall('ios');
     if (standalone()) store('installed', '1');
@@ -4449,6 +4490,7 @@ function applyBranding() {
   document.querySelectorAll('.js-company-name').forEach(function (el) { el.textContent = COMPANY_NAME; });
   document.querySelectorAll('.js-company-logo-icon').forEach(function (el) { el.src = COMPANY_LOGO_ICON_URL; el.alt = COMPANY_NAME; });
   document.querySelectorAll('.js-company-logo-full').forEach(function (el) { el.src = COMPANY_LOGO_FULL_URL; el.alt = COMPANY_NAME; });
+  document.querySelectorAll('.js-app-icon').forEach(function (el) { el.src = APP_ICON_URL; el.alt = ''; });
 }
 
 /* =========================================================================
