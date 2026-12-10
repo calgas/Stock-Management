@@ -24,7 +24,7 @@
 // of being stuck on an old cached one. Keep this in step with APP_VERSION
 // in index.html.
 const CACHE_PREFIX = 'calgas-shell-';
-const CACHE_VERSION = CACHE_PREFIX + 'v72';
+const CACHE_VERSION = CACHE_PREFIX + 'v73';
 const APP_SHELL = [
   './',
   './index.html',
@@ -32,6 +32,8 @@ const APP_SHELL = [
   './logo/icon-192.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/calgas-logo.png',
+  './icons/calgas-logo-white.png',
   './logo/calgas-tm-logo.png',
   './vendor/chart.umd.min.js',
   './vendor/xlsx.full.min.js'
