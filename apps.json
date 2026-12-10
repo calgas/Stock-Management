@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "apps": [
     {
       "id": "stock",
@@ -9,47 +9,52 @@
       "url": "https://calgas.github.io/Stock-Management/",
       "signin": "calgas",
       "desc": "RM, FG and Trade stock, indents, every movement in the ledger, and balances that add up.",
-      "icon": "<path d=\"M12 3 20.5 7.5v9L12 21l-8.5-4.5v-9L12 3Z\"/><path d=\"M3.8 7.7 12 12l8.2-4.3M12 12v9\"/>"
+      "icon": "<path d=\"M12 3 20.5 7.5v9L12 21l-8.5-4.5v-9L12 3Z\"/><path d=\"M3.8 7.7 12 12l8.2-4.3M12 12v9\"/>",
+      "img": "https://calgas.github.io/Stock-Management/icons/icon-192.png"
     },
     {
       "id": "orders",
       "name": "Orders & Dispatch",
       "category": "Orders",
-      "color": "#3A64A8",
+      "color": "#2F72BC",
       "url": "https://calgas.github.io/Orders-Dispatch/",
       "signin": "calgas",
       "desc": "Customer orders, the batches made for them, finished batches into stores, and dispatches with a printable delivery note.",
-      "icon": "<path d=\"M3 6h11v10H3zM14 9h4l3 3v4h-7\"/><circle cx=\"7\" cy=\"17.5\" r=\"1.8\"/><circle cx=\"17\" cy=\"17.5\" r=\"1.8\"/>"
+      "icon": "<path d=\"M3 6h11v10H3zM14 9h4l3 3v4h-7\"/><circle cx=\"7\" cy=\"17.5\" r=\"1.8\"/><circle cx=\"17\" cy=\"17.5\" r=\"1.8\"/>",
+      "img": "https://calgas.github.io/Orders-Dispatch/icons/icon-192.png"
     },
     {
       "id": "bct",
       "name": "Batch Card Tracker",
       "category": "Production",
-      "color": "#2E8562",
+      "color": "#5151C6",
       "url": "https://calgas.github.io/Batch-Card-Tracker/",
       "signin": "calgas",
       "desc": "The batch card for every capacitor batch, stage by stage from winding to final QA, with PQA sign-off.",
-      "icon": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18M8 15h3\"/>"
+      "icon": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18M8 15h3\"/>",
+      "img": "https://calgas.github.io/Batch-Card-Tracker/icons/icon-192.png"
     },
     {
       "id": "tasks",
       "name": "Calgas Tasks",
       "category": "Tasks",
-      "color": "#B04A66",
+      "color": "#2C8360",
       "url": "https://calgas.github.io/Tasks/",
       "signin": "tasks",
       "desc": "Tasks with who does them and who follows up, tracked until they are closed.",
-      "icon": "<path d=\"M9 6h11M9 12h11M9 18h11\"/><path d=\"M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17\"/>"
+      "icon": "<path d=\"M9 6h11M9 12h11M9 18h11\"/><path d=\"M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17\"/>",
+      "img": "https://calgas.github.io/Tasks/icons/icon-192.png"
     },
     {
       "id": "workforce",
       "name": "CALGAS Workforce",
       "category": "HR",
-      "color": "#7653A8",
+      "color": "#1C7E79",
       "url": "https://calgas.github.io/Workforce/",
       "signin": "workforce",
       "desc": "Attendance, leave, payslips and HR for the factory team.",
-      "icon": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5\"/><path d=\"M16 4.5a3.2 3.2 0 0 1 0 6.4M18 14.8c1.9.7 3 2.5 3 5.2\"/>"
+      "icon": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5\"/><path d=\"M16 4.5a3.2 3.2 0 0 1 0 6.4M18 14.8c1.9.7 3 2.5 3 5.2\"/>",
+      "img": "https://calgas.github.io/Workforce/icons/icon-192.png"
     },
     {
       "id": "products",
@@ -59,19 +64,21 @@
       "url": "https://calgas.github.io/Product-Library/",
       "signin": "calgas",
       "desc": "Every product's BOM and drawings, released by revision, with the RM check for each batch: what is in stock, low or short.",
-      "icon": "<path d=\"M7 3h7l5 5v13H7z\"/><path d=\"M14 3v5h5M10 12h6M10 16h6\"/>"
+      "icon": "<path d=\"M7 3h7l5 5v13H7z\"/><path d=\"M14 3v5h5M10 12h6M10 16h6\"/>",
+      "img": "https://calgas.github.io/Product-Library/icons/icon-192.png"
     },
     {
       "id": "caphub",
       "name": "CapHub",
       "category": "Engineering",
-      "color": "#17818C",
+      "color": "#24426E",
       "url": "https://calgas.github.io/CapHub/",
       "signin": "pin",
       "beta": true,
       "badge": "Beta testing",
       "desc": "Capacitor design: winding, potting, zinc spray and discharge, with a 3D view of each design before production.",
-      "icon": "<path d=\"M9 3v18M15 3v18\"/><path d=\"M3 12h6M15 12h6\"/>"
+      "icon": "<path d=\"M9 3v18M15 3v18\"/><path d=\"M3 12h6M15 12h6\"/>",
+      "img": "https://calgas.github.io/CapHub/icons/icon-192.png"
     },
     {
       "id": "website",
