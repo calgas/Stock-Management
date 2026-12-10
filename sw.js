@@ -24,15 +24,15 @@
 // of being stuck on an old cached one. Keep this in step with APP_VERSION
 // in index.html.
 const CACHE_PREFIX = 'calgas-shell-';
-const CACHE_VERSION = CACHE_PREFIX + 'v71';
+const CACHE_VERSION = CACHE_PREFIX + 'v72';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
   './logo/icon-192.png',
-  './logo/icon-512.png',
-  './logo/icon-512-maskable.png',
-  './logo/CALGAS%20CAPACITORS-logo-768x240.jpg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './logo/calgas-tm-logo.png',
   './vendor/chart.umd.min.js',
   './vendor/xlsx.full.min.js'
 ];
@@ -104,7 +104,8 @@ self.addEventListener('fetch', (e) => {
 // If that fails, a plain line shows instead. Open pages are told, so their
 // bell catches up.
 const PUSH_CACHE = 'calgas-stock-push';
-const ICON = './logo/icon-192.png';
+const ICON = './icons/icon-192.png';
+const BADGE = './icons/badge-96.png';
 
 async function latestNotification() {
   const cache = await caches.open(PUSH_CACHE);
@@ -124,7 +125,7 @@ async function latestNotification() {
 
 self.addEventListener('push', (e) => {
   e.waitUntil((async () => {
-    let title = 'Stock Management', options = { body: 'Something needs your attention. Open the app to see it.', icon: ICON, badge: ICON, tag: 'stock-notification', data: {} };
+    let title = 'Stock Management', options = { body: 'Something needs your attention. Open the app to see it.', icon: ICON, badge: BADGE, tag: 'stock-notification', data: {} };
     try {
       const d = await latestNotification();
       const n = d && d.items && d.items[0];
@@ -132,7 +133,7 @@ self.addEventListener('push', (e) => {
         title = n.Title;
         options = {
           body: n.Body + (d.unread > 1 ? '\n(' + (d.unread - 1) + ' more unread)' : ''),
-          icon: ICON, badge: ICON, tag: n.ID, timestamp: Number(n.Created_At) || Date.now(),
+          icon: ICON, badge: BADGE, tag: n.ID, timestamp: Number(n.Created_At) || Date.now(),
           data: { link: n.Link || '', id: n.ID }
         };
         if (self.navigator && self.navigator.setAppBadge) self.navigator.setAppBadge(d.unread).catch(() => {});
