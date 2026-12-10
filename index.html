@@ -384,6 +384,29 @@
   .rail.collapsed .nav-sub-link .nav-abbr { display: inline; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
 
   .rail-footer { margin-top: auto; padding-top: 20px; }
+  /* 3.41.0: the profile button replaces the name and Sign out. */
+  #profileBtn, #logoutBtn { display: none !important; }
+  .user-badge .me-chip { margin-left: 2px; }
+  @media (max-width: 780px) {
+    /* One row on a phone: app name at the left, then sync, bell and you.
+       Theme and Recalculate sit in the profile menu here. */
+    .topbar .user-badge { gap: 4px; flex-wrap: nowrap; }
+    #themeToggleBtn, #adminRecalcBtn { display: none !important; }
+    .user-badge .conn-badge { padding: 5px 9px; font-size: 11px; }
+    .mobile-brand { min-width: 0; flex: 1 1 auto; }
+    .mobile-brand > div { min-width: 0; }
+    .mobile-brand-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
+  /* 3.41.0: the name at the top and the company mark and Collapse at the
+     foot stay put; only the list of pages between them scrolls. */
+  .rail { overflow: hidden; }
+  .rail-brand, .rail-footer { flex: 0 0 auto; }
+  .rail-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; position: relative; margin: 0 -16px; padding: 0 16px 8px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.18) transparent; overscroll-behavior: contain; }
+  .rail-scroll::-webkit-scrollbar { width: 6px; }
+  .rail-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 3px; }
+  .rail.collapsed .rail-scroll { margin: 0 -12px; padding: 0 12px 8px; }
+  .rail-scroll.is-scrolled { box-shadow: inset 0 10px 8px -8px rgba(0,0,0,0.35); }
+  @media (max-width: 780px) { .rail-scroll { display: contents; } }
   .rail-btn { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: var(--rail-soft); padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 12px; transition: all 0.2s; }
   .rail-btn:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.2); }
   .rail-btn:active { transform: scale(0.97); }
@@ -868,7 +891,8 @@
   .ind-st.is-mute { color: var(--muted, #777); }
   .ind-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 14px; }
   .ind-lines-head { display: flex; gap: 10px; align-items: baseline; margin: 10px 0 6px; flex-wrap: wrap; }
-  .ind-line { display: grid; grid-template-columns: minmax(180px, 1.6fr) 110px 44px 40px; grid-template-areas: "item qty unit rm" "note note note note" "info info info info"; gap: 8px 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+  .ind-line { display: grid; grid-template-columns: minmax(120px, 0.75fr) minmax(180px, 1.6fr) 110px 44px 40px; grid-template-areas: "cat item qty unit rm" "note note note note note" "info info info info info"; gap: 8px 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+  .ind-f-cat { grid-area: cat; min-width: 0; }
   .ind-line .field { margin: 0; } .ind-line .field input { width: 100%; }
   .ind-f-item { grid-area: item; min-width: 0; } .ind-f-qty { grid-area: qty; } .ind-unit { grid-area: unit; font-size: 13px; } .ind-rm { grid-area: rm; }
   .ind-f-note { grid-area: note; } .ind-line .ind-line-info { grid-area: info; margin: -2px 0 0; }
@@ -934,7 +958,7 @@
   }
   .ind-ask { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 12px; }
   .ind-actions { flex-wrap: wrap; gap: 8px; }
-  @media (max-width: 760px) { .ind-line { grid-template-columns: 1fr 44px 40px; grid-template-areas: "item item item" "qty unit rm" "note note note" "info info info"; } }
+  @media (max-width: 760px) { .ind-line { grid-template-columns: 1fr 44px 40px; grid-template-areas: "cat cat cat" "item item item" "qty unit rm" "note note note" "info info info"; } }
   #confirmModal { z-index: 120 !important; } /* above a box it is asked from (3.37.0) */
   .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 23, 28, 0.6); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 100; animation: fadeIn 0.18s var(--ease); }
   .modal { width: 100%; max-width: 460px; max-height: calc(90vh / var(--app-zoom, 1)); overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4); padding: 32px; animation: modalPop 0.22s var(--spring) both; }
@@ -1119,6 +1143,38 @@
                  border: 1px solid var(--line); background: transparent; font: inherit; font-size: 11.5px; font-weight: 700;
                  color: var(--ink); cursor: pointer; vertical-align: middle; line-height: 1.6; }
   .attach-chip.is-empty { color: var(--ink-soft); font-weight: 600; opacity: .7; }
+  .attach-chip svg { flex: 0 0 auto; }
+  /* 3.41.0: ledger rows one line high, like the stock tables — long names
+     and references are cut short, with the whole text on hover. */
+  .type-cell { display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; vertical-align: middle; }
+  .type-cell .rev-tag { margin: 0; }
+  .type-cell .attach-chip { margin-left: 0; }
+  @media (min-width: 781px) {
+    /* Fixed columns, so every column fits the page: the name takes what is
+       left, the rest have set widths. */
+    #page-ledger table, #page-ledger .table-scroll table { table-layout: fixed; min-width: 940px; }
+    #page-ledger thead th { padding: 14px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #page-ledger thead th[data-col="ts"] { width: 142px; }
+    #page-ledger thead th[data-col="code"] { width: 136px; }
+    #page-ledger thead th[data-col="type"] { width: 132px; }
+    #page-ledger thead th[data-col="qty"] { width: 86px; }
+    #page-ledger thead th[data-col="department"] { width: 8%; }
+    #page-ledger thead th[data-col="reference"] { width: 12%; }
+    #page-ledger thead th[data-col="enteredBy"] { width: 7%; }
+    #page-ledger thead th.ledger-actions-col { width: 100px; }
+    #page-ledger tbody td.ledger-actions-col { overflow: visible; }
+    #page-ledger thead th { font-size: 11px; letter-spacing: .05em; }
+    #page-ledger tbody td { padding: 13px 10px; font-size: 13.5px; vertical-align: middle; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #page-ledger tbody td:first-child, #page-ledger thead th:first-child { padding-left: 18px; }
+    #page-ledger .ldg-date { color: var(--ink-soft); font-size: 12.5px; font-family: var(--font-ui); }
+    #page-ledger .ldg-code { font-size: 12.5px; }
+    #page-ledger .ldg-name .cell-clip { font-weight: 600; }
+    #page-ledger .ldg-ref .cell-clip, #page-ledger .ldg-user .cell-clip { color: var(--ink-soft); }
+    #page-ledger .ldg-qty { font-weight: 700; }
+    #page-ledger .ldg-type { overflow: visible; }
+    #page-ledger .txn-pill { padding: 3px 10px; font-size: 12px; }
+  }
+  @media (max-width: 780px) { .cell-clip { overflow-wrap: anywhere; } }
   .attach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin: 6px 0 12px; }
   .attach-tile { position: relative; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
   .attach-open { display: block; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; text-align: left; font: inherit; color: inherit; }
@@ -1577,7 +1633,7 @@
   .pc-table-wrap { padding: 0; overflow-x: auto; }
   .pc-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   .pc-table th { position: sticky; top: 0; background: var(--panel); text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .06em; padding: 11px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-  .pc-table td { padding: 9px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; color: var(--ink); }
+  .pc-table td { padding: 9px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; color: var(--ink); }
   .pc-table tr.is-off td { color: var(--ink-faint); }
   .pc-table .mono { white-space: nowrap; }
   .pc-cat { margin-bottom: 14px; }
@@ -1615,6 +1671,55 @@
   .pcr-note { margin-top: 10px; font-size: 13.5px; color: var(--ink-soft); font-style: italic; }
   .pcr-dec { margin-top: 10px; font-size: 13px; color: var(--ink-soft); }
   .pcr-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  /* 3.41.0: copy, edit and delete on each code; Approvals as one table. */
+  .item-bom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  .item-bom .btn-compact { display: inline-flex; align-items: center; gap: 6px; }
+  .item-bom-st { font-size: 12.5px; color: var(--ink-soft); flex-basis: 100%; }
+  .item-bom-st:empty { display: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .pc-table td.pc-acts { white-space: nowrap; text-align: right; width: 1%; vertical-align: middle; padding-top: 6px; padding-bottom: 6px; }
+  .pc-table th.pc-acts { text-align: right; }
+  .pc-act { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink-soft); margin-left: 4px; vertical-align: middle; transition: background .15s, color .15s, border-color .15s; }
+  .pc-act:first-child { margin-left: 0; }
+  .pc-act svg { width: 15px; height: 15px; }
+  .pc-act:hover:not(:disabled) { background: var(--copper-soft); border-color: var(--copper-soft); color: var(--copper); }
+  .pc-act.is-del:hover:not(:disabled) { background: var(--critical-soft); border-color: var(--critical-soft); color: var(--critical-ink); }
+  .pc-act:disabled { opacity: .32; cursor: not-allowed; }
+  .pc-act.is-done { color: var(--ok-ink); border-color: var(--ok-soft); background: var(--ok-soft); }
+  .pc-code-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .pc-code-row .pc-code { min-width: 0; }
+  .pc-code-row .pc-act { flex: 0 0 auto; }
+  .pc-last { margin-top: 12px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--ok-soft); color: var(--ok-ink); font-size: 13px; }
+  .pc-last > div { min-width: 0; flex: 1; }
+  .pc-last b { display: block; font-family: var(--font-mono); font-size: 13.5px; color: var(--ink); word-break: break-all; }
+  .pc-last span { display: block; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pcr-table td { vertical-align: middle; }
+  .pcr-table tr.is-focus td { background: var(--copper-soft); }
+  .pcr-table .pcr-c-code { font-family: var(--font-mono); font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+  .pcr-table .pcr-c-name { font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+  .pcr-table .pcr-c-facts { font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
+  .pcr-table .pcr-c-facts b { color: var(--ink); font-weight: 600; }
+  .pcr-table .pcr-c-adds { font-size: 12px; color: var(--copper-ink); margin-top: 3px; }
+  .pcr-table .pcr-c-note { font-size: 12px; color: var(--ink-soft); font-style: italic; margin-top: 3px; }
+  .pcr-table .pcr-c-who { font-size: 12.5px; white-space: nowrap; }
+  .pcr-table .pcr-c-who small { display: block; color: var(--ink-faint); font-size: 11.5px; }
+  .pcr-table .pcr-actions { margin: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 6px; }
+  .pcr-table .pcr-c-dec { font-size: 12.5px; color: var(--ink-soft); max-width: 300px; }
+  .pcr-table .pcr-id { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .pcr-table .pcr-id .mono { font-size: 12px; color: var(--ink-faint); }
+  @media (max-width: 780px) {
+    .pcr-table thead { display: none; }
+    .pcr-table, .pcr-table tbody { display: block; }
+    .pcr-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 14px; border-bottom: 1px solid var(--line-soft); }
+    .pcr-table td { display: block; border: 0; padding: 0; }
+    .pcr-table td.pcr-c-main { grid-column: 1 / -1; order: 2; }
+    .pcr-table td.pcr-c-x { grid-column: 1 / -1; order: 3; }
+    .pcr-table td.pcr-c-idcell { order: 1; }
+    .pcr-table td.pcr-c-whocell { order: 1; text-align: right; }
+    .pcr-table td.pcr-c-act { grid-column: 1 / -1; order: 4; }
+    .pcr-table .pcr-actions { justify-content: flex-start; flex-wrap: wrap; margin-top: 6px; }
+    .pcr-table .pcr-id { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  }
   .fg-index { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 14px; align-items: start; }
   .fg-index .pc-cat { margin-bottom: 0; } .fg-index .pc-table td { vertical-align: middle; }
   @media (max-width: 560px) { .fg-index { grid-template-columns: minmax(0, 1fr); } }
@@ -1760,7 +1865,48 @@
   .ro-status.is-critical { background: var(--critical); }
   .ro-status.is-low { background: var(--low); }
   .ro-mail { margin-bottom: 14px; }
-  .dd-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  /* 3.41.0: the lists down the side, the chosen one as a table beside them. */
+  .dd-shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .dd-picker { display: flex; flex-direction: column; gap: 2px; position: sticky; top: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow-sm); }
+  .dd-group { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); padding: 10px 10px 4px; }
+  .dd-group:first-child { padding-top: 2px; }
+  .dd-nav-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; background: none; color: var(--ink-soft); font-size: 13.5px; font-weight: 600; text-align: left; transition: background .15s, color .15s; }
+  .dd-nav-btn span { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint); background: var(--line-soft); border-radius: 99px; padding: 1px 8px; }
+  .dd-nav-btn:hover { background: var(--hover-surface); color: var(--ink); }
+  .dd-nav-btn.is-on { background: var(--copper-soft); color: var(--copper-ink); }
+  .dd-nav-btn.is-on span { background: var(--copper); color: #fff; }
+  .dd-card { max-width: none; }
+  .dd-card .db-card-head { align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .dd-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .dd-tools .dd-add { flex: 1 1 320px; margin: 0; }
+  .dd-tools .dd-search { flex: 0 1 220px; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 14px; }
+  .dd-grid { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .dd-grid-head, .dd-grid .dd-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 150px 150px; align-items: center; gap: 10px; padding: 0 12px; }
+  .dd-grid.no-usage .dd-grid-head, .dd-grid.no-usage .dd-row { grid-template-columns: 44px minmax(0, 1fr) 150px; }
+  .dd-grid-head { height: 38px; background: var(--line-soft); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+  .dd-grid-head .dd-h-act { text-align: right; }
+  .dd-grid .dd-row { min-height: 48px; border-top: 1px solid var(--line-soft); padding-top: 6px; padding-bottom: 6px; flex-wrap: nowrap; justify-content: initial; }
+  .dd-grid .dd-row:hover { background: var(--hover-surface); }
+  .dd-n { font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
+  .dd-use { font-size: 12.5px; color: var(--ink-soft); }
+  .dd-use.is-zero { color: var(--ink-faint); }
+  .dd-grid .dd-actions { justify-content: flex-end; gap: 4px; }
+  .dd-grid .dd-row.is-editing { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border-radius: 0; }
+  .dd-grid .dd-row.is-editing .dd-actions { margin-left: auto; }
+  .dd-empty { padding: 26px; text-align: center; color: var(--ink-faint); font-size: 13.5px; }
+  @media (max-width: 900px) {
+    .dd-shell { grid-template-columns: minmax(0, 1fr); }
+    .dd-picker { position: static; flex-direction: row; overflow-x: auto; padding: 6px; gap: 6px; scrollbar-width: none; }
+    .dd-picker::-webkit-scrollbar { display: none; }
+    .dd-group { display: none; }
+    .dd-nav-btn { width: auto; white-space: nowrap; flex: 0 0 auto; }
+    .dd-grid-head { display: none; }
+    .dd-grid .dd-row, .dd-grid.no-usage .dd-row { grid-template-columns: 30px minmax(0, 1fr) auto; }
+    .dd-grid .dd-row .dd-use { grid-column: 2; grid-row: 2; margin-top: -4px; }
+    .dd-grid .dd-row .dd-actions { grid-column: 3; grid-row: 1 / span 2; }
+    .dd-tools .dd-search { flex: 1 1 100%; }
+  }
+  .dd-picker-old { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   .dd-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 99px; background: var(--panel); border: 1px solid var(--line); color: var(--ink-soft); font-size: 13px; font-weight: 600; }
   .dd-chip span { font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); }
   .dd-chip.is-on { background: var(--ink); color: var(--panel); border-color: var(--ink); }
@@ -2009,6 +2155,110 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
 .cf-err { flex-basis: 100%; font-size: 12.5px; color: #c2410c; }
 .cf-err:empty { display: none; }
   /* CALGAS-APPS-CSS:END */
+  /* CALGAS-SHELL-CSS:BEGIN */
+/* CALGAS SHELL (Dec 2026) — folding sidebar sections, Collapse, the profile
+   button and menu, and the About block. Shared by every app (build.py;
+   Stock Management carries a copy between the CALGAS-SHELL markers). */
+
+/* Sidebar sections that fold. */
+.nav-fold { display: flex; align-items: center; gap: 8px; width: 100%; background: none; border: 0; cursor: pointer; text-align: left; font: inherit; border-radius: 8px; transition: color .15s; }
+.nav-fold.nav-sec { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #858d99; padding: 14px 11px 6px; }
+@media (hover: hover) { .nav-fold:hover { color: var(--rail-ink, #f3f0ea); } }
+.nav-fold .nav-chev { margin-left: auto; flex: none; transition: transform .2s ease; opacity: .8; }
+.nav-fold[aria-expanded="true"] .nav-chev { transform: rotate(90deg); }
+.nav-fold-n { font-style: normal; font-family: var(--mono, var(--font-mono, monospace)); font-size: 10px; letter-spacing: 0; font-weight: 700; padding: 0 6px; border-radius: 99px; background: var(--copper, #b5652e); color: #fff; line-height: 16px; }
+.nav-fold[aria-expanded="true"] .nav-fold-n { display: none; }
+.nav-grp { display: flex; flex-direction: column; gap: 2px; }
+.nav-grp.folded { display: none; }
+@media (max-width: 1180px) { .nav-grp, .nav-grp.folded { display: contents; } }
+
+/* Collapse (desktop only; tablets already have the narrow sidebar). */
+.rail-collapse { margin: 6px 14px 10px; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; border-radius: 10px; border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.03); color: var(--rail-soft, #9aa3ae); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background .15s, color .15s; }
+.rail-collapse:hover { background: rgba(255,255,255,.07); color: #fff; }
+.rail-collapse svg { transition: transform .2s ease; }
+@media (max-width: 1180px) { .rail-collapse { display: none !important; } }
+@media (min-width: 1181px) {
+  .shell { transition: grid-template-columns .2s ease; }
+  .shell.rail-mini { grid-template-columns: 86px minmax(0, 1fr); }
+  .shell.rail-mini .brand { justify-content: center; padding: 16px 8px 12px; }
+  .shell.rail-mini .brand > div:last-child { display: none; }
+  .shell.rail-mini .nav { padding: 6px 8px; gap: 4px; }
+  .shell.rail-mini .nav-sec, .shell.rail-mini .nav-stage { display: none !important; }
+  .shell.rail-mini .nav-grp, .shell.rail-mini .nav-grp.folded { display: contents; }
+  .shell.rail-mini .nav-link { flex-direction: column; justify-content: center; gap: 4px; min-height: 58px; padding: 8px 3px; font-size: 10.5px; font-weight: 600; text-align: center; border-radius: 14px; line-height: 1.2; }
+  .shell.rail-mini .nav-link .icon { width: 22px; height: 22px; }
+  .shell.rail-mini .nav-link.on::before { left: -8px; top: 14px; bottom: 14px; }
+  .shell.rail-mini .nav-link .count { position: absolute; top: 4px; right: 8px; margin: 0; padding: 0 5px; font-size: 10px; }
+  .shell.rail-mini .rail-co { display: none; }
+  .shell.rail-mini .rail-foot { flex-direction: column; padding: 10px 6px 14px; gap: 6px; }
+  .shell.rail-mini .rail-foot .who { display: none; }
+  .shell.rail-mini .rail-collapse { margin: 6px 12px 10px; }
+  .shell.rail-mini .rail-collapse span { display: none; }
+  .shell.rail-mini .rail-collapse svg { transform: rotate(180deg); }
+}
+
+/* Avatars with a photo. */
+.avatar.has-photo, .me-av { overflow: hidden; }
+.avatar.has-photo { padding: 0; background: none; }
+.avatar.has-photo img, .me-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* The profile button. */
+.me-chip { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 9px 0 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: inherit; cursor: pointer; max-width: 230px; flex: none; transition: border-color .15s, background .15s; }
+@media (hover: hover) { .me-chip:hover { background: var(--hover, var(--hover-surface)); } }
+.me-chip[aria-expanded="true"] { border-color: var(--copper, #b5652e); }
+.me-av { width: 32px; height: 32px; border-radius: 9px; flex: none; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12.5px; color: #fff;
+  background: linear-gradient(135deg, var(--copper, #b5652e), var(--copper-deep, #8a4a20)); letter-spacing: .02em; }
+.me-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; text-align: left; }
+.me-txt b { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.me-txt small { font-size: 11px; color: var(--ink-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.me-caret { color: var(--ink-faint); flex: none; }
+@media (max-width: 1180px) { .me-chip .me-txt { display: none; } .me-chip { padding: 0 6px 0 4px; gap: 4px; } }
+@media (max-width: 780px) { .me-chip { height: 40px; width: 40px; padding: 0; border: 0; background: none; justify-content: center; } .me-chip .me-caret { display: none; } .me-chip .me-av { width: 34px; height: 34px; border-radius: 50%; } }
+
+/* Its menu. */
+.me-pop { position: fixed; z-index: 80; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-lift, 0 18px 50px rgba(0,0,0,.25)); padding: 8px;
+  animation: me-in .16s ease; }
+.me-pop.hidden { display: none; }
+@keyframes me-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.me-pop-head { display: flex; gap: 13px; align-items: center; padding: 10px 10px 14px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.me-av.me-av-lg { width: 58px; height: 58px; border-radius: 16px; font-size: 19px; }
+.me-pop-who { min-width: 0; flex: 1; }
+.me-pop-who b { display: block; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.me-pop-who small { display: block; font-size: 12px; color: var(--ink-faint); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.me-photo-acts { display: flex; gap: 6px; margin-top: 9px; }
+.me-photo-acts button { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--paper); color: var(--ink-soft); cursor: pointer; }
+.me-photo-acts button:hover { color: var(--ink); border-color: var(--copper, #b5652e); }
+.me-item { display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 12px; border-radius: 10px; font: inherit; font-size: 13.5px; color: var(--ink); background: none; border: 0;
+  text-align: left; cursor: pointer; text-decoration: none; }
+.me-item svg { color: var(--ink-soft); flex: none; }
+@media (hover: hover) { .me-item:hover { background: var(--hover, var(--hover-surface)); } }
+.me-item.me-out { color: var(--bad, var(--critical, #c0392b)); } .me-item.me-out svg { color: currentColor; }
+
+/* About: this device. */
+.cm-dev { display: flex; flex-direction: column; gap: 12px; }
+.cm-dev-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+.cm-dev-row > span { flex: 1; min-width: 200px; }
+.cm-dev-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.cm-dev-btn:hover { border-color: var(--copper, #b5652e); }
+.cm-dev-btn.cm-dev-main { background: var(--copper, #b5652e); border-color: transparent; color: #fff; }
+.cm-dev-ok { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--ok-ink, #2c8360); }
+
+/* Room for the page title on narrower desktops. */
+@media (min-width: 1181px) and (max-width: 1560px) {
+  .topbar .search { width: 220px; }
+  .topbar #syncText { display: none; }
+  .me-chip { max-width: 180px; }
+}
+
+/* The profile button at the top carries the person and Sign out, so the
+   sidebar's foot keeps just the company mark and Collapse (3.41.0). */
+body.has-me-chip .rail-foot { display: none; }
+body.has-me-chip .rail-collapse { margin-bottom: 16px; }
+  /* CALGAS-SHELL-CSS:END */
 
   /* CALGAS brand (10 Dec 2026): the app's own icon and name; the company's TM
      logo and name at the foot of the loader, under the sign-in card and at the
@@ -2136,6 +2386,7 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
   <nav class="rail">
     <div class="rail-brand"><img class="js-app-icon app-icon" alt=""><div><div class="rail-brand-name">Stock Management</div><div class="rail-brand-sub">RM, FG and trade stock</div></div></div>
 
+    <div class="rail-scroll">
     <div class="nav-indicator" id="navIndicator"></div>
     <a href="#" class="nav-link active" data-page="home">
       <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M2 7L8 2L14 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 6.5V13.5H12V6.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -2194,6 +2445,7 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
         <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
       </div>
       </div>
+    </div>
     </div>
 
     <div class="rail-footer">
@@ -2482,9 +2734,9 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
               <th class="sortable" data-col="name">Name</th>
               <th class="sortable" data-col="type">Type</th>
               <th class="sortable" data-col="qty" style="text-align:right">Qty</th>
-              <th class="sortable" data-col="department">Department</th>
+              <th class="sortable" data-col="department" title="Department">Dept.</th>
               <th class="sortable" data-col="reference">Reference</th>
-              <th class="sortable" data-col="enteredBy">Entered by</th>
+              <th class="sortable" data-col="enteredBy" title="Entered by">By</th>
               <th class="actions-head ledger-actions-col hidden" style="text-align:center">Fix</th>
             </tr></thead>
             <tbody id="ldgTableBody"></tbody>
@@ -2588,8 +2840,10 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
     <section class="page page-doc hidden" id="page-dropdowns">
       <div class="page-head"><h2>Dropdowns</h2><p>The lists the app&rsquo;s forms offer: categories, units, suppliers, holidays. Changes show the next time a form opens.</p></div>
       <div class="page-doc-body tool-page">
-        <div class="dd-picker" id="ddPicker"></div>
-        <div id="ddBody"></div>
+        <div class="dd-shell">
+          <nav class="dd-picker" id="ddPicker" aria-label="Lists"></nav>
+          <div id="ddBody"></div>
+        </div>
       </div>
     </section>
 
@@ -2642,6 +2896,10 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
           <div class="db-card">
             <div class="db-card-head"><div><h3 class="db-card-title">You</h3></div></div>
             <dl class="about-kv" id="aboutYou"></dl>
+          </div>
+          <div class="db-card">
+            <div class="db-card-head"><div><h3 class="db-card-title">This device</h3><p class="db-card-sub">Install the app, or start fresh here.</p></div></div>
+            <div id="aboutDevice"></div>
           </div>
           <div class="db-card">
             <div class="db-card-head"><div><h3 class="db-card-title">Help</h3><p class="db-card-sub">Something to suggest, or something not working?</p></div></div>
@@ -3013,7 +3271,7 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
 /* =========================================================================
    CONFIG & PWA SETUP
    ========================================================================= */
-const APP_VERSION = '3.40.2';
+const APP_VERSION = '3.41.0';
 const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbzs_aW0G-NvVvs-_Yk41d4esq1lkKVBTzQEQTrbbIKe7kQfoYdXD3cuhd6Wt2UQ6MU0/exec';
 const COMPANY_NAME = 'CALGAS CAPACITORS';
 const COMPANY_LOGO_ICON_URL = './logo/icon-192.png';
@@ -3230,7 +3488,7 @@ const AppPrompts = (function () {
       deferred.prompt();
       const choice = await deferred.userChoice;
       deferred = null;
-      if (choice && choice.outcome === 'accepted') { store('installed', '1'); hideInstall(); }
+      if (choice && choice.outcome === 'accepted') { store('installed', '1'); hideInstall(); changed(); }
       else { swrite('install_later', '1'); hideInstall(); }
     } catch (e) { hideInstall(); }
     finally { b.disabled = false; }
@@ -3308,8 +3566,8 @@ const AppPrompts = (function () {
     // The browser only offers to install an app that isn't installed, so an
     // offer means it was uninstalled since we noted it (uninstalling keeps the
     // site's storage): forget the note and show the card again (10 Dec 2026).
-    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; if (!standalone()) store('installed'); scheduleInstall('prompt'); });
-    window.addEventListener('appinstalled', () => { store('installed', '1'); hideInstall(); });
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; if (!standalone()) store('installed'); scheduleInstall('prompt'); changed(); });
+    window.addEventListener('appinstalled', () => { store('installed', '1'); hideInstall(); deferred = null; changed(); });
     if (isIOS() && !standalone()) scheduleInstall('ios');
     if (standalone()) store('installed', '1');
 
@@ -3343,7 +3601,17 @@ const AppPrompts = (function () {
     setTimeout(check, 8000);
   }
 
-  return { init: init, check: check, _state: () => ({ updateFound, newVersion, waiting: !!waiting, deferred: !!deferred }) };
+  /* ---------------- for the About page (Dec 2026) ---------------- */
+  // installed: running as the installed app · ready: the browser can install
+  // it now · ios: Share → Add to Home Screen · manual: the browser's own menu.
+  function changed() { try { window.dispatchEvent(new Event('calgas-install-change')); } catch (e) {} }
+  function installState() { return standalone() ? 'installed' : deferred ? 'ready' : isIOS() ? 'ios' : 'manual'; }
+  function installNow() {
+    if (deferred) { goInstall(); return true; }
+    if (isIOS() && $id('apInstall')) { showInstall('ios'); return true; }
+    return false;
+  }
+  return { init: init, check: check, installState: installState, installNow: installNow, _state: () => ({ updateFound, newVersion, waiting: !!waiting, deferred: !!deferred }) };
 })();
 
 // Stock Management's settings for the shared prompts. They register the
@@ -3505,6 +3773,352 @@ var CalgasFiles = (function () {
   return { mount: mount };
 })();
 /* CALGAS-APPS-JS:END */
+/* CALGAS-SHELL-JS:BEGIN */
+/* =========================================================================
+   CALGAS SHELL — the parts every CALGAS app shares (source:
+   apps-backend/shared/calgas-shell.js; Stock Management carries a copy
+   between the CALGAS-SHELL markers, written by shared/sync_stock.py).
+
+   - Sidebar sections fold: each section (".nav-sec" and the links under it)
+     starts folded, except the one holding the open page; a folded section
+     shows the sum of its red counts. Your opening and folding is kept until
+     the app is closed.
+   - Collapse (desktop): the sidebar narrows to icons; remembered.
+   - Profile button at the right of the top bar: your photo (or initials),
+     name and role; its menu changes or removes the photo, switches the
+     theme, opens About and signs out. The photo is kept on the server
+     (C.photo.load / C.photo.save) and on this device for a quick start.
+   - About tools: install the app (when it isn't) and clear this app's data
+     on this device for a fresh start (its own keys, caches and service
+     worker only; the other CALGAS apps on this browser are left alone).
+   ========================================================================= */
+const CalgasShell = (function () {
+  let C = { key: 'app_', nav: '#nav', shell: '.shell', rail: '.rail' };
+  const $q = (s, r) => (r || document).querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+  const ssGet = (k) => { try { return sessionStorage.getItem(C.key + k); } catch (e) { return null; } };
+  const ssSet = (k, v) => { try { sessionStorage.setItem(C.key + k, v); } catch (e) {} };
+  const toast = (m, bad) => { try { if (C.toast) C.toast(m, bad); } catch (e) {} };
+  const SVG = (d, w) => '<svg viewBox="0 0 24 24" width="' + (w || 18) + '" height="' + (w || 18) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const I = {
+    chev: '<path d="m9 6 6 6-6 6"/>',
+    left: '<path d="m15 6-6 6 6 6"/>',
+    cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 7 7 0 1 0 20 14.5z"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    out: '<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h11"/>',
+    caret: '<path d="m7 10 5 5 5-5"/>',
+    down: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
+    fresh: '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>',
+    tick: '<path d="m5 12 5 5L20 7"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/>'
+  };
+
+  /* ---------------- sidebar sections that fold ---------------- */
+  function foldNav() {
+    const nav = $q(C.nav);
+    if (!nav) return;
+    const secs = Array.prototype.filter.call(nav.children, (el) => el.classList.contains('nav-sec') && !el.classList.contains('nav-fold'));
+    if (!secs.length) return;
+    secs.forEach((sec) => {
+      const name = sec.textContent.trim();
+      const items = [];
+      let n = sec.nextElementSibling;
+      while (n && !n.classList.contains('nav-sec')) { items.push(n); n = n.nextElementSibling; }
+      if (!items.length) { sec.remove(); return; }
+      const grp = document.createElement('div');
+      grp.className = 'nav-grp';
+      items.forEach((i) => grp.appendChild(i));
+      const active = !!grp.querySelector('.on');
+      const saved = ssGet('nav:' + name);
+      const open = active || saved === '1';
+      let hot = 0;
+      grp.querySelectorAll('.count.hot').forEach((c) => { hot += Number(String(c.textContent).replace(/[^\d]/g, '')) || 0; });
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nav-sec nav-fold';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.innerHTML = '<span>' + esc(name) + '</span>' + (hot ? '<em class="nav-fold-n">' + hot + '</em>' : '') + SVG(I.chev, 14).replace('<svg ', '<svg class="nav-chev" ');
+      if (!open) grp.classList.add('folded');
+      btn.addEventListener('click', () => {
+        const now = grp.classList.toggle('folded');
+        btn.setAttribute('aria-expanded', now ? 'false' : 'true');
+        ssSet('nav:' + name, now ? '0' : '1');
+      });
+      sec.replaceWith(btn);
+      btn.after(grp);
+    });
+  }
+  function watchNav() {
+    const nav = $q(C.nav);
+    if (!nav || nav._cmWatch) return;
+    nav._cmWatch = new MutationObserver(() => foldNav());
+    nav._cmWatch.observe(nav, { childList: true });
+    foldNav();
+  }
+
+  /* ---------------- Collapse (desktop) ---------------- */
+  function setMini(on) {
+    const sh = $q(C.shell);
+    if (!sh) return;
+    sh.classList.toggle('rail-mini', !!on);
+    lsSet(C.key + 'rail_mini', on ? '1' : null);
+    const b = $q('#railCollapse');
+    if (b) { b.title = on ? 'Expand the sidebar' : 'Collapse the sidebar'; b.setAttribute('aria-label', b.title); b.querySelector('span').textContent = on ? 'Expand' : 'Collapse'; }
+  }
+  function setupCollapse() {
+    const rail = $q(C.rail);
+    if (!rail || $q('#railCollapse')) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'railCollapse'; b.className = 'rail-collapse';
+    b.innerHTML = SVG(I.left, 16) + '<span>Collapse</span>';
+    b.addEventListener('click', () => setMini(!$q(C.shell).classList.contains('rail-mini')));
+    const foot = rail.querySelector('.rail-foot');
+    rail.insertBefore(b, foot || null);
+    setMini(lsGet(C.key + 'rail_mini') === '1');
+  }
+
+  /* ---------------- profile button, menu and photo ---------------- */
+  let P = null;           // profile settings for this app
+  let photo = '';         // data: URL of the photo, or ''
+  let pop = null;
+  function user() { try { return (P && P.user && P.user()) || {}; } catch (e) { return {}; } }
+  function initials(name) { return String(name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?'; }
+  function photoKey() { const u = user(); return (P.photoKey || C.key + 'photo:') + String(u.username || '').toLowerCase(); }
+  function avHtml(cls) {
+    const u = user();
+    return '<span class="me-av ' + (cls || '') + '">' + (photo ? '<img src="' + esc(photo) + '" alt="">' : esc(initials(u.name || u.username))) + '</span>';
+  }
+  function paint() {
+    if (!P) return;
+    const u = user();
+    const chip = $q('#meChip');
+    if (chip) {
+      chip.innerHTML = avHtml() + '<span class="me-txt"><b>' + esc(u.name || u.username || '') + '</b><small>' + esc(u.role || '') + '</small></span>' + SVG(I.caret, 16).replace('<svg ', '<svg class="me-caret" ');
+      chip.title = (u.name || u.username || 'You') + ' — your profile';
+    }
+    (P.avatarEls || []).forEach((sel) => {
+      document.querySelectorAll(sel).forEach((el) => {
+        if (photo) { el.innerHTML = '<img src="' + esc(photo) + '" alt="">'; el.classList.add('has-photo'); }
+        else { el.textContent = initials(u.name || u.username); el.classList.remove('has-photo'); }
+      });
+    });
+    if (pop && !pop.classList.contains('hidden')) renderPop();
+  }
+  function renderPop() {
+    const u = user();
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    pop.innerHTML =
+      '<div class="me-pop-head">' + avHtml('me-av-lg') +
+        '<div class="me-pop-who"><b>' + esc(u.name || u.username || '') + '</b><small>' + esc([u.role, u.username].filter(Boolean).join(' · ')) + '</small>' +
+        (P.photo ? '<div class="me-photo-acts"><button type="button" data-me="photo">' + SVG(I.cam, 15) + (photo ? 'Change photo' : 'Add a photo') + '</button>' +
+          (photo ? '<button type="button" data-me="nophoto" title="Remove photo" aria-label="Remove photo">' + SVG(I.trash, 15) + '</button>' : '') + '</div>' : '') +
+        '</div></div>' +
+      (P.items || []).map((it, i) => (it.when && !it.when()) ? '' : '<button type="button" class="me-item" data-me-i="' + i + '">' + SVG(I[it.icon] || I.info) + esc(it.label) + '</button>').join('') +
+      (P.theme ? '<button type="button" class="me-item" data-me="theme">' + SVG(dark ? I.sun : I.moon) + (dark ? 'Light theme' : 'Dark theme') + '</button>' : '') +
+      (P.about ? (typeof P.about === 'function' ? '<button type="button" class="me-item" data-me="about">' + SVG(I.info) + 'About this app</button>'
+        : '<a class="me-item" data-me="about" href="' + esc(P.about) + '">' + SVG(I.info) + 'About this app</a>') : '') +
+      (P.signOut ? '<button type="button" class="me-item me-out" data-me="out">' + SVG(I.out) + 'Sign out</button>' : '');
+  }
+  function placePop() {
+    const chip = $q('#meChip');
+    if (!chip || !pop) return;
+    const r = chip.getBoundingClientRect();
+    const w = Math.min(300, window.innerWidth - 16);
+    pop.style.width = w + 'px';
+    pop.style.top = Math.round(r.bottom + 8) + 'px';
+    pop.style.left = Math.round(Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w))) + 'px';
+  }
+  function openPop(open) {
+    if (!pop) return;
+    if (open === undefined) open = pop.classList.contains('hidden');
+    if (open) { renderPop(); pop.classList.remove('hidden'); placePop(); }
+    else pop.classList.add('hidden');
+    const chip = $q('#meChip');
+    if (chip) chip.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  // A square, centred crop at 192 px, as a JPEG data: URL (about 10–20 KB).
+  function shrink(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const s = Math.min(img.naturalWidth, img.naturalHeight);
+        if (!s) { URL.revokeObjectURL(url); reject(new Error('That picture couldn’t be read.')); return; }
+        const cv = document.createElement('canvas'); cv.width = cv.height = 192;
+        const g = cv.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, 192, 192);
+        g.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, 192, 192);
+        URL.revokeObjectURL(url);
+        resolve(cv.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('That file isn’t a picture this browser can read.')); };
+      img.src = url;
+    });
+  }
+  function pickPhoto() {
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'image/*';
+    inp.addEventListener('change', async () => {
+      const f = inp.files && inp.files[0];
+      if (!f) return;
+      try {
+        const d = await shrink(f);
+        const before = photo;
+        photo = d; lsSet(photoKey(), d); paint();
+        try { await P.photo.save(d); toast('Photo saved.'); }
+        catch (e) { photo = before; lsSet(photoKey(), before || null); paint(); toast((e && e.message) || 'The photo couldn’t be saved.', true); }
+      } catch (e) { toast(e.message, true); }
+    });
+    inp.click();
+  }
+  async function removePhoto() {
+    const before = photo;
+    photo = ''; lsSet(photoKey(), null); paint();
+    try { await P.photo.save(''); toast('Photo removed.'); }
+    catch (e) { photo = before; lsSet(photoKey(), before || null); paint(); toast((e && e.message) || 'The photo couldn’t be removed.', true); }
+  }
+  // After sign-in (and on each start): the photo kept on this device at once,
+  // then the server's copy once a session.
+  function profile(cfg) {
+    P = Object.assign({ avatarEls: [] }, cfg || {});
+    const host = P.host && $q(P.host);
+    if (host && !$q('#meChip')) {
+      const chip = document.createElement('button');
+      chip.type = 'button'; chip.id = 'meChip'; chip.className = 'me-chip';
+      chip.setAttribute('aria-haspopup', 'menu'); chip.setAttribute('aria-expanded', 'false');
+      host.appendChild(chip);
+      chip.addEventListener('click', (e) => { e.stopPropagation(); openPop(); });
+      // The person, their photo and Sign out live here now: the sidebar's
+      // own name-and-sign-out block at the foot steps aside (3.41.0).
+      document.body.classList.add('has-me-chip');
+    }
+    if (!pop) {
+      pop = document.createElement('div');
+      pop.className = 'me-pop hidden'; pop.setAttribute('role', 'menu');
+      document.body.appendChild(pop);
+      pop.addEventListener('click', (e) => {
+        // The menu redraws itself (theme), so the page's own "click outside"
+        // check would no longer find the button inside it.
+        e.stopPropagation();
+        const bi = e.target.closest('[data-me-i]');
+        if (bi) { openPop(false); const it = (P.items || [])[Number(bi.dataset.meI)]; if (it && it.run) it.run(); return; }
+        const b = e.target.closest('[data-me]');
+        if (!b) return;
+        const k = b.dataset.me;
+        if (k === 'photo') { pickPhoto(); return; }
+        if (k === 'nophoto') { removePhoto(); return; }
+        if (k === 'theme') { const d = document.documentElement.getAttribute('data-theme') === 'dark'; P.theme(d ? 'light' : 'dark'); renderPop(); return; }
+        openPop(false);
+        if (k === 'out') P.signOut();
+        if (k === 'about' && typeof P.about === 'function') P.about();
+      });
+      document.addEventListener('click', (e) => { if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target) && !e.target.closest('#meChip')) openPop(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pop && !pop.classList.contains('hidden')) openPop(false); });
+      window.addEventListener('resize', () => { if (pop && !pop.classList.contains('hidden')) placePop(); });
+      window.addEventListener('hashchange', () => openPop(false));
+    }
+    photo = lsGet(photoKey()) || '';
+    paint();
+    if (P.photo && P.photo.load && ssGet('photo_checked') !== String(user().username || '')) {
+      Promise.resolve().then(() => P.photo.load()).then((d) => {
+        ssSet('photo_checked', String(user().username || ''));
+        const p = typeof d === 'string' ? d : (d && d.photo) || '';
+        if (p !== photo) { photo = p; lsSet(photoKey(), p || null); paint(); }
+      }).catch(() => {});
+    }
+  }
+
+  /* ---------------- About: install, clear data ---------------- */
+  function standalone() { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
+  function installState() {
+    if (standalone()) return 'installed';
+    try { if (typeof AppPrompts !== 'undefined' && AppPrompts.installState) return AppPrompts.installState(); } catch (e) {}
+    return 'manual';
+  }
+  function aboutHtml() {
+    const st = installState();
+    const ins = st === 'installed'
+      ? '<div class="cm-dev-row"><span class="cm-dev-ok">' + SVG(I.tick, 15) + 'Installed on this device</span></div>'
+      : st === 'ready'
+        ? '<div class="cm-dev-row"><button type="button" class="cm-dev-btn cm-dev-main" data-cm="install">' + SVG(I.down, 16) + 'Install this app</button><span>Keep it on this device and open it in one tap.</span></div>'
+        : st === 'ios'
+          ? '<div class="cm-dev-row"><button type="button" class="cm-dev-btn cm-dev-main" data-cm="install">' + SVG(I.down, 16) + 'How to install</button><span>On iPhone and iPad: Share → Add to Home Screen.</span></div>'
+          : '<div class="cm-dev-row"><span>To install: open the browser menu (⋮) and choose <b>Install app</b> or <b>Add to Home screen</b>.</span></div>';
+    return '<div class="cm-dev">' + ins +
+      '<div class="cm-dev-row"><button type="button" class="cm-dev-btn" data-cm="fresh">' + SVG(I.fresh, 16) + 'Clear app data on this device</button>' +
+      '<span>For a fresh start: signs you out here, clears what this app keeps on this device and loads it new. Nothing on the server changes.</span></div></div>';
+  }
+  function confirmBox(title, text, okLabel) {
+    return new Promise((resolve) => {
+      const o = document.createElement('div');
+      o.className = 'ap-overlay';
+      o.innerHTML = '<div class="ap-card" role="alertdialog" aria-modal="true"><h2>' + esc(title) + '</h2><p class="ap-lead">' + text + '</p>' +
+        '<button type="button" class="ap-btn" data-ok="1">' + esc(okLabel) + '</button><button type="button" class="ap-later" data-ok="0">Cancel</button></div>';
+      document.body.appendChild(o);
+      o.addEventListener('click', (e) => { const b = e.target.closest('[data-ok]'); if (!b) return; o.remove(); resolve(b.dataset.ok === '1'); });
+    });
+  }
+  async function clearData() {
+    const pend = (() => { try { return C.pending ? Number(C.pending()) || 0 : 0; } catch (e) { return 0; } })();
+    if (pend) { toast(pend + ' change' + (pend === 1 ? ' is' : 's are') + ' still waiting to be sent from this device. Let them go first (stay online a moment), then try again.', true); return; }
+    const ok = await confirmBox('Clear app data on this device?', 'This signs you out of <b>' + esc(C.name || 'this app') + '</b> here, clears what it keeps on this device (saved lists, settings, the offline copy) and loads it fresh. Your data on the server isn’t touched, and the other CALGAS apps stay as they are.', 'Clear and reload');
+    if (!ok) return;
+    const pre = C.storeKeys || [C.key];
+    try { Object.keys(localStorage).forEach((k) => { if (pre.some((p) => k.indexOf(p) === 0)) localStorage.removeItem(k); }); } catch (e) {}
+    try { Object.keys(sessionStorage).forEach((k) => { if (pre.some((p) => k.indexOf(p) === 0)) sessionStorage.removeItem(k); }); } catch (e) {}
+    try { if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.filter((k) => (C.caches || []).some((p) => k.indexOf(p) === 0)).map((k) => caches.delete(k))); } } catch (e) {}
+    try { (C.idb || []).forEach((n) => indexedDB.deleteDatabase(n)); } catch (e) {}
+    try {
+      if (navigator.serviceWorker) {
+        const scope = new URL('./', location.href).href;
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.filter((r) => r.scope === scope).map((r) => r.unregister()));
+      }
+    } catch (e) {}
+    location.replace(location.pathname + '?fresh=' + Date.now());
+  }
+  function bindAbout(root) {
+    root = root || document;
+    root.querySelectorAll('[data-cm]').forEach((b) => {
+      if (b._cm) return; b._cm = 1;
+      b.addEventListener('click', () => {
+        if (b.dataset.cm === 'fresh') { clearData(); return; }
+        if (b.dataset.cm === 'install') {
+          try { if (typeof AppPrompts !== 'undefined' && AppPrompts.installNow) AppPrompts.installNow(); } catch (e) {}
+        }
+      });
+    });
+  }
+  // The About block repaints itself when the browser's install offer arrives or the app is installed.
+  window.addEventListener('calgas-install-change', () => {
+    document.querySelectorAll('.cm-dev').forEach((el) => { const w = document.createElement('div'); w.innerHTML = aboutHtml(); el.replaceWith(w.firstChild); });
+    bindAbout();
+  });
+
+  function init(cfg) {
+    C = Object.assign(C, cfg || {});
+    // ?fresh=… after a clear: take it off the address.
+    if (/[?&]fresh=/.test(location.search)) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
+    if (C.foldNav !== false) watchNav();
+    if (C.collapse !== false) setupCollapse();
+  }
+  return { init: init, foldNav: foldNav, profile: profile, paintProfile: paint, aboutHtml: aboutHtml, bindAbout: bindAbout, clearData: clearData, setMini: setMini, closeMenu: () => openPop(false) };
+})();
+
+// Stock Management's settings for the shared shell. Stock keeps its own
+// sidebar and Collapse, so only the profile button and About tools are used.
+CalgasShell.init({
+  key: 'stock_', name: 'Stock Management', toast: function (m, bad) { toast(m, bad ? 'error' : undefined); },
+  storeKeys: ['stock_'], caches: ['calgas-shell-', 'stock-files', 'calgas-stock-push'], idb: ['stock-ledgers'],
+  pending: function () { try { return JSON.parse(localStorage.getItem('stock_pending_txn') || 'null') ? 1 : 0; } catch (e) { return 0; } },
+  foldNav: false, collapse: false
+});
+/* CALGAS-SHELL-JS:END */
 
 const RM_CONFIG_UI = {
   key: 'rm', codeField: 'RM_Code', idField: 'ID_No.', nameField: 'RM_Name', categoryField: 'Category',
@@ -4058,7 +4672,7 @@ function syncLabel(action, p) {
   if (ledger) return 'Loading the ' + SYNC_KIND[ledger[1]] + ' ledger' + (p.beforeRow ? ' (older entries)' : '');
   const no = p.indentNo ? ' ' + p.indentNo : '';
   const words = {
-    getBootstrap: 'Loading items, stock and lists', getIndents: 'Loading indents', raiseIndent: 'Sending the indent to Stores',
+    getBootstrap: 'Loading items, stock and lists', getIndents: 'Loading indents', getMyPhoto: 'Loading your photo', setMyPhoto: 'Saving your photo', raiseIndent: 'Sending the indent to Stores',
     decideIndent: 'Saving the decision on' + no, issueIndent: 'Issuing' + no + ' — posting to the RM ledger',
     receiveIndent: 'Confirming' + no + ' was received', closeIndent: (p.mode === 'cancel' ? 'Cancelling' : 'Closing the rest of') + no,
     returnIndent: 'Posting a return against' + no, getNotifications: 'Checking notifications', markNotificationsRead: 'Marking notifications read',
@@ -4662,6 +5276,17 @@ async function boot(opts) {
 function syncAccessUi() {
   document.getElementById('userName').textContent = state.session.name || state.session.username;
   document.getElementById('userRoleDept').textContent = state.session.role + (state.session.department ? ' · ' + state.session.department : '');
+  // The profile button at the right of the top bar (3.41.0, shared with the
+  // other CALGAS apps): photo, password, theme, About and Sign out in one menu.
+  // The photo is kept on the server, so it follows the person to every app.
+  CalgasShell.profile({ host: '.user-badge',
+    user: function () { const u = state.session || {}; return { name: u.name || u.username, username: u.username, role: [u.role, u.department].filter(Boolean).join(' · ') }; },
+    photo: { load: function () { return api('getMyPhoto'); }, save: function (p) { return api('setMyPhoto', { photo: p }); } }, photoKey: 'stock_photo:',
+    items: [
+      { label: 'Change password', icon: 'key', run: openPasswordModal },
+      { label: 'Recalculate stock', icon: 'fresh', run: handleRecalc, when: function () { return can('stock.recalculate') && isMobileNav(); } }
+    ],
+    theme: function (t) { toggleTheme(t === 'dark'); }, about: function () { navigateTo('about'); }, signOut: handleLogout });
   // Gated on the resolved permission, not the role name — that's what the
   // backend checks, and a button that only fails on click is worse than no
   // button. Team & Access stays keyed to Admin because managing accounts
@@ -5009,7 +5634,7 @@ function navigateTo(page, kind) {
 }
 function updateNavIndicator() {
   const indicator = document.getElementById('navIndicator');
-  const rail = document.querySelector('.rail');
+  const rail = document.querySelector('.rail-scroll') || document.querySelector('.rail');
   if (!indicator || !rail) return;
   let target = document.querySelector('.nav-link.active:not(.hidden)');
   // Inside a folded group, the group's own heading is what's highlighted.
@@ -5027,19 +5652,21 @@ function updateNavIndicator() {
 
 /* ---- Sidebar groups (3.24) ----
    Stock and Ledger each hold RM, FG and Trade. On a computer a group folds
-   open and shut, and stays as it was left. On a phone the four buttons sit
+   open and shut. Every visit starts with them folded (3.41.0) — only the
+   group holding the page on screen opens — and how they were left is kept
+   for the rest of the visit only. On a phone the four buttons sit
    along the bottom and Stock or Ledger opens a small menu above them. */
 const NAV_GROUPS_KEY = 'stock_nav_groups';
 function isMobileNav() { return window.innerWidth <= 780; }
 function readNavGroups() {
-  try { return JSON.parse(localStorage.getItem(NAV_GROUPS_KEY) || '{}') || {}; } catch (e) { return {}; }
+  try { return JSON.parse(sessionStorage.getItem(NAV_GROUPS_KEY) || '{}') || {}; } catch (e) { return {}; }
 }
 function setNavGroupOpen(groupEl, open, remember) {
   groupEl.classList.toggle('is-closed', !open);
   groupEl.querySelector('.nav-group-head').setAttribute('aria-expanded', open ? 'true' : 'false');
   if (!remember) return;
   const saved = readNavGroups(); saved[groupEl.dataset.group] = open;
-  try { localStorage.setItem(NAV_GROUPS_KEY, JSON.stringify(saved)); } catch (e) {}
+  try { sessionStorage.setItem(NAV_GROUPS_KEY, JSON.stringify(saved)); } catch (e) {}
 }
 function closeMobileNavMenus(except) {
   document.querySelectorAll('.nav-group.is-open-mobile').forEach(function (g) {
@@ -5057,8 +5684,9 @@ function syncNavGroups() {
 }
 function wireNavGroups() {
   const saved = readNavGroups();
+  try { localStorage.removeItem(NAV_GROUPS_KEY); } catch (e) {}
   document.querySelectorAll('.nav-group').forEach(function (g) {
-    if (saved[g.dataset.group] === false) setNavGroupOpen(g, false, false);
+    if (saved[g.dataset.group] !== true) setNavGroupOpen(g, false, false);
     g.querySelector('.nav-group-head').addEventListener('click', function (e) {
       e.preventDefault();
       if (isMobileNav()) {
@@ -5075,6 +5703,9 @@ function wireNavGroups() {
   });
   document.addEventListener('click', function (e) { if (!e.target.closest('.nav-group')) closeMobileNavMenus(null); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMobileNavMenus(null); });
+  // A soft shade under the name once the list has scrolled under it.
+  const list = document.querySelector('.rail-scroll');
+  if (list) list.addEventListener('scroll', function () { list.classList.toggle('is-scrolled', list.scrollTop > 2); }, { passive: true });
 }
 
 // Which element is actually scrolling depends on the page and the viewport:
@@ -6929,12 +7560,13 @@ function canRemoveFrom(department) {
 
 // The paperclip on a history or ledger row: how many files, or — for
 // someone who could add one — a faint way to add the first.
+const CLIP_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>';
 function attachChip(ledger, txnId, count, department) {
   if (!txnId || !ledger) return '';
   const data = ' data-attach-ledger="' + escapeHtml(ledger) + '" data-attach-txn="' + escapeHtml(txnId) +
                '" data-attach-dept="' + escapeHtml(department || '') + '"';
-  if (count > 0) return '<button type="button" class="attach-chip"' + data + ' title="' + count + (count === 1 ? ' file' : ' files') + '">📎 ' + count + '</button>';
-  if (canAttachTo(ledger, department)) return '<button type="button" class="attach-chip is-empty"' + data + ' title="Add files">📎+</button>';
+  if (count > 0) return '<button type="button" class="attach-chip"' + data + ' title="' + count + (count === 1 ? ' file' : ' files') + '" aria-label="' + count + (count === 1 ? ' file' : ' files') + '">' + CLIP_SVG + count + '</button>';
+  if (canAttachTo(ledger, department)) return '<button type="button" class="attach-chip is-empty"' + data + ' title="Add files" aria-label="Add files">' + CLIP_SVG + '+</button>';
   return '';
 }
 
@@ -7286,7 +7918,7 @@ function renderLedgerRow(r, archived) {
   }
 
   const revOf = asText(r.ReversalOf), revBy = asText(r.ReversedBy);
-  return '<tr class="' + (revBy ? 'is-reversed' : '') + (archived ? ' is-archived' : '') + '"><td class="mono col-date" style="color:var(--ink-soft); font-size:13.5px;">' + dateStr + '</td><td><span class="txn-pill txn-type-' + escapeHtml(txnTypeLower) + '">' + escapeHtml(pillLabel(r.TxnType)) + '</span>' + revTag(revOf, revBy) + (archived ? '' : attachChip(activeLedgerConfig && activeLedgerConfig.key, r.TxnID, Number(r.AttachmentCount) || 0, r.Department)) + lotTag + '</td><td class="col-qty ' + qtyClass + '">' + qtyWithUnit(r.Qty, r.Unit || activeLedgerUnit) + '</td><td class="col-dept">' + escapeHtml(r.Department || '—') + '</td><td class="col-ref">' + refSuppHtml + '</td><td class="col-user" style="color:var(--ink-soft); font-weight:500;">' + escapeHtml(r.EnteredBy || '—') + '</td>' +
+  return '<tr class="' + (revBy ? 'is-reversed' : '') + (archived ? ' is-archived' : '') + '"><td class="mono col-date" style="color:var(--ink-soft); font-size:13.5px;">' + dateStr + '</td><td><span class="type-cell">' + '<span class="txn-pill txn-type-' + escapeHtml(txnTypeLower) + '">' + escapeHtml(pillLabel(r.TxnType)) + '</span>' + revTag(revOf, revBy) + (archived ? '' : attachChip(activeLedgerConfig && activeLedgerConfig.key, r.TxnID, Number(r.AttachmentCount) || 0, r.Department)) + '</span>' + lotTag + '</td><td class="col-qty ' + qtyClass + '">' + qtyWithUnit(r.Qty, r.Unit || activeLedgerUnit) + '</td><td class="col-dept">' + escapeHtml(r.Department || '—') + '</td><td class="col-ref">' + refSuppHtml + '</td><td class="col-user" style="color:var(--ink-soft); font-weight:500;">' + escapeHtml(r.EnteredBy || '—') + '</td>' +
     ledgerActionsCell(r.TxnID, activeLedgerConfig && activeLedgerConfig.key, archived || !!(revOf || revBy)) + '</tr>';
 }
 
@@ -7692,9 +8324,15 @@ function openItemModal(key, code) {
   document.getElementById('itemCode').value = isEdit ? code : ''; document.getElementById('itemCode').disabled = isEdit;
 
   let mainHtml = '', moreHtml = '';
-  config.itemFields.filter(visibleItemField).forEach(function (f) { const val = item && item[f.key] !== undefined && item[f.key] !== null ? item[f.key] : ''; const html = renderField_(f, val); if (f.section === 'more') moreHtml += html; else mainHtml += html; });
+  config.itemFields.filter(visibleItemField).forEach(function (f) {
+    let val = item && item[f.key] !== undefined && item[f.key] !== null ? item[f.key] : '';
+    // A new FG or Trade item starts at HSN 85322500 (3.41.0).
+    if (!isEdit && f.key === 'HSN_Code' && (key === 'fg' || key === 'trade')) val = FG_DEFAULT_HSN;
+    const html = renderField_(f, val); if (f.section === 'more') moreHtml += html; else mainHtml += html;
+  });
   document.getElementById('itemFieldsMain').innerHTML = mainHtml; document.getElementById('itemFieldsMore').innerHTML = moreHtml; document.getElementById('itemFieldsMoreWrap').classList.toggle('hidden', !moreHtml);
   fillItemGstSplit();
+  if (key === 'fg') itemBomTools();
 
   const deleteBtn = document.getElementById('itemDeleteBtn');
   if (isEdit && can(config.retirePerm)) { const active = isActiveValue(item.Active); deleteBtn.classList.remove('hidden'); deleteBtn.textContent = active ? 'Deactivate' : 'Reactivate'; deleteBtn.classList.toggle('positive', !active); deleteBtn.dataset.mode = active ? 'deactivate' : 'reactivate'; } else { deleteBtn.classList.add('hidden'); }
@@ -7702,6 +8340,40 @@ function openItemModal(key, code) {
   document.getElementById('itemModal').classList.remove('hidden'); document.getElementById('itemCode').focus();
 }
 document.addEventListener('input', function (e) { if (e.target && (e.target.id === 'itemField_GST_Percent' || e.target.id === 'itemField_IGST')) fillItemGstSplit(); });
+// The product's BOM from Product Library, beside BOM reference on the FG
+// item form (3.41.0): Link fills the reference with the released BOM (or the
+// newest), See opens the product there.
+const PL_URL = 'https://calgas.github.io/Product-Library/';
+function itemBomTools() {
+  const input = document.getElementById('itemField_BOM_Ref'); if (!input) return;
+  const field = input.closest('.field') || input.parentNode;
+  const box = document.createElement('div');
+  box.className = 'item-bom';
+  box.innerHTML = '<button type="button" class="btn-ghost btn-compact" id="itemBomLink">' + PC_ICON.link + ' Link BOM</button>' +
+    '<button type="button" class="btn-ghost btn-compact" id="itemBomOpen">See BOM</button><span class="item-bom-st" id="itemBomSt"></span>';
+  field.appendChild(box);
+  const code = function () { return document.getElementById('itemCode').value.trim().toUpperCase(); };
+  const st = box.querySelector('#itemBomSt');
+  box.querySelector('#itemBomOpen').addEventListener('click', function () {
+    if (!code()) { st.textContent = 'Enter the FG code first.'; return; }
+    window.open(PL_URL + '#/product/' + encodeURIComponent(code()), '_blank', 'noopener');
+  });
+  box.querySelector('#itemBomLink').addEventListener('click', async function (e) {
+    const btn = e.currentTarget;
+    if (!code()) { st.textContent = 'Enter the FG code first.'; return; }
+    setBtnLoading(btn, 'Looking…', true); st.textContent = '';
+    try {
+      const r = await api('getFgBoms', { code: code() });
+      if (r.error) { st.textContent = r.error; return; }
+      const b = r.boms.find(function (x) { return x.id === r.released; }) || r.boms[0];
+      if (!b) { st.innerHTML = 'No BOM for ' + escapeHtml(code()) + ' in Product Library yet. <a href="' + escapeHtml(r.link) + '" target="_blank" rel="noopener">Start one there</a>.'; return; }
+      input.value = b.id + ' · Rev ' + b.rev;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      st.innerHTML = 'Linked: Rev ' + escapeHtml(b.rev) + ' ' + escapeHtml(b.status.toLowerCase()) + (r.boms.length > 1 ? ' · ' + r.boms.length + ' revisions' : '') + '. Save to keep it.';
+    } catch (err) { st.textContent = err.message; }
+    finally { clearBtnLoading(btn); }
+  });
+}
 function closeItemModal() { document.getElementById('itemModal').classList.add('hidden'); activeItemConfig = null; activeItemMode = null; activeItemCode = null; }
 async function handleItemSubmit(e) {
   e.preventDefault(); const config = activeItemConfig; const errEl = document.getElementById('itemError'); const btn = document.getElementById('itemSubmit');
@@ -7901,10 +8573,10 @@ function ledgerActionsCell(txnId, key, locked) {
   if (!canFixLedger() || !txnId || locked) return canFixLedger() ? '<td class="ledger-actions-col"></td>' : '';
   return '<td class="ledger-actions-col" style="text-align:center;white-space:nowrap">' +
     (can('stock.ledger.edit')
-      ? '<button class="icon-btn" data-fix-edit="' + escapeHtml(txnId) + '" data-key="' + escapeHtml(key || 'rm') + '" title="Correct this entry">✎</button>'
+      ? '<button class="pc-act" data-fix-edit="' + escapeHtml(txnId) + '" data-key="' + escapeHtml(key || 'rm') + '" title="Correct this entry" aria-label="Correct this entry">' + PC_ICON.edit + '</button>'
       : '') +
     (can('stock.ledger.delete')
-      ? '<button class="icon-btn" data-fix-delete="' + escapeHtml(txnId) + '" data-key="' + escapeHtml(key || 'rm') + '" title="Reverse this entry">↺</button>'
+      ? '<button class="pc-act is-del" data-fix-delete="' + escapeHtml(txnId) + '" data-key="' + escapeHtml(key || 'rm') + '" title="Reverse this entry" aria-label="Reverse this entry">' + PC_ICON.undo + '</button>'
       : '') +
     '</td>';
 }
@@ -8691,14 +9363,14 @@ function renderLedgerPage() {
   tbody.innerHTML = rows.slice(start, start + LEDGER_PAGE_SIZE).map(function (r) {
     const cls = 'txn-type-' + typeSlug(r.type);
     return '<tr' + (r.reversedBy ? ' class="is-reversed"' : '') + '>' +
-      '<td class="mono" data-label="Date">' + escapeHtml(r.dateText) + (r.lateTag || '') + '</td>' +
-      '<td class="mono" data-label="Code">' + escapeHtml(r.code) + '</td>' +
-      '<td data-label="Name">' + escapeHtml(r.name || '—') + '</td>' +
-      '<td data-label="Type"><span class="txn-pill ' + cls + '">' + escapeHtml(pillLabel(r.type)) + '</span>' + revTag(r.reversalOf, r.reversedBy) + attachChip(state.ledgerKind, r.txnId, r.attachCount, r.department) + '</td>' +
-      '<td class="mono num" data-label="Qty">' + qtyWithUnit(r.qty, r.unit) + '</td>' +
-      '<td data-label="Department">' + escapeHtml(r.department || '—') + '</td>' +
-      '<td data-label="Reference">' + escapeHtml(r.reference || '—') + '</td>' +
-      '<td data-label="Entered by">' + escapeHtml(r.enteredBy || '—') + '</td>' +
+      '<td class="mono ldg-date" data-label="Date">' + escapeHtml(r.dateText) + (r.lateTag || '') + '</td>' +
+      '<td class="mono ldg-code" data-label="Code">' + escapeHtml(r.code) + '</td>' +
+      '<td class="ldg-name" data-label="Name"><span class="cell-clip" title="' + escapeHtml(r.name || '') + '">' + escapeHtml(r.name || '—') + '</span></td>' +
+      '<td class="ldg-type" data-label="Type"><span class="type-cell"><span class="txn-pill ' + cls + '">' + escapeHtml(pillLabel(r.type)) + '</span>' + revTag(r.reversalOf, r.reversedBy) + attachChip(state.ledgerKind, r.txnId, r.attachCount, r.department) + '</span></td>' +
+      '<td class="mono num ldg-qty" data-label="Qty">' + qtyWithUnit(r.qty, r.unit) + '</td>' +
+      '<td class="ldg-dept" data-label="Department"><span class="cell-clip" title="' + escapeHtml(r.department || '') + '">' + escapeHtml(r.department || '—') + '</span></td>' +
+      '<td class="ldg-ref" data-label="Reference"><span class="cell-clip" title="' + escapeHtml(r.reference || '') + '">' + escapeHtml(r.reference || '—') + '</span></td>' +
+      '<td class="ldg-user" data-label="Entered by"><span class="cell-clip" title="' + escapeHtml(r.enteredBy || '') + '">' + escapeHtml(r.enteredBy || '—') + '</span></td>' +
       ledgerActionsCell(r.txnId, state.ledgerKind, !!(r.reversalOf || r.reversedBy)) +
       '</tr>';
   }).join('');
@@ -10175,12 +10847,14 @@ function wireCostsPage() {
 // (types, sizes in use, detail codes) is held by the backend; the code and
 // name are built here as the sheet's formulas did, for the preview, and
 // again by the backend when it is made.
+// FG and Trade capacitors are HSN 85322500 unless said otherwise (3.41.0).
+const FG_DEFAULT_HSN = '85322500';
 const pcView = { data: null, loading: null, kind: '', tab: 'new', cat: '', search: '', f: { cat: '', type: '', size: '', detail: '', newDetail: '', newMeaning: '', unit: '', min: '', hsn: '', gst: '18', note: '', dev: false }, txn: null, busy: false,
   // 3.36.0: FG & Trade codes, and approvals.
   fgTab: 'new', fgFilter: '', fgSearch: '', fgTxn: null, focus: '',
   // 3.37.0: the index one list at a time; loading kept on the device.
   ixCat: '', ixSearch: '', fgIxSeg: 'Construction', fromDevice: 0, refreshing: null, partial: false,
-  fgf: { list: '', type: '', construction: '', ratingUnit: '', rating: '', detuning: '', voltage: '', frequency: '', canDia: '', canHt: '', customer: '', customerCode: '', customerTag: '', unit: 'NOS', min: '', hsn: '', gst: '18', note: '' } };
+  fgf: { list: '', type: '', construction: '', ratingUnit: '', rating: '', detuning: '', voltage: '', frequency: '', canDia: '', canHt: '', customer: '', customerCode: '', customerTag: '', unit: 'NOS', min: '', hsn: FG_DEFAULT_HSN, gst: '18', note: '' }, lastRm: null, lastFg: null };
 function pcAz(a, b) { return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' }); }
 function pcSizeNorm(v) {
   return String(v == null ? '' : v).toUpperCase().replace(/\s+/g, '').replace(/[×*]/g, 'X')
@@ -10576,7 +11250,7 @@ function renderPcNewNow() {
 // start a new code afresh. FG & Trade keep the FG / Trade choice.
 const PC_F_EMPTY = { cat: '', type: '', size: '', detail: '', newDetail: '', newMeaning: '', unit: '', min: '', hsn: '', gst: '18', note: '', dev: false, newCat: null, newType: null };
 const FG_F_EMPTY = { type: '', construction: '', ratingUnit: '', rating: '', detuning: '', voltage: '', frequency: '', canDia: '', canHt: '', customer: '', customerCode: '', customerTag: '',
-  unit: 'NOS', min: '', hsn: '', gst: '18', note: '', newType: null, newConstruction: null, newRatingUnit: null };
+  unit: 'NOS', min: '', hsn: FG_DEFAULT_HSN, gst: '18', note: '', newType: null, newConstruction: null, newRatingUnit: null };
 function pcFormTop(title, kind) {
   return '<div class="pc-form-top"><span class="pc-eyebrow">' + escapeHtml(title) + '</span>' +
     '<button type="button" class="btn-ghost btn-compact pc-reset" data-pcreset="' + kind + '" title="Clear everything on this form and start again">' +
@@ -10638,7 +11312,8 @@ function renderPcPreview() {
   const check = !ready ? '' : probs.length ? '<span class="pc-check is-bad">✕ ' + (b.problems.some(function (p) { return /already/.test(p); }) ? 'Duplicate code' : 'Not ready') + '</span>'
     : b.newSize ? '<span class="pc-check is-new">✓ OK — new size</span>' : '<span class="pc-check is-ok">✓ OK</span>';
   setPreview(box, 'pcCreate', '<div class="pc-eyebrow">New code</div>' +
-    '<div class="pc-code' + (ready ? '' : ' is-empty') + '">' + escapeHtml(ready ? b.code : 'CC' + (t ? t.Category_Code + t.Type_Code : '') + '…') + '</div>' +
+    '<div class="pc-code-row"><div class="pc-code' + (ready ? '' : ' is-empty') + '">' + escapeHtml(ready ? b.code : 'CC' + (t ? t.Category_Code + t.Type_Code : '') + '…') + '</div>' +
+      (ready && !probs.length ? pcCopyBtn(b.code, b.name) : '') + '</div>' +
     '<div class="pc-readable">' + escapeHtml(t ? b.readable : 'CC-category-type-size-detail') + '</div>' +
     '<div class="pc-name">' + escapeHtml(b.name || (t ? 'The name builds itself from ' + (t.Name_Prefix || t.Type_Name) : 'Pick the category and type')) + '</div>' +
     (t ? '<div class="pc-facts"><span>' + (pcWho().admin ? 'Becomes <b>' + escapeHtml(pcNextId()) + '</b>' : 'Goes to an Admin for approval') + '</span><span>Category <b>' + escapeHtml(t.Category_Name) + '</b></span>' + (f.unit ? '<span>Unit <b>' + escapeHtml(f.unit) + '</b></span>' : '') +
@@ -10649,7 +11324,7 @@ function renderPcPreview() {
     ((ready || b.typeProblem) && (probs.length || b.warnings.length) ? '<ul class="pc-msgs">' + probs.map(function (p) { return '<li class="is-bad">' + escapeHtml(p) + '</li>'; }).join('') + b.warnings.map(function (w) { return '<li>' + escapeHtml(w) + '</li>'; }).join('') + '</ul>' : ''),
     pcView.busy ? (pcWho().admin ? 'Making the code…' : 'Sending…') : pcWho().admin ? 'Make the code and the RM item' : 'Send for approval',
     !(ready && !probs.length && !pcView.busy),
-    pcWho().admin ? '' : '<div class="pc-approve-note">An Admin approves it before the code and the RM item are made. You’ll get a notification either way.</div>');
+    (pcWho().admin ? '' : '<div class="pc-approve-note">An Admin approves it before the code and the RM item are made. You’ll get a notification either way.</div>') + pcLastHtml('RM'));
 }
 function pcReadForm() {
   const v = function (id) { const el = document.getElementById(id); return el ? el.value : undefined; };
@@ -10714,6 +11389,7 @@ async function pcCreate() {
     if (r.pending) { toast(r.code + ' sent for approval (' + r.requestId + '). The Admins have been told.'); api('sendPendingPush', {}).catch(function () {}); pcLocalRequest(r, f.note); }
     else {
       toast(r.code + ' made as ' + r.idNo + ' — ' + r.name + '. It is in RM stock now.');
+      pcView.lastRm = { code: r.code, name: r.name, id: r.idNo, kind: 'RM' };
       // In the page at once: the item, and a new category or type to make
       // the next code with.
       const t0 = b.type, nt = newType ? Object.assign({}, t0) : null;
@@ -10745,16 +11421,18 @@ function renderPcCodes() {
   const off = pcView.data.items.filter(function (i) { return !i.parts; }).length;
   const devSet = rmDevSet(), canDev = pcWho().admin || pcWho().rm, nDev = pcView.data.items.filter(function (i) { return devSet[String(i.code).toUpperCase()]; }).length;
   document.getElementById('pcBody').innerHTML = '<div class="tool-sum"><span><b>' + formatNum(rows.length) + '</b> code' + (rows.length === 1 ? '' : 's') +
-    (off && !pcView.cat ? ' · <span class="sub-low">' + formatNum(off) + ' don’t follow the system</span>' : '') + (nDev ? ' · <b>' + formatNum(nDev) + '</b> for products in development' : '') + '</span></div>' +
-    '<div class="db-card pc-table-wrap"><table class="pc-table"><thead><tr><th>Code</th><th>Name</th><th>Category · type</th><th>Size / spec</th><th>Detail</th><th>Unit</th><th>Item</th>' + (canDev ? '<th>Range</th>' : '') + '</tr></thead><tbody>' +
+    (off && !pcView.cat ? ' · <span class="sub-low">' + formatNum(off) + ' don’t follow the system</span>' : '') + (nDev ? ' · <b>' + formatNum(nDev) + '</b> for products in development' : '') + '</span>' +
+    '<span class="tool-sum-actions"><button type="button" class="btn-ghost btn-compact" data-pcexport="rm">' + PC_ICON.down + ' Export</button></span></div>' +
+    '<div class="db-card pc-table-wrap"><table class="pc-table"><thead><tr><th>Code</th><th>Name</th><th>Category · type</th><th>Size / spec</th><th>Detail</th><th>Unit</th><th>Item</th>' + (canDev ? '<th>Range</th>' : '') + '<th class="pc-acts"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
     (shown.length ? shown.map(function (i) {
       const t = i.parts ? pcType(i.parts.cat, i.parts.type) : null, dev = devSet[String(i.code).toUpperCase()];
       return '<tr class="' + (i.active ? '' : 'is-off') + '"><td class="mono">' + escapeHtml(i.code) + '</td><td>' + escapeHtml(i.name) + (i.active ? '' : ' <span class="pc-chip">Retired</span>') + (dev ? ' <span class="pc-dev-chip" title="' + escapeHtml(dev.note || 'For a product in development') + '">Dev</span>' : '') + '</td>' +
         '<td>' + (t ? escapeHtml(t.Category_Name + ' · ' + t.Type_Name) : '<span class="sub-low">Not in the system</span>') + '</td>' +
         '<td class="mono">' + escapeHtml(i.parts ? i.parts.size : '') + '</td><td class="mono">' + escapeHtml(i.parts ? i.parts.detail : '') + '</td>' +
         '<td>' + escapeHtml(i.unit) + '</td><td class="mono">' + escapeHtml(i.id) + '</td>' +
-        (canDev ? '<td><button type="button" class="link-btn pc-dev-btn" data-dev="' + escapeHtml(i.code) + '" data-on="' + (dev ? '0' : '1') + '">' + (dev ? 'Make standard' : 'Mark Dev') + '</button></td>' : '') + '</tr>';
-    }).join('') : '<tr><td colspan="' + (canDev ? 8 : 7) + '" class="tool-empty">No codes match.</td></tr>') + '</tbody></table></div>' +
+        (canDev ? '<td><button type="button" class="link-btn pc-dev-btn" data-dev="' + escapeHtml(i.code) + '" data-on="' + (dev ? '0' : '1') + '">' + (dev ? 'Make standard' : 'Mark Dev') + '</button></td>' : '') +
+        pcActsHtml('RM', i.code, i.name, i.posted ? 'Has stock entries: it can be edited, not deleted' : '') + '</tr>';
+    }).join('') : '<tr><td colspan="' + (canDev ? 9 : 8) + '" class="tool-empty">No codes match.</td></tr>') + '</tbody></table></div>' +
     (rows.length > shown.length ? '<div class="tool-more">Showing 500 of ' + formatNum(rows.length) + '. Search to narrow it down.</div>' : '');
 }
 // The index (3.37.0): one category at a time, picked from a list beside it
@@ -10925,6 +11603,14 @@ function wirePartCodesPage() {
   }, 150));
   document.getElementById('pcAddType').addEventListener('click', function () { openPcTypeForm(null); });
   const body = document.getElementById('pcBody');
+  // 3.41.0: copy, edit, delete and export on the code lists.
+  body.addEventListener('click', function (e) {
+    const cp = e.target.closest('[data-copy]');
+    if (cp) { const name = cp.dataset.copyName; copyToClipboard(cp.dataset.copy + (name ? '\t' + name : ''), name ? 'Code and name' : 'Code', cp); return; }
+    const a = e.target.closest('[data-pca]');
+    if (a && !a.disabled) { if (a.dataset.pca === 'edit') openPcEdit(a.dataset.kind, a.dataset.code); else pcDeleteCode(a.dataset.kind, a.dataset.code, a); return; }
+    const x = e.target.closest('[data-pcexport]'); if (x) pcExport(x.dataset.pcexport, x);
+  });
   // 3.40.0: an RM code for a product in development, marked or cleared.
   body.addEventListener('click', async function (e) {
     const b = e.target.closest('[data-dev]'); if (!b || pcView.kind !== 'rm') return;
@@ -11319,7 +12005,7 @@ function renderFgNewNow() {
       (b.newCustomer ? '<div class="field full"><label>New customer: its code and its name in item names</label><div class="pc-newdet" style="grid-template-columns:120px 1fr"><input id="fgfCustCode" class="mono" data-caps maxlength="3" placeholder="Code, e.g. KEL" value="' + escapeHtml(f.customerCode) + '" aria-label="Customer code"><input id="fgfCustTag" data-caps maxlength="40" placeholder="' + escapeHtml(fgKey(f.customer)) + '" value="' + escapeHtml(f.customerTag) + '" aria-label="Name in item names"></div><div class="hint">1 to 3 letters, not used by another customer. The name part is how item names end, like MARKET or EXPORT.</div></div>' : '') +
       '<div class="field"><label for="fgfUnit">Unit</label><select id="fgfUnit">' + units.map(function (u) { return '<option' + (f.unit === u ? ' selected' : '') + '>' + escapeHtml(u) + '</option>'; }).join('') + '</select></div>' +
       '<div class="field"><label for="fgfMin">Minimum quantity</label><input id="fgfMin" type="number" inputmode="decimal" min="0" step="any" value="' + escapeHtml(f.min) + '" placeholder="Reorder level"></div>' +
-      '<div class="field"><label for="fgfHsn">HSN code</label><input id="fgfHsn" maxlength="20" inputmode="numeric" value="' + escapeHtml(f.hsn) + '" placeholder="e.g. 85321000"></div>' +
+      '<div class="field"><label for="fgfHsn">HSN code</label><input id="fgfHsn" maxlength="20" inputmode="numeric" value="' + escapeHtml(f.hsn) + '" placeholder="' + FG_DEFAULT_HSN + '"></div>' +
       '<div class="field"><label for="fgfGst">GST %</label><input id="fgfGst" type="number" inputmode="decimal" min="0" max="28" step="any" value="' + escapeHtml(f.gst) + '"></div>' +
       (f.list === 'FG' ? '<div class="field full"><label>IGST · CGST · SGST %</label><div class="pc-gst3">' + ['IGST', 'CGST', 'SGST'].map(function (k) { return '<label>' + k + '<input id="fgf' + k + '" type="number" readonly tabindex="-1" class="is-derived" title="Worked out from GST %" value="' + escapeHtml(sp[k]) + '"></label>'; }).join('') + '</div><div class="hint">From GST %: IGST is the full rate, CGST and SGST half each.</div></div>' : '') +
       (who.admin ? '' : '<div class="field full"><label for="fgfNote">Note for the Admin</label><input id="fgfNote" maxlength="300" value="' + escapeHtml(f.note) + '" placeholder="Optional: what it is for"></div>') +
@@ -11357,7 +12043,8 @@ function renderFgPreview(b) {
     : b.adds.length ? '<span class="pc-check is-new">✓ OK — ' + escapeHtml(b.newRating && b.adds.length === 1 ? 'new rating' : 'adds to the index') + '</span>' : '<span class="pc-check is-ok">✓ OK</span>';
   const gst = String(f.gst).trim();
   setPreview(box, 'fgCreate', '<div class="pc-eyebrow">New ' + escapeHtml(f.list === 'Trade' ? 'Trade' : 'FG') + ' code</div>' +
-    '<div class="pc-code' + (b.complete ? '' : ' is-empty') + '">' + escapeHtml(started ? b.code : 'CM…') + '</div>' +
+    '<div class="pc-code-row"><div class="pc-code' + (b.complete ? '' : ' is-empty') + '">' + escapeHtml(started ? b.code : 'CM…') + '</div>' +
+      (b.complete && !b.dup && !b.problems.length ? pcCopyBtn(b.code, b.name) : '') + '</div>' +
     '<div class="pc-readable">' + escapeHtml(started ? b.readable : 'CMPL-construction-type-rating-voltage-can-customer') + '</div>' +
     '<div class="pc-name">' + escapeHtml(b.name || 'The name builds itself from the choices') + '</div>' +
     (started ? '<div class="pc-facts"><span>' + (who.admin ? 'Becomes a new <b>' + escapeHtml(f.list) + '</b> item' : 'Goes to an Admin for approval') + '</span>' +
@@ -11368,7 +12055,7 @@ function renderFgPreview(b) {
     (started && (b.problems.length || b.warnings.length) ? '<ul class="pc-msgs">' + b.problems.map(function (p) { return '<li class="is-bad">' + escapeHtml(p) + '</li>'; }).join('') + b.warnings.map(function (w) { return '<li>' + escapeHtml(w) + '</li>'; }).join('') + '</ul>' : ''),
     pcView.busy ? (who.admin ? 'Making the code…' : 'Sending…') : who.admin ? 'Make the code and the ' + f.list + ' item' : 'Send for approval',
     !(b.complete && !pcView.busy),
-    who.admin ? '' : '<div class="pc-approve-note">An Admin approves it before the code and the ' + escapeHtml(f.list) + ' item are made. You’ll get a notification either way.</div>');
+    (who.admin ? '' : '<div class="pc-approve-note">An Admin approves it before the code and the ' + escapeHtml(f.list) + ' item are made. You’ll get a notification either way.</div>') + pcLastHtml('FG'));
 }
 function fgReadForm() {
   const f = pcView.fgf;
@@ -11420,6 +12107,7 @@ async function fgCreate() {
     }
     pcView.fgTxn = null;
     f.rating = ''; f.canHt = ''; f.min = ''; f.note = ''; f.customerCode = ''; f.customerTag = '';
+    if (!r.pending) pcView.lastFg = { code: r.code, name: r.name, id: r.idNo, kind: r.kind };
     pcRefresh('');
     if (!r.pending) refreshAllData().then(function () { renderStockPage(r.kind === 'Trade' ? 'trade' : 'fg'); }).catch(function () {});
   } catch (err) { toast(err.message, true); }
@@ -11443,8 +12131,9 @@ function renderFgCodes() {
   const inStock = d.register.filter(function (r) { return r.stock; }).length;
   document.getElementById('pcBody').innerHTML = '<div class="tool-sum"><span><b>' + formatNum(rows.length) + '</b> ' + (pcView.fgFilter === 'extra' ? 'stock item' + (rows.length === 1 ? '' : 's') + ' not in the list' : 'code' + (rows.length === 1 ? '' : 's')) +
     (!pcView.fgFilter ? ' · ' + formatNum(inStock) + ' in stock' : '') + '</span>' +
-    (who.admin ? '<button type="button" class="btn-ghost btn-compact" id="fgReimport">Bring in again</button>' : '') + '</div>' +
-    '<div class="db-card pc-table-wrap"><table class="pc-table"><thead><tr><th>Code</th><th>Name</th><th>List</th><th>Stock</th><th>BOM</th></tr></thead><tbody>' +
+    '<span class="tool-sum-actions"><button type="button" class="btn-ghost btn-compact" data-pcexport="fg">' + PC_ICON.down + ' Export</button>' +
+    (who.admin ? '<button type="button" class="btn-ghost btn-compact" id="fgReimport">Bring in again</button>' : '') + '</span></div>' +
+    '<div class="db-card pc-table-wrap"><table class="pc-table"><thead><tr><th>Code</th><th>Name</th><th>List</th><th>Stock</th><th>BOM</th><th class="pc-acts"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
     (shown.length ? shown.map(function (r) {
       const off = String(r.active).toUpperCase() === 'NO';
       const stock = r.stock ? '<span class="pc-chip is-ok">' + escapeHtml(r.stock.kind + ' · ' + r.stock.id) + '</span>' + (r.stock.old ? '<div class="muted mono" title="In stock under the code it had before">as ' + escapeHtml(r.stock.code) + '</div>' : '')
@@ -11453,8 +12142,9 @@ function renderFgCodes() {
         '<td>' + escapeHtml(r.name) + (off ? ' <span class="pc-chip">Retired</span>' : '') + (r.extra ? ' <span class="pc-chip is-prop">Not in the code list</span>' : '') + '</td>' +
         '<td class="mono">' + escapeHtml(r.no || r.list) + (r.no ? '<div class="muted">' + escapeHtml(r.list) + ' list</div>' : '') + '</td>' +
         '<td>' + stock + '</td>' +
-        '<td>' + escapeHtml(r.bom || '') + (r.bomLink ? ' <a href="' + escapeHtml(r.bomLink) + '" target="_blank" rel="noopener">Open</a>' : '') + '</td></tr>';
-    }).join('') : '<tr><td colspan="5" class="tool-empty">No codes match.</td></tr>') + '</tbody></table></div>' +
+        '<td>' + escapeHtml(r.bom || '') + (r.bomLink ? ' <a href="' + escapeHtml(r.bomLink) + '" target="_blank" rel="noopener">Open</a>' : '') + '</td>' +
+        pcActsHtml(r.list === 'Trade' ? 'Trade' : 'FG', r.code, r.name, r.stock ? 'In ' + r.stock.kind + ' stock as ' + r.stock.id + ': it can be edited, not deleted' : '') + '</tr>';
+    }).join('') : '<tr><td colspan="6" class="tool-empty">No codes match.</td></tr>') + '</tbody></table></div>' +
     (rows.length > shown.length ? '<div class="tool-more">Showing 500 of ' + formatNum(rows.length) + '. Search to narrow it down.</div>' : '');
 }
 // A code from the list into FG or Trade stock.
@@ -11472,7 +12162,7 @@ function openFgStockForm(code) {
       '<div class="field full"><label>Stock</label><div class="seg" id="fsList"><button type="button" data-l="FG"' + (list === 'FG' ? ' class="is-on"' : '') + (who.fg ? '' : ' disabled') + '>FG</button><button type="button" data-l="Trade"' + (list === 'Trade' ? ' class="is-on"' : '') + (who.trade ? '' : ' disabled') + '>Trade</button></div></div>' +
       '<div class="field"><label for="fsUnit">Unit</label><select id="fsUnit">' + units.map(function (u) { return '<option' + ((r.unit || 'NOS') === u ? ' selected' : '') + '>' + escapeHtml(u) + '</option>'; }).join('') + '</select></div>' +
       '<div class="field"><label for="fsMin">Minimum quantity</label><input id="fsMin" type="number" inputmode="decimal" min="0" step="any" placeholder="Reorder level"></div>' +
-      '<div class="field"><label for="fsHsn">HSN code</label><input id="fsHsn" maxlength="20" inputmode="numeric" placeholder="e.g. 85321000"></div>' +
+      '<div class="field"><label for="fsHsn">HSN code</label><input id="fsHsn" maxlength="20" inputmode="numeric" value="' + FG_DEFAULT_HSN + '" placeholder="' + FG_DEFAULT_HSN + '"></div>' +
       '<div class="field"><label for="fsGst">GST %</label><input id="fsGst" type="number" inputmode="decimal" min="0" max="28" step="any" value="18"></div>' +
       (who.admin ? '' : '<div class="field full"><label for="fsNote">Note for the Admin</label><input id="fsNote" maxlength="300" placeholder="Optional: what it is for"></div>') +
     '</div><div class="form-error" id="fsErr"></div>' +
@@ -11620,37 +12310,167 @@ function openFgEntryForm(seg, name) {
 }
 
 // ---- Requests: waiting for approval, and decided ----
+// ---- Part codes: copy, edit, delete and export (3.41.0) ----
+const PC_ICON = {
+  undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg>',
+  link: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
+  tick: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>',
+  down: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>'
+};
+// Copies text; the button that did it shows a tick for a moment.
+async function copyToClipboard(text, what, btn) {
+  let done = false;
+  try { await navigator.clipboard.writeText(text); done = true; } catch (e) {
+    try {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); done = document.execCommand('copy'); ta.remove();
+    } catch (x) {}
+  }
+  if (!done) { toast('Couldn’t copy here. Select the text and copy it instead.', true); return; }
+  toast((what || 'Text') + ' copied.');
+  if (btn) { const was = btn.innerHTML; btn.innerHTML = PC_ICON.tick; btn.classList.add('is-done'); setTimeout(function () { btn.innerHTML = was; btn.classList.remove('is-done'); }, 1400); }
+}
+// Code and name together: a tab between them, so pasting into a sheet puts
+// them in two cells.
+function pcCopyBtn(code, name) {
+  return '<button type="button" class="pc-act" data-copy="' + escapeHtml(code) + '" data-copy-name="' + escapeHtml(name || '') + '" title="Copy code and name" aria-label="Copy code and name">' + PC_ICON.copy + '</button>';
+}
+function pcActsHtml(kind, code, name, keep) {
+  const admin = pcWho().admin;
+  return '<td class="pc-acts">' + pcCopyBtn(code, name) +
+    (admin ? '<button type="button" class="pc-act" data-pca="edit" data-kind="' + kind + '" data-code="' + escapeHtml(code) + '" title="Edit" aria-label="Edit ' + escapeHtml(code) + '">' + PC_ICON.edit + '</button>' +
+      '<button type="button" class="pc-act is-del" data-pca="del" data-kind="' + kind + '" data-code="' + escapeHtml(code) + '"' + (keep ? ' disabled' : '') +
+        ' title="' + escapeHtml(keep || 'Delete') + '" aria-label="' + escapeHtml(keep ? 'Can’t delete ' + code + ': ' + keep : 'Delete ' + code) + '">' + PC_ICON.del + '</button>' : '') + '</td>';
+}
+// The code made last on this form, to copy after the form has moved on.
+function pcLastHtml(kind) {
+  const m = kind === 'RM' ? pcView.lastRm : pcView.lastFg;
+  if (!m) return '';
+  return '<div class="pc-last"><div>Made just now' + (m.id ? ' as ' + escapeHtml(m.id) : '') + '<b>' + escapeHtml(m.code) + '</b><span>' + escapeHtml(m.name) + '</span></div>' + pcCopyBtn(m.code, m.name) + '</div>';
+}
+function pcRecord(kind, code) {
+  const up = String(code).toUpperCase();
+  if (kind === 'RM') {
+    const i = (pcView.data.items || []).find(function (x) { return String(x.code).toUpperCase() === up; });
+    return i ? { kind: 'RM', code: i.code, name: i.name, keep: i.posted ? 'it has stock entries' : '', id: i.id } : null;
+  }
+  const d = fgData();
+  const r = d.register.find(function (x) { return String(x.code).toUpperCase() === up; });
+  if (r) return { kind: r.list === 'Trade' ? 'Trade' : 'FG', code: r.code, name: r.name, keep: r.stock ? 'it is in ' + r.stock.kind + ' stock as ' + r.stock.id : '', id: r.no, inStock: !!r.stock };
+  const x = (d.stockOnly || []).find(function (y) { return String(y.code).toUpperCase() === up; });
+  return x ? { kind: x.kind, code: x.code, name: x.name, keep: 'it is in ' + x.kind + ' stock as ' + x.id, id: x.id, inStock: true } : null;
+}
+function openPcEdit(kind, code) {
+  const r = pcRecord(kind, code); if (!r) return;
+  const bg = document.createElement('div');
+  bg.className = 'modal-backdrop'; bg.id = 'pcEditModal'; bg.dataset.form = '1';
+  bg.innerHTML = '<div class="modal" style="max-width:560px"><div class="modal-drag-handle" aria-hidden="true"></div>' +
+    '<div class="modal-head"><div><div class="modal-eyebrow">' + escapeHtml(r.kind) + ' code' + (r.id ? ' · ' + escapeHtml(r.id) : '') + '</div><h3>Edit ' + escapeHtml(r.code) + '</h3>' +
+      '<div class="muted">' + (r.keep ? 'Its code stays as it is: ' + escapeHtml(r.keep) + '. The name can change' + (r.inStock || r.kind === 'RM' ? ', and the stock item takes it too' : '') + '.' : 'Not in stock yet, so the code can be corrected too.') + '</div></div>' +
+      '<button class="icon-btn" data-x aria-label="Close">&#10005;</button></div>' +
+    '<div class="pc-form">' +
+      '<div class="field full"><label for="pceCode">Code</label><input id="pceCode" class="mono" data-caps maxlength="40" style="text-transform:uppercase" value="' + escapeHtml(r.code) + '"' + (r.keep ? ' disabled' : '') + '>' +
+        (r.keep ? '' : '<div class="hint">Capital letters and digits (with . - + /), no spaces. It must not be used already.</div>') + '</div>' +
+      '<div class="field full"><label for="pceName">Name <span class="req">*</span></label><input id="pceName" data-caps maxlength="150" style="text-transform:uppercase" value="' + escapeHtml(r.name) + '"></div>' +
+    '</div><div class="form-error" id="pceErr"></div>' +
+    '<div class="modal-actions"><button type="button" class="btn-ghost" data-x="cancel">Cancel</button><button type="button" class="btn-primary btn-compact" id="pceSave">Save changes</button></div></div>';
+  bg.addEventListener('click', function (e) { if (e.target.closest('[data-x]')) bg.remove(); });
+  document.body.appendChild(bg);
+  const nameEl = bg.querySelector('#pceName'); nameEl.focus(); nameEl.select();
+  bg.querySelector('#pceSave').addEventListener('click', async function (e) {
+    const btn = e.currentTarget, newCode = bg.querySelector('#pceCode').value.trim().toUpperCase(), name = nameEl.value.trim();
+    bg.querySelector('#pceErr').textContent = '';
+    if (!name) { bg.querySelector('#pceErr').textContent = 'Enter the name.'; return; }
+    if (newCode === r.code.toUpperCase() && name.toUpperCase() === String(r.name).toUpperCase()) { bg.remove(); return; }
+    setBtnLoading(btn, 'Saving…');
+    try {
+      const res = await api('editPartCode', { kind: r.kind, code: r.code, newCode: r.keep ? '' : newCode, name: name });
+      bg.remove();
+      toast(res.newCode !== res.code ? res.code + ' is ' + res.newCode + ' now — ' + res.name + '.' : res.code + ' renamed — ' + res.name + '.');
+      await loadPartCodes(true); renderPartCodesPage();
+      refreshAllData().catch(function () {});
+    } catch (err) { bg.querySelector('#pceErr').textContent = err.message; clearBtnLoading(btn); }
+  });
+  bg.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); bg.querySelector('#pceSave').click(); } });
+}
+async function pcDeleteCode(kind, code, btn) {
+  const r = pcRecord(kind, code); if (!r) return;
+  if (r.keep) { toast(r.code + ' can’t be deleted: ' + r.keep + '. It can be edited.', true); return; }
+  const what = r.kind === 'RM' ? 'It leaves RM Master; nothing was ever posted to it.' : 'It leaves the ' + r.kind + ' code list; it was never added to stock.';
+  if (!(await confirmDialog('Delete ' + r.code + ' — ' + r.name + '? ' + what + ' This can’t be undone here (the audit log keeps a copy).', { title: 'Delete ' + r.code, confirmText: 'Delete' }))) return;
+  if (btn) btn.disabled = true;
+  try {
+    await api('deletePartCode', { kind: r.kind, code: r.code });
+    toast(r.code + ' deleted.');
+    await loadPartCodes(true); renderPartCodesPage();
+    if (r.kind === 'RM') refreshAllData().catch(function () {});
+  } catch (err) { toast(err.message, true); if (btn) btn.disabled = false; }
+}
+async function pcExport(kind, btn) {
+  const fg = kind === 'fg';
+  const rows = fg ? fgFiltered().map(function (r) {
+    return { no: r.no || '', list: r.list || '', code: r.code, readable: r.readable || '', name: r.name, stock: r.stock ? r.stock.kind + ' · ' + r.stock.id : 'Not in stock',
+             unit: r.unit || '', family: r.family || '', category: r.category || '', bom: r.bom || '', active: String(r.active).toUpperCase() === 'NO' ? 'Retired' : '' };
+  }) : pcFiltered().map(function (i) {
+    const t = i.parts ? pcType(i.parts.cat, i.parts.type) : null;
+    return { id: i.id, code: i.code, name: i.name, cat: t ? t.Category_Name : '', type: t ? t.Type_Name : '', size: i.parts ? i.parts.size : '', detail: i.parts ? i.parts.detail : '',
+             unit: i.unit, posted: i.posted ? 'Yes' : 'No', active: i.active ? '' : 'Retired' };
+  });
+  if (!rows.length) { toast('No codes to export.', true); return; }
+  const columns = fg
+    ? [{ key: 'no', label: 'List no.', width: 80 }, { key: 'list', label: 'List', width: 55, align: 'center' }, { key: 'code', label: 'Code', width: 150 }, { key: 'readable', label: 'Readable code', width: 170 },
+       { key: 'name', label: 'Name', width: 260 }, { key: 'stock', label: 'Stock', width: 110 }, { key: 'unit', label: 'Unit', width: 50, align: 'center' }, { key: 'family', label: 'Family', width: 70 },
+       { key: 'category', label: 'Category', width: 90 }, { key: 'bom', label: 'BOM', width: 140 }, { key: 'active', label: 'Retired', width: 60 }]
+    : [{ key: 'id', label: 'Item', width: 80 }, { key: 'code', label: 'Code', width: 150 }, { key: 'name', label: 'Name', width: 260 }, { key: 'cat', label: 'Category', width: 110 },
+       { key: 'type', label: 'Type', width: 110 }, { key: 'size', label: 'Size / spec', width: 100 }, { key: 'detail', label: 'Detail', width: 60 }, { key: 'unit', label: 'Unit', width: 50, align: 'center' },
+       { key: 'posted', label: 'Has entries', width: 75, align: 'center' }, { key: 'active', label: 'Retired', width: 60 }];
+  const flt = fg ? (pcView.fgFilter ? ' · ' + ({ FG: 'FG list', Trade: 'Trade list', in: 'in stock', out: 'not in stock', extra: 'stock items not in the list' }[pcView.fgFilter] || pcView.fgFilter) : '')
+    : (pcView.cat ? ' · category ' + pcView.cat : '');
+  const q = fg ? pcView.fgSearch : pcView.search;
+  setBtnLoading(btn, 'Exporting…', true);
+  try {
+    const result = await api('exportStyledWorkbook', { filename: fg ? 'FG_Trade_part_codes' : 'RM_part_codes', sheets: [{ name: fg ? 'FG & Trade codes' : 'RM codes',
+      title: COMPANY_NAME + ' — ' + (fg ? 'FG & Trade part codes' : 'RM part codes'), subtitle: localDayISO(new Date()) + ' · ' + rows.length + ' codes' + flt + (q ? ' · search “' + q + '”' : ''), columns: columns, rows: rows }] });
+    downloadBase64File(result.filename, result.base64);
+  } catch (err) { toast(err.message, true); } finally { clearBtnLoading(btn); }
+}
 function renderPcRequests() {
   const d = pcView.data, who = pcWho(), list = d.requests || [];
   const pend = list.filter(function (r) { return r.status === 'Pending'; }), done = list.filter(function (r) { return r.status !== 'Pending'; });
+  const head = '<thead><tr><th>Request</th><th>Code and name</th><th>Details</th><th>Asked by</th><th class="pc-acts">%s</th></tr></thead>';
   document.getElementById('pcBody').innerHTML =
-    '<div class="pcr-list">' + (pend.length ? pend.map(pcrCard).join('') : '<div class="db-card tool-empty">' + (who.admin ? 'Nothing is waiting for approval.' : 'Nothing of yours is waiting for approval.') + '</div>') + '</div>' +
-    (done.length ? '<h3 class="pcr-head">Decided in the last 45 days</h3><div class="pcr-list">' + done.map(pcrCard).join('') + '</div>' : '');
+    (pend.length ? '<div class="db-card pc-table-wrap"><table class="pc-table pcr-table">' + head.replace('%s', who.admin ? 'Decide' : '') + '<tbody>' + pend.map(pcrRow).join('') + '</tbody></table></div>'
+      : '<div class="db-card tool-empty">' + (who.admin ? 'Nothing is waiting for approval.' : 'Nothing of yours is waiting for approval.') + '</div>') +
+    (done.length ? '<h3 class="pcr-head">Decided in the last 45 days</h3><div class="db-card pc-table-wrap"><table class="pc-table pcr-table">' + head.replace('%s', 'Decision') + '<tbody>' + done.map(pcrRow).join('') + '</tbody></table></div>' : '');
   if (pcView.focus) {
     const el = document.querySelector('[data-req="' + CSS.escape(pcView.focus) + '"]');
     if (el) el.scrollIntoView({ block: 'center', behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
   }
 }
-function pcrCard(r) {
+// One request, one row (3.41.0: a table, so many fit on a screen).
+function pcrRow(r) {
   const who = pcWho(), me = String((state.session && state.session.username) || '').toLowerCase();
   const cls = { Pending: 'is-req', Approved: 'is-ok', Rejected: 'is-bad', Withdrawn: '' }[r.status] || '';
   const label = { Pending: 'Waiting', Approved: 'Approved', Rejected: 'Not approved', Withdrawn: 'Withdrawn' }[r.status] || r.status;
   const when = r.at ? timeAgo(new Date(r.at)) : '';
-  const decided = r.status === 'Approved' ? 'Approved by ' + r.decidedByName + (r.itemId ? ' — made as <b>' + escapeHtml(r.itemId) + '</b>' : '') + (r.reason ? ': ' + escapeHtml(r.reason) : '')
+  const decided = r.status === 'Approved' ? 'Approved by ' + escapeHtml(r.decidedByName) + (r.itemId ? ' — made as <b>' + escapeHtml(r.itemId) + '</b>' : '') + (r.reason ? ': ' + escapeHtml(r.reason) : '')
     : r.status === 'Rejected' ? 'Not approved by ' + escapeHtml(r.decidedByName) + ': <b>' + escapeHtml(r.reason) + '</b>'
     : r.status === 'Withdrawn' ? 'Withdrawn' + (r.decidedBy && r.decidedBy.toLowerCase() !== r.by.toLowerCase() ? ' by ' + escapeHtml(r.decidedByName) : '') : '';
-  return '<div class="db-card pcr-card' + (pcView.focus === r.id ? ' is-focus' : '') + '" data-req="' + escapeHtml(r.id) + '">' +
-    '<div class="pcr-top"><span class="pc-chip">' + escapeHtml(r.kind) + '</span><span class="mono muted">' + escapeHtml(r.id) + '</span><span class="pc-chip ' + cls + '">' + escapeHtml(label) + '</span>' +
-      '<span class="pcr-when">' + escapeHtml(r.byName) + (when ? ' · ' + escapeHtml(when) : '') + '</span></div>' +
-    '<div class="pcr-code mono">' + escapeHtml(r.code) + '</div><div class="pcr-name">' + escapeHtml(r.name) + '</div>' +
-    (r.details && r.details.length ? '<div class="pc-facts">' + r.details.map(function (kv) { return '<span>' + escapeHtml(kv[0]) + ' <b>' + escapeHtml(kv[1]) + '</b></span>'; }).join('') + '</div>' : '') +
-    (r.adds.length ? '<ul class="pc-adds">' + r.adds.map(function (a) { return '<li>' + escapeHtml(a) + '</li>'; }).join('') + '</ul>' : '') +
-    (r.note ? '<div class="pcr-note">“' + escapeHtml(r.note) + '”</div>' : '') +
-    (decided ? '<div class="pcr-dec">' + decided + (r.decidedAt ? ' <span class="muted">· ' + escapeHtml(timeAgo(new Date(r.decidedAt))) + '</span>' : '') + '</div>' : '') +
-    (r.status === 'Pending' ? '<div class="pcr-actions">' +
+  const acts = r.status === 'Pending' ? '<div class="pcr-actions">' +
       (who.admin ? '<button type="button" class="btn-primary btn-compact" data-pcok="' + escapeHtml(r.id) + '">Approve</button><button type="button" class="btn-ghost btn-compact" data-pcno="' + escapeHtml(r.id) + '">Not approved…</button>' : '') +
-      (r.by.toLowerCase() === me ? '<button type="button" class="btn-ghost btn-compact" data-pcwd="' + escapeHtml(r.id) + '">Withdraw</button>' : '') + '</div>' : '') +
-  '</div>';
+      (r.by.toLowerCase() === me ? '<button type="button" class="btn-ghost btn-compact" data-pcwd="' + escapeHtml(r.id) + '">Withdraw</button>' : '') + '</div>'
+    : '<div class="pcr-c-dec">' + decided + (r.decidedAt ? ' <span class="muted">· ' + escapeHtml(timeAgo(new Date(r.decidedAt))) + '</span>' : '') + '</div>';
+  return '<tr class="' + (pcView.focus === r.id ? 'is-focus' : '') + '" data-req="' + escapeHtml(r.id) + '">' +
+    '<td class="pcr-c-idcell"><div class="pcr-id"><span class="mono">' + escapeHtml(r.id) + '</span><span><span class="pc-chip">' + escapeHtml(r.kind) + '</span> <span class="pc-chip ' + cls + '">' + escapeHtml(label) + '</span></span></div></td>' +
+    '<td class="pcr-c-main"><div class="pc-code-row"><div><div class="pcr-c-code">' + escapeHtml(r.code) + '</div><div class="pcr-c-name">' + escapeHtml(r.name) + '</div></div>' + pcCopyBtn(r.code, r.name) + '</div></td>' +
+    '<td class="pcr-c-x">' + (r.details && r.details.length ? '<div class="pcr-c-facts">' + r.details.map(function (kv) { return escapeHtml(kv[0]) + ' <b>' + escapeHtml(kv[1]) + '</b>'; }).join(' · ') + '</div>' : '') +
+      (r.adds.length ? '<div class="pcr-c-adds">+ ' + r.adds.map(escapeHtml).join('<br>+ ') + '</div>' : '') +
+      (r.note ? '<div class="pcr-c-note">“' + escapeHtml(r.note) + '”</div>' : '') + '</td>' +
+    '<td class="pcr-c-whocell"><div class="pcr-c-who">' + escapeHtml(r.byName) + (when ? '<small>' + escapeHtml(when) + '</small>' : '') + '</div></td>' +
+    '<td class="pc-acts pcr-c-act">' + acts + '</td></tr>';
 }
 async function pcApprove(id, btn) {
   setBtnLoading(btn, 'Approving…');
@@ -11792,6 +12612,12 @@ const DD_HINTS = { Holidays: 'No automatic mail goes out on these days.', 'Weekl
                    Trade_Category: 'A new category typed on a Trade item is added here when it is saved.' };
 const ddView = { data: null, list: null, renaming: null, loading: null };
 function ddLabel(name) { return DD_NAMES[name] || name.replace(/_/g, ' '); }
+// The lists in groups down the side (3.41.0).
+const DD_GROUPS = [['Items', ['RM_Category', 'FG_Category', 'FG_Family', 'Trade_Category', 'Unit']], ['People', ['Supplier', 'OLCustomer']], ['Calendar', ['Holidays', 'Weekly Off']]];
+const DD_ICON = {
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>'
+};
 async function renderDropdownsPage(force) {
   const box = document.getElementById('ddBody');
   if (!ddView.data || force) {
@@ -11800,38 +12626,57 @@ async function renderDropdownsPage(force) {
     catch (err) { box.innerHTML = '<div class="db-card tool-empty">' + escapeHtml(err.message) + '</div>'; return; }
     finally { ddView.loading = null; }
   }
-  const lists = ddView.data.lists || [];
-  if (!ddView.list || !lists.some(function (l) { return l.name === ddView.list; })) ddView.list = lists.length ? lists[0].name : null;
-  document.getElementById('ddPicker').innerHTML = lists.map(function (l) {
-    return '<button type="button" class="dd-chip' + (l.name === ddView.list ? ' is-on' : '') + '" data-list="' + escapeHtml(l.name) + '">' + escapeHtml(ddLabel(l.name)) + '<span>' + l.values.length + '</span></button>';
-  }).join('');
+  // Row keys aren't lists (3.41.0); an older server may still send them.
+  const lists = (ddView.data.lists || []).filter(function (l) { return !/^(_?row_?id|_?rownumber|id)$/i.test(l.name); });
+  if (!ddView.list || !lists.some(function (l) { return l.name === ddView.list; })) { ddView.list = lists.length ? lists[0].name : null; ddView.q = ''; }
+  const known = {}, btn = function (l) {
+    return '<button type="button" class="dd-nav-btn' + (l.name === ddView.list ? ' is-on' : '') + '" data-list="' + escapeHtml(l.name) + '"' + (l.name === ddView.list ? ' aria-current="true"' : '') + '>' + escapeHtml(ddLabel(l.name)) + '<span>' + l.values.length + '</span></button>';
+  };
+  let nav = '';
+  DD_GROUPS.forEach(function (g) {
+    const mine = g[1].map(function (n) { known[n] = 1; return lists.find(function (l) { return l.name === n; }); }).filter(Boolean);
+    if (mine.length) nav += '<div class="dd-group">' + g[0] + '</div>' + mine.map(btn).join('');
+  });
+  const rest = lists.filter(function (l) { return !known[l.name]; });
+  if (rest.length) nav += '<div class="dd-group">Other</div>' + rest.map(btn).join('');
+  document.getElementById('ddPicker').innerHTML = nav;
   const l = lists.find(function (x) { return x.name === ddView.list; });
   if (!l) { box.innerHTML = '<div class="db-card tool-empty">The Dropdowns tab has no lists.</div>'; return; }
-  const addInput = l.date ? '<input type="date" id="ddNew" aria-label="New date">' : '<input type="text" id="ddNew" maxlength="100" placeholder="New value" aria-label="New value">';
+  const addInput = l.date ? '<input type="date" id="ddNew" aria-label="New date">' : '<input type="text" id="ddNew" maxlength="100" placeholder="Add a value" aria-label="New value">';
   box.innerHTML = '<div class="db-card dd-card">' +
-    '<div class="db-card-head"><div><h3 class="db-card-title">' + escapeHtml(ddLabel(l.name)) + '</h3><p class="db-card-sub">' +
-      escapeHtml((DD_HINTS[l.name] || 'The choices in the app’s forms.') + ' Column ' + l.name + ' on the Dropdowns tab.') + '</p></div></div>' +
-    '<form class="dd-add" id="ddAddForm">' + addInput + (l.pair ? '<input type="text" id="ddNewReason" maxlength="100" placeholder="Reason" aria-label="Reason">' : '') +
+    '<div class="db-card-head"><div><h3 class="db-card-title">' + escapeHtml(ddLabel(l.name)) + ' <span class="pc-chip">' + l.values.length + '</span></h3><p class="db-card-sub">' +
+      escapeHtml(DD_HINTS[l.name] || 'The choices in the app’s forms, in this order.') + '</p></div></div>' +
+    '<div class="dd-tools"><form class="dd-add" id="ddAddForm">' + addInput + (l.pair ? '<input type="text" id="ddNewReason" maxlength="100" placeholder="Reason" aria-label="Reason">' : '') +
       '<button type="submit" class="btn-primary btn-compact">Add</button></form>' +
-    '<div class="dd-list">' + (l.values.length ? l.values.map(function (v, i) {
-      const used = (l.usage || {})[v] || 0;
-      const reason = l.reasons ? l.reasons[i] : '';
-      if (ddView.renaming === v) {
-        return '<form class="dd-row is-editing" data-edit="' + escapeHtml(v) + '">' +
-          (l.date ? '<input type="date" class="dd-edit-input" value="' + escapeHtml(v) + '">' : '<input type="text" class="dd-edit-input" maxlength="100" value="' + escapeHtml(v) + '">') +
-          (l.pair ? '<input type="text" class="dd-edit-reason" maxlength="100" value="' + escapeHtml(reason) + '" placeholder="Reason">' : '') +
-          (l.renames && used ? '<label class="dd-also"><input type="checkbox" class="dd-edit-items" checked> Also change it on the ' + plural(used, 'item') + ' using it</label>' : '') +
-          '<div class="dd-actions"><button type="button" class="btn-ghost btn-compact" data-cancel>Cancel</button><button type="submit" class="btn-primary btn-compact">Save</button></div></form>';
-      }
-      return '<div class="dd-row"><div class="dd-val"><span>' + escapeHtml(l.date ? formatDay(v) : v) + '</span>' + (reason ? '<small>' + escapeHtml(reason) + '</small>' : '') +
-        (l.renames ? '<small class="dd-used">' + (used ? 'used by ' + plural(used, 'item') : 'not used yet') + '</small>' : '') + '</div>' +
-        '<div class="dd-actions">' +
-          '<button type="button" class="icon-btn dd-btn" data-move="-1" data-value="' + escapeHtml(v) + '" title="Move up" aria-label="Move ' + escapeHtml(v) + ' up"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
-          '<button type="button" class="icon-btn dd-btn" data-move="1" data-value="' + escapeHtml(v) + '" title="Move down" aria-label="Move ' + escapeHtml(v) + ' down"' + (i === l.values.length - 1 ? ' disabled' : '') + '>↓</button>' +
-          '<button type="button" class="icon-btn dd-btn" data-rename="' + escapeHtml(v) + '" title="Edit" aria-label="Edit ' + escapeHtml(v) + '">✎</button>' +
-          '<button type="button" class="icon-btn dd-btn dd-del" data-delete="' + escapeHtml(v) + '" title="Delete" aria-label="Delete ' + escapeHtml(v) + '">✕</button>' +
-        '</div></div>';
-    }).join('') : '<div class="tool-empty">This list is empty. Add the first value above.</div>') + '</div></div>';
+      (l.values.length > 8 ? '<input type="search" class="dd-search" id="ddSearch" placeholder="Search ' + escapeHtml(ddLabel(l.name).toLowerCase()) + '" aria-label="Search" value="' + escapeHtml(ddView.q || '') + '">' : '') + '</div>' +
+    '<div class="dd-grid' + (l.renames ? '' : ' no-usage') + '"><div class="dd-grid-head"><span>#</span><span>' + (l.date ? 'Date' : 'Value') + '</span>' + (l.renames ? '<span>Used by</span>' : '') + '<span class="dd-h-act">Order · edit</span></div>' +
+      '<div id="ddRows">' + ddRowsHtml(l) + '</div></div></div>';
+}
+function ddRowsHtml(l) {
+  const q = String(ddView.q || '').trim().toLowerCase();
+  const rows = l.values.map(function (v, i) { return [v, i]; }).filter(function (x) { return !q || String(x[0]).toLowerCase().indexOf(q) > -1 || String((l.reasons || [])[x[1]] || '').toLowerCase().indexOf(q) > -1; });
+  if (!l.values.length) return '<div class="dd-empty">This list is empty. Add the first value above.</div>';
+  if (!rows.length) return '<div class="dd-empty">Nothing matches “' + escapeHtml(ddView.q) + '”.</div>';
+  return rows.map(function (x) {
+    const v = x[0], i = x[1];
+    const used = (l.usage || {})[v] || 0;
+    const reason = l.reasons ? l.reasons[i] : '';
+    if (ddView.renaming === v) {
+      return '<form class="dd-row is-editing" data-edit="' + escapeHtml(v) + '">' +
+        (l.date ? '<input type="date" class="dd-edit-input" value="' + escapeHtml(v) + '">' : '<input type="text" class="dd-edit-input" maxlength="100" value="' + escapeHtml(v) + '">') +
+        (l.pair ? '<input type="text" class="dd-edit-reason" maxlength="100" value="' + escapeHtml(reason) + '" placeholder="Reason">' : '') +
+        (l.renames && used ? '<label class="dd-also"><input type="checkbox" class="dd-edit-items" checked> Also change it on the ' + plural(used, 'item') + ' using it</label>' : '') +
+        '<div class="dd-actions"><button type="button" class="btn-ghost btn-compact" data-cancel>Cancel</button><button type="submit" class="btn-primary btn-compact">Save</button></div></form>';
+    }
+    return '<div class="dd-row"><span class="dd-n">' + (i + 1) + '</span><div class="dd-val"><span>' + escapeHtml(l.date ? formatDay(v) : v) + '</span>' + (reason ? '<small>' + escapeHtml(reason) + '</small>' : '') + '</div>' +
+      (l.renames ? '<span class="dd-use' + (used ? '' : ' is-zero') + '">' + (used ? plural(used, 'item') : 'Not used yet') + '</span>' : '') +
+      '<div class="dd-actions">' +
+        '<button type="button" class="pc-act" data-move="-1" data-value="' + escapeHtml(v) + '" title="Move up" aria-label="Move ' + escapeHtml(v) + ' up"' + (i === 0 || q ? ' disabled' : '') + '>' + DD_ICON.up + '</button>' +
+        '<button type="button" class="pc-act" data-move="1" data-value="' + escapeHtml(v) + '" title="Move down" aria-label="Move ' + escapeHtml(v) + ' down"' + (i === l.values.length - 1 || q ? ' disabled' : '') + '>' + DD_ICON.down + '</button>' +
+        '<button type="button" class="pc-act" data-rename="' + escapeHtml(v) + '" title="Edit" aria-label="Edit ' + escapeHtml(v) + '">' + PC_ICON.edit + '</button>' +
+        '<button type="button" class="pc-act is-del" data-delete="' + escapeHtml(v) + '" title="Delete" aria-label="Delete ' + escapeHtml(v) + '">' + PC_ICON.del + '</button>' +
+      '</div></div>';
+  }).join('');
 }
 async function ddSave(op, payload, okText) {
   try {
@@ -11844,8 +12689,14 @@ async function ddSave(op, payload, okText) {
   } catch (err) { toast(err.message, true); }
 }
 function wireDropdownsPage() {
-  document.getElementById('ddPicker').addEventListener('click', function (e) { const b = e.target.closest('[data-list]'); if (!b) return; ddView.list = b.dataset.list; ddView.renaming = null; renderDropdownsPage(); });
+  document.getElementById('ddPicker').addEventListener('click', function (e) { const b = e.target.closest('[data-list]'); if (!b) return; ddView.list = b.dataset.list; ddView.renaming = null; ddView.q = ''; renderDropdownsPage(); });
   const box = document.getElementById('ddBody');
+  box.addEventListener('input', function (e) {
+    if (e.target.id !== 'ddSearch') return;
+    ddView.q = e.target.value;
+    const l = (ddView.data.lists || []).find(function (x) { return x.name === ddView.list; });
+    if (l) document.getElementById('ddRows').innerHTML = ddRowsHtml(l);
+  });
   box.addEventListener('submit', function (e) {
     e.preventDefault();
     if (e.target.id === 'ddAddForm') {
@@ -12084,6 +12935,8 @@ function renderAboutPage() {
   const rows = [['Name', s.name || s.username || '—'], ['Username', s.username || '—'], ['Role', s.role || '—'], ['Department', s.department || '—']];
   if (state.ledgerClosedThrough) rows.push(['Books closed to', formatDay(state.ledgerClosedThrough)]);
   document.getElementById('aboutYou').innerHTML = rows.map(function (r) { return '<dt>' + escapeHtml(r[0]) + '</dt><dd>' + escapeHtml(r[1]) + '</dd>'; }).join('');
+  const dev = document.getElementById('aboutDevice');
+  dev.innerHTML = CalgasShell.aboutHtml(); CalgasShell.bindAbout(dev);
   const sv = document.getElementById('aboutServerVersion');
   if (serverVersion) { sv.textContent = 'server v' + serverVersion; return; }
   api('version').then(function (d) { serverVersion = d && d.version ? d.version : '?'; sv.textContent = 'server v' + serverVersion; })
@@ -12646,12 +13499,22 @@ function openIndentForm(pre) {
   m.dataset.draft = '1';
   // Each item is picked from the app's own dropdown (type to filter, one item
   // per line), like Category and the other lists.
-  const itemOptions = '<option value="">Pick an item</option>' + items.slice().sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); }).map(function (i) {
-    return '<option value="' + escapeHtml(i.code) + '">' + escapeHtml(i.code + ' — ' + i.name + ' · ' + qtyPlain(i.balance) + ' ' + i.unit) + '</option>';
-  }).join('');
+  const sortedItems = items.slice().sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); });
+  function itemOptionsFor(cat) {
+    return '<option value="">Pick an item</option>' + sortedItems.filter(function (i) { return !cat || i.category === cat; }).map(function (i) {
+      return '<option value="' + escapeHtml(i.code) + '">' + escapeHtml(i.code + ' — ' + i.name + ' · ' + qtyPlain(i.balance) + ' ' + i.unit) + '</option>';
+    }).join('');
+  }
+  const itemOptions = itemOptionsFor('');
+  // A category first narrows the item list (3.41.0): the categories with
+  // items, A–Z, and how many each has.
+  const catCount = {};
+  items.forEach(function (i) { if (i.category) catCount[i.category] = (catCount[i.category] || 0) + 1; });
+  const catOptions = '<option value="">All categories</option>' + Object.keys(catCount).sort(pcAz).map(function (c) { return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + ' (' + catCount[c] + ')</option>'; }).join('');
   function addLine() {
     const row = document.createElement('div'); row.className = 'ind-line';
-    row.innerHTML = '<div class="field ind-f-item"><select data-k="code" aria-label="Item">' + itemOptions + '</select></div>' +
+    row.innerHTML = '<div class="field ind-f-cat"><select data-k="cat" aria-label="Category">' + catOptions + '</select></div>' +
+      '<div class="field ind-f-item"><select data-k="code" aria-label="Item">' + itemOptions + '</select></div>' +
       '<div class="field ind-f-qty"><input type="number" inputmode="decimal" min="0" step="any" data-k="qty" placeholder="Qty" aria-label="Quantity"></div>' +
       '<span class="muted ind-unit" data-k="unit"></span>' +
       '<button type="button" class="icon-btn ind-rm" data-rm aria-label="Remove item">&#10005;</button>' +
@@ -12659,7 +13522,16 @@ function openIndentForm(pre) {
       '<div class="hint ind-line-info" data-k="info"></div>';
     lines.appendChild(row);
     const code = row.querySelector('[data-k="code"]');
+    const cat = row.querySelector('[data-k="cat"]');
+    enhanceSelect_(cat);
     enhanceSelect_(code);
+    cat.addEventListener('change', function () {
+      const keep = code.value, it = rmByCode(keep);
+      code.innerHTML = itemOptionsFor(cat.value);
+      code.value = it && (!cat.value || it.category === cat.value) ? keep : '';
+      code.dispatchEvent(new Event('change'));
+      if (!code.value) { const box = row.querySelector('.ind-f-item .combo-input'); if (box) setTimeout(function () { box.focus(); }, 0); }
+    });
     const qty = row.querySelector('[data-k="qty"]');
     function showInfo() {
       const it = rmByCode(code.value);
@@ -12676,7 +13548,11 @@ function openIndentForm(pre) {
       if (it) qty.max = Math.max(0, bal); else qty.removeAttribute('max');
       return it;
     }
-    code.addEventListener('change', function () { const it = showInfo(); if (it && !qty.value) qty.focus(); });
+    code.addEventListener('change', function () {
+      const it = showInfo();
+      if (it && it.category && cat.value !== it.category && catCount[it.category]) cat.value = it.category;
+      if (it && !qty.value) qty.focus();
+    });
     qty.addEventListener('input', showInfo);
     row.querySelector('[data-rm]').addEventListener('click', function () { if (lines.querySelectorAll('.ind-line').length > 1) row.remove(); else { code.value = ''; row.querySelector('[data-k="qty"]').value = ''; code.dispatchEvent(new Event('change')); } });
     return row;
@@ -13035,7 +13911,7 @@ document.addEventListener('DOMContentLoaded', function () {
    shows even with the app closed. Whoever signs in on a device gets that
    device's pushes; signing out stops them.
    =========================================================================== */
-const notifView = { items: [], unread: 0, loadedAt: 0, loading: null, timer: null };
+const notifView = { items: [], unread: 0, loadedAt: 0, loading: null, timer: null, gone: {}, readIds: {} };
 const pushView = { on: false, checked: false, saved: false };
 const PUSH_CACHE = 'calgas-stock-push';
 function pushSessionUrl() { return new URL('__push_session', location.href.split('#')[0]).href; }
@@ -13048,7 +13924,8 @@ async function loadNotifications(quiet) {
   if (notifView.loading) return notifView.loading;
   const had = notifView.loadedAt ? (notifView.items[0] && notifView.items[0].ID) || '' : null;
   notifView.loading = _apiRequest('getNotifications', { limit: 40 }).then(function (d) {
-    notifView.items = d.items || []; notifView.unread = d.unread || 0; notifView.loadedAt = Date.now();
+    const f = notifFresh(d.items || [], d.unread || 0, notifView);
+    notifView.items = f.items; notifView.unread = f.unread; notifView.loadedAt = Date.now();
     syncNotifBadge();
     if (isNotifOpen()) renderNotifPanel();
     const top = notifView.items[0];
@@ -13061,6 +13938,20 @@ async function loadNotifications(quiet) {
     }
   }).catch(function (e) { if (!quiet) toast(e.message, true); }).finally(function () { notifView.loading = null; });
   return notifView.loading;
+}
+// A refresh already on its way when ✕, Clear all or Mark all read was pressed
+// would bring the old list back (Dec 2026): for two minutes, what was just
+// cleared stays gone and what was just read stays read.
+function notifFresh(items, unread, st) {
+  const now = Date.now();
+  [st.gone, st.readIds].forEach(function (m) { Object.keys(m).forEach(function (k) { if (now - m[k] > 120000) delete m[k]; }); });
+  const out = [];
+  items.forEach(function (n) {
+    if (st.gone[n.ID]) { if (!n.Read_At) unread--; return; }
+    if (!n.Read_At && st.readIds[n.ID]) { n.Read_At = st.readIds[n.ID]; unread--; }
+    out.push(n);
+  });
+  return { items: out, unread: Math.max(0, unread) };
 }
 function syncNotifBadge() {
   const c = document.getElementById('notifCount'), b = document.getElementById('notifBtn');
@@ -13115,6 +14006,9 @@ function renderNotifPanel() {
 // The ✕ on one (ids) or Clear all (null): gone from the list at once, and from the server behind it.
 function dismissNotifs(ids) {
   const gone = notifView.items.filter(function (x) { return !ids || ids.indexOf(x.ID) > -1; });
+  const now = Date.now();
+  gone.forEach(function (x) { notifView.gone[x.ID] = now; });
+  (ids || []).forEach(function (id) { notifView.gone[id] = now; });
   notifView.items = ids ? notifView.items.filter(function (x) { return ids.indexOf(x.ID) === -1; }) : [];
   notifView.unread = Math.max(0, notifView.unread - gone.filter(function (x) { return !x.Read_At; }).length);
   syncNotifBadge();
@@ -13125,7 +14019,7 @@ function dismissNotifs(ids) {
 }
 function markNotifRead(ids) {
   let n = 0;
-  notifView.items.forEach(function (x) { if (!x.Read_At && (!ids || ids.indexOf(x.ID) > -1)) { x.Read_At = Date.now(); n++; } });
+  notifView.items.forEach(function (x) { if (!x.Read_At && (!ids || ids.indexOf(x.ID) > -1)) { x.Read_At = Date.now(); notifView.readIds[x.ID] = x.Read_At; n++; } });
   notifView.unread = ids ? Math.max(0, notifView.unread - n) : 0;
   syncNotifBadge();
   if (isNotifOpen()) renderNotifPanel();

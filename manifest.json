@@ -1,6 +1,6 @@
 {
-  "name": "CALGAS Capacitors Stock Management",
-  "short_name": "StockApp",
+  "name": "Stock Management",
+  "short_name": "Stock",
   "description": "Stock management tool for Raw Materials and Finished Goods.",
   "start_url": "./index.html",
   "scope": "./",
