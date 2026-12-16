@@ -1560,6 +1560,14 @@
   .about-kv dt { color: var(--ink-faint); font-weight: 600; }
   .about-kv dd { margin: 0; color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
   .about-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .bk-list { list-style: none; margin: 10px 0 12px !important; padding: 0 !important; display: flex; flex-direction: column; gap: 2px; }
+  .bk-list li { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 5px 0; border-top: 1px solid var(--line-soft, var(--line)); line-height: 1.4 !important; }
+  .bk-list li:first-child { border-top: 0; }
+  .bk-list .bk-name { flex: 1; min-width: 0; color: var(--ink); }
+  .bk-list .bk-st { font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .bk-list .bk-st.ok { color: var(--ok-ink, #17724a); } .bk-list .bk-st.bad { color: var(--bad-ink, #b42318); }
+  .bk-add { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .bk-add input { flex: 1 1 220px; min-width: 0; }
   .dev-tag { margin: 28px 0 8px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; text-align: center; font-size: 13px; color: var(--ink-soft); }
   .dev-tag strong { color: var(--ink); }
   .dev-tag .dev-mark { width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--copper), var(--azure)); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
@@ -2909,6 +2917,10 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
               <button type="button" class="btn-ghost" id="aboutAppsBtn">Other apps</button>
             </div>
           </div>
+          <div class="db-card hidden" id="aboutBackupCard">
+            <div class="db-card-head"><div><h3 class="db-card-title">Backups</h3><p class="db-card-sub">Every app’s sheet, saved as Excel in Drive on the first night of each month. Admins only.</p></div></div>
+            <div id="aboutBackup"></div>
+          </div>
         </div>
         <div class="dev-tag"><span class="dev-mark" aria-hidden="true">VP</span><span>Designed &amp; developed by <strong>Vanga Prasanna Kumar</strong></span><span aria-hidden="true">·</span><span class="js-company-name"></span><span aria-hidden="true">·</span><span id="aboutYear"></span></div>
       </div>
@@ -3271,7 +3283,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
 /* =========================================================================
    CONFIG & PWA SETUP
    ========================================================================= */
-const APP_VERSION = '3.42.0';
+const APP_VERSION = '3.43.0';
 const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbzs_aW0G-NvVvs-_Yk41d4esq1lkKVBTzQEQTrbbIKe7kQfoYdXD3cuhd6Wt2UQ6MU0/exec';
 const COMPANY_NAME = 'CALGAS CAPACITORS';
 const COMPANY_LOGO_ICON_URL = './logo/icon-192.png';
@@ -3282,7 +3294,7 @@ const PAGE_SIZE = 50;
 const ALERT_CARD_LIMIT = 30;
 const API_TIMEOUT_MS = 30000;
 // A file is far bigger than an entry, and a phone may be on a weak signal.
-const ACTION_TIMEOUT_MS = { sendFeedback: 120000, uploadAttachment: 180000, getAttachmentFile: 120000, postStockCount: 120000, sendReorderList: 90000, getArchivedLedger: 60000, saveDropdownList: 60000 };
+const ACTION_TIMEOUT_MS = { backupNow: 330000, backupSources: 60000, sendFeedback: 120000, uploadAttachment: 180000, getAttachmentFile: 120000, postStockCount: 120000, sendReorderList: 90000, getArchivedLedger: 60000, saveDropdownList: 60000 };
 const REDUCE_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const _scriptCache = {};
@@ -5199,6 +5211,7 @@ function afterSignIn() {
   loadIndents(true);
   startNotifications();
   handleIndentLink();
+  handleAccessLink();
   handleNotifLink();
 }
 
@@ -5364,6 +5377,7 @@ function applyBootstrap(data, at) {
   // RM codes kept for products in development (3.40.0).
   state.rmDev = Array.isArray(data.rmDev) ? data.rmDev : [];
   state.fgDev = Array.isArray(data.fgDev) ? data.fgDev : [];
+  state.backup = data.backup || null;
   syncPcWaiting();
   const when = at ? new Date(at) : new Date();
   state.rmLastUpdated = when; state.fgLastUpdated = when; state.tradeLastUpdated = when;
@@ -9875,7 +9889,11 @@ function readPermGrid(container) {
 // What an account RECEIVES rather than what it may DO. Admins hold every
 // power, but get the daily mails only if they tick them — so for an Admin
 // these are the only switches shown.
-const SUBSCRIPTION_KEYS = ['stock.mail.rm', 'stock.mail.fg', 'stock.mail.trade'];
+// (3.43.0) The Batch Card Tracker mails too, so an Admin can tick them for
+// themselves on that app's view; the same list as the server's.
+const SUBSCRIPTION_KEYS = ['stock.mail.rm', 'stock.mail.fg', 'stock.mail.trade', 'bct.pqa.alerts', 'bct.daily.summary', 'bct.evening.summary'];
+// Team & Access opened from another app (#access=bct) starts on that app's switches.
+let accessAppStart = 'stock';
 
 // Team & Access shows one app's switches at a time. Anything ticked or
 // unticked is remembered here until saved, across both views, and exactly
@@ -9912,18 +9930,17 @@ function captureDraft(target, gridId) {
 function renderAdminAccess(values) {
   const line = document.getElementById('userTierLine');
   const grid = document.getElementById('userPermGrid');
-  if (accessApp !== 'stock') {
+  const keys = SUBSCRIPTION_KEYS.filter(function (k) { return appKeys(accessApp).indexOf(k) > -1; });
+  if (!keys.length) {
     line.textContent = 'Admin — holds every feature in this app, which can\u2019t be narrowed.';
     grid.innerHTML = '';
     return;
   }
   values = Object.assign({}, values || {}, accessDraft.user);
-  line.textContent = 'Admin — holds every feature, which can\u2019t be narrowed. Only the daily mails are a choice:';
-  const off = {};
-  SUBSCRIPTION_KEYS.forEach(function (k) { off[k] = false; });
+  line.textContent = 'Admin — holds every feature in this app, which can\u2019t be narrowed. Only what they receive is a choice:';
   const shown = {};
-  SUBSCRIPTION_KEYS.forEach(function (k) { shown[k] = !!(values && values[k]); });
-  renderPermGrid(grid, shown, null, { only: SUBSCRIPTION_KEYS,
+  keys.forEach(function (k) { shown[k] = !!(values && values[k]); });
+  renderPermGrid(grid, shown, null, { only: keys,
     onChange: function () { captureDraft(accessDraft.user, 'userPermGrid'); } });
 }
 
@@ -9940,8 +9957,9 @@ function renderUserAccess(username) {
     return;
   }
   section.classList.remove('hidden');
-  // A freshly opened form starts on Stock Management with nothing pending.
-  accessApp = 'stock';
+  // A freshly opened form starts on Stock Management with nothing pending
+  // (or on the app Team & Access was opened from).
+  accessApp = accessAppStart;
   accessDraft.user = {};
   refreshAccessPreview();
 }
@@ -12967,11 +12985,64 @@ function renderAboutPage() {
   document.getElementById('aboutYou').innerHTML = rows.map(function (r) { return '<dt>' + escapeHtml(r[0]) + '</dt><dd>' + escapeHtml(r[1]) + '</dd>'; }).join('');
   const dev = document.getElementById('aboutDevice');
   dev.innerHTML = CalgasShell.aboutHtml(); CalgasShell.bindAbout(dev);
+  renderBackupCard();
   const sv = document.getElementById('aboutServerVersion');
   if (serverVersion) { sv.textContent = 'server v' + serverVersion; return; }
   api('version').then(function (d) { serverVersion = d && d.version ? d.version : '?'; sv.textContent = 'server v' + serverVersion; })
     .catch(function () { sv.textContent = 'server: offline'; });
 }
+
+// ---- Backups (3.43.0): Admins see the last monthly copy and can make one now ----
+function renderBackupCard() {
+  const card = document.getElementById('aboutBackupCard');
+  const isAdmin = state.session && state.session.role === 'Admin';
+  card.classList.toggle('hidden', !isAdmin || !state.backup);
+  if (!isAdmin || !state.backup) return;
+  const b = state.backup, last = b.last;
+  const failedBy = {}; ((last && last.failed) || []).forEach(function (f) { failedBy[f.name] = f.error; });
+  const okSet = {}; ((last && last.ok) || []).forEach(function (n) { okSet[n] = 1; });
+  const head = last
+    ? '<p>Last backup <b>' + escapeHtml(formatDateTime(new Date(last.at))) + '</b> — ' + (last.auto ? 'the monthly copy' : 'made by ' + escapeHtml(last.by || 'an Admin')) +
+      ', ' + formatNum((last.ok || []).length) + ' of ' + formatNum((last.ok || []).length + (last.failed || []).length) + ' sheets' + (last.bytes ? ' (' + (last.bytes / 1048576).toFixed(1) + ' MB)' : '') + '.' +
+      (last.folder ? ' <a href="' + escapeHtml(last.folder) + '" target="_blank" rel="noopener">Open ' + escapeHtml(last.month) + ' in Drive</a>' : '') + '</p>'
+    : '<p>No backup yet. The first one is made on the first night of next month, or now with the button below.</p>';
+  const rows = b.sources.map(function (x) {
+    const st = !last ? '' : okSet[x.name] ? '<span class="bk-st ok">Saved</span>' : failedBy[x.name] ? '<span class="bk-st bad" title="' + escapeHtml(failedBy[x.name]) + '">Not saved: ' + escapeHtml(failedBy[x.name]) + '</span>' : '<span class="bk-st">Next time</span>';
+    return '<li><span class="bk-name">' + escapeHtml(x.name) + '</span>' + st + (x.extra ? '<button type="button" class="btn-ghost btn-compact" data-bk-remove="' + escapeHtml(x.id) + '" aria-label="Stop backing up ' + escapeHtml(x.name) + '">Remove</button>' : '') + '</li>';
+  }).join('');
+  document.getElementById('aboutBackup').innerHTML = head +
+    '<ul class="bk-list">' + rows + '</ul>' +
+    '<p style="font-size:12.5px">Twelve months are kept; older ones go to Drive’s trash. CALGAS Workforce keeps its own daily backup.</p>' +
+    '<div class="bk-add field" style="margin:10px 0 0"><input type="text" id="bkAddLink" placeholder="Also back up: paste a Google Sheet link" aria-label="Google Sheet link to back up too"><button type="button" class="btn-ghost btn-compact" id="bkAddBtn">Add</button></div>' +
+    '<div class="about-actions" style="margin-top:12px"><button type="button" class="btn-primary btn-compact" id="bkNowBtn">Back up now</button>' + (last && last.root ? '<a class="btn-ghost" href="' + escapeHtml(last.root) + '" target="_blank" rel="noopener">All backups</a>' : '') + '</div>';
+}
+document.addEventListener('click', async function (e) {
+  const now = e.target.closest('#bkNowBtn'), add = e.target.closest('#bkAddBtn'), rem = e.target.closest('[data-bk-remove]');
+  if (!now && !add && !rem) return;
+  const btn = now || add || rem, label = btn.textContent;
+  try {
+    if (now) {
+      const ok = await confirmDialog('Save every app’s sheet to Drive now? It takes a minute or two. A copy made earlier today is replaced.', { title: 'Back up now', confirmText: 'Back up', danger: false });
+      if (!ok) return;
+      btn.disabled = true; btn.textContent = 'Backing up…';
+      const r = await api('backupNow', {});
+      state.backup = Object.assign({}, state.backup, { last: r });
+      toast(r.failed && r.failed.length ? 'Saved ' + r.ok.length + ' sheets; ' + r.failed.length + ' couldn’t be saved.' : 'All ' + r.ok.length + ' sheets saved to Drive.', !!(r.failed && r.failed.length));
+    } else if (add) {
+      const v = document.getElementById('bkAddLink').value.trim();
+      if (!v) { toast('Paste the link of a Google Sheet first.', true); return; }
+      btn.disabled = true; btn.textContent = 'Adding…';
+      const r = await api('backupSources', { add: v });
+      state.backup = Object.assign({}, state.backup, { sources: r.sources });
+      toast('Added. It is saved with the next backup.');
+    } else {
+      btn.disabled = true;
+      const r = await api('backupSources', { remove: rem.dataset.bkRemove });
+      state.backup = Object.assign({}, state.backup, { sources: r.sources });
+    }
+    renderBackupCard();
+  } catch (err) { toast(err.message, true); btn.disabled = false; btn.textContent = label; }
+});
 
 // ---- Feedback and bug reports ----
 function renderFeedbackPage() {
@@ -13902,6 +13973,19 @@ document.addEventListener('click', function (e) {
   bar.classList.toggle('is-open', open);
   b.setAttribute('aria-expanded', open ? 'true' : 'false');
 });
+
+// Batch Card Tracker's End-of-day summary opens #access=bct: Team & Access,
+// where an Admin ticks who receives it (3.43.0).
+function handleAccessLink() {
+  const m = location.hash.match(/^#access=(stock|pt|bct|pl)/);
+  if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  if (state.session.role !== 'Admin') { toast('Only an Admin can change who gets what. Ask an Admin.', true); return; }
+  accessAppStart = m[1];
+  navigateTo('users');
+  const app = ACCESS_APPS.filter(function (a) { return a.id === m[1]; })[0];
+  toast('Open a person, then tick what they should get under ' + (app ? app.label : 'the app') + '.');
+}
 
 // Batch Card Tracker's "Request material" opens #indent?batch=CMPL0057.
 function handleIndentLink() {
