@@ -3271,7 +3271,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
 /* =========================================================================
    CONFIG & PWA SETUP
    ========================================================================= */
-const APP_VERSION = '3.41.0';
+const APP_VERSION = '3.42.0';
 const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbzs_aW0G-NvVvs-_Yk41d4esq1lkKVBTzQEQTrbbIKe7kQfoYdXD3cuhd6Wt2UQ6MU0/exec';
 const COMPANY_NAME = 'CALGAS CAPACITORS';
 const COMPANY_LOGO_ICON_URL = './logo/icon-192.png';
@@ -5363,6 +5363,7 @@ function applyBootstrap(data, at) {
   state.pcWaiting = Array.isArray(data.partCodesWaiting) ? data.partCodesWaiting : null;
   // RM codes kept for products in development (3.40.0).
   state.rmDev = Array.isArray(data.rmDev) ? data.rmDev : [];
+  state.fgDev = Array.isArray(data.fgDev) ? data.fgDev : [];
   syncPcWaiting();
   const when = at ? new Date(at) : new Date();
   state.rmLastUpdated = when; state.fgLastUpdated = when; state.tradeLastUpdated = when;
@@ -10500,6 +10501,12 @@ function rmDevSet() {
   (state.rmDev || []).forEach(function (x) { m[String(x.code).toUpperCase()] = x; });
   return m;
 }
+// FG and Trade codes kept for products in development (3.42.0).
+function fgDevSet() {
+  const m = {};
+  (state.fgDev || []).forEach(function (x) { m[String(x.code).toUpperCase()] = x; });
+  return m;
+}
 function readReorderTo() { try { return localStorage.getItem('stock_reorder_to') || ''; } catch (e) { return ''; } }
 
 function reorderRows() {
@@ -11611,6 +11618,18 @@ function wirePartCodesPage() {
     if (a && !a.disabled) { if (a.dataset.pca === 'edit') openPcEdit(a.dataset.kind, a.dataset.code); else pcDeleteCode(a.dataset.kind, a.dataset.code, a); return; }
     const x = e.target.closest('[data-pcexport]'); if (x) pcExport(x.dataset.pcexport, x);
   });
+  // 3.42.0: an FG or Trade code for a product in development, marked or cleared.
+  body.addEventListener('click', async function (e) {
+    const b = e.target.closest('[data-fgdev]'); if (!b) return;
+    const on = b.dataset.on === '1';
+    setBtnLoading(b, on ? 'Marking…' : 'Clearing…', true);
+    try {
+      const r = await api('setFgDevelopment', { code: b.dataset.fgdev, development: on, note: on ? 'Marked in Part codes' : '' });
+      state.fgDev = r.fgDev || [];
+      toast(r.code + (on ? ' is marked as a development code.' : ' is a standard code again.'));
+      renderFgCodes();
+    } catch (err) { toast(err.message, true); clearBtnLoading(b); }
+  });
   // 3.40.0: an RM code for a product in development, marked or cleared.
   body.addEventListener('click', async function (e) {
     const b = e.target.closest('[data-dev]'); if (!b || pcView.kind !== 'rm') return;
@@ -11896,7 +11915,7 @@ function renderFgPage() {
   const ff = document.getElementById('pcFgFilter');
   if (pcView.fgTab === 'codes' && !empty) {
     ff.classList.remove('hidden');
-    ff.innerHTML = [['', 'All codes'], ['FG', 'FG list'], ['Trade', 'Trade list'], ['in', 'In stock'], ['out', 'Not in stock'], ['extra', 'In stock, not in the list']].map(function (o) {
+    ff.innerHTML = [['', 'All codes'], ['FG', 'FG list'], ['Trade', 'Trade list'], ['in', 'In stock'], ['out', 'Not in stock'], ['dev', 'For products in development'], ['extra', 'In stock, not in the list']].map(function (o) {
       return '<option value="' + o[0] + '"' + (pcView.fgFilter === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
     }).join('');
     ff.dataset.sort = 'none';
@@ -12009,6 +12028,7 @@ function renderFgNewNow() {
       '<div class="field"><label for="fgfGst">GST %</label><input id="fgfGst" type="number" inputmode="decimal" min="0" max="28" step="any" value="' + escapeHtml(f.gst) + '"></div>' +
       (f.list === 'FG' ? '<div class="field full"><label>IGST · CGST · SGST %</label><div class="pc-gst3">' + ['IGST', 'CGST', 'SGST'].map(function (k) { return '<label>' + k + '<input id="fgf' + k + '" type="number" readonly tabindex="-1" class="is-derived" title="Worked out from GST %" value="' + escapeHtml(sp[k]) + '"></label>'; }).join('') + '</div><div class="hint">From GST %: IGST is the full rate, CGST and SGST half each.</div></div>' : '') +
       (who.admin ? '' : '<div class="field full"><label for="fgfNote">Note for the Admin</label><input id="fgfNote" maxlength="300" value="' + escapeHtml(f.note) + '" placeholder="Optional: what it is for"></div>') +
+      '<div class="field full"><label class="pc-devcheck"><input type="checkbox" id="fgfDev"' + (f.dev ? ' checked' : '') + '> For a product in development</label><div class="hint">Not part of our standard range yet: the code is kept apart (marked Dev here and in Product Library) until the product goes into production.</div></div>' +
     '</div></div>' +
     '<div class="db-card pc-prev" id="fgPrev"></div></div>';
   ['fgfType', 'fgfCon', 'fgfUnitR', 'fgfFreq', 'fgfUnit'].forEach(function (id) { const el = document.getElementById(id); if (el) enhanceSelect_(el); });
@@ -12049,7 +12069,7 @@ function renderFgPreview(b) {
     '<div class="pc-name">' + escapeHtml(b.name || 'The name builds itself from the choices') + '</div>' +
     (started ? '<div class="pc-facts"><span>' + (who.admin ? 'Becomes a new <b>' + escapeHtml(f.list) + '</b> item' : 'Goes to an Admin for approval') + '</span>' +
       (b.family ? '<span>Family <b>' + escapeHtml(b.family) + '</b></span>' : '') + (b.category ? '<span>Category <b>' + escapeHtml(b.category) + '</b></span>' : '') +
-      '<span>Unit <b>' + escapeHtml(f.unit || 'NOS') + '</b></span>' + (gst !== '' ? '<span>GST <b>' + escapeHtml(gst) + '%</b></span>' : '') + '</div>' : '') +
+      '<span>Unit <b>' + escapeHtml(f.unit || 'NOS') + '</b></span>' + (gst !== '' ? '<span>GST <b>' + escapeHtml(gst) + '%</b></span>' : '') + (f.dev ? '<span><span class="pc-dev-chip">Dev</span> for a product in development</span>' : '') + '</div>' : '') +
     check +
     (b.adds.length && started ? '<ul class="pc-adds">' + b.adds.map(function (a) { return '<li>' + escapeHtml(a) + '</li>'; }).join('') + '</ul>' : '') +
     (started && (b.problems.length || b.warnings.length) ? '<ul class="pc-msgs">' + b.problems.map(function (p) { return '<li class="is-bad">' + escapeHtml(p) + '</li>'; }).join('') + b.warnings.map(function (w) { return '<li>' + escapeHtml(w) + '</li>'; }).join('') + '</ul>' : ''),
@@ -12068,6 +12088,7 @@ function fgReadForm() {
   });
   const map = { rating: 'fgfRating', detuning: 'fgfDet', voltage: 'fgfVolt', canDia: 'fgfDia', canHt: 'fgfHt', customer: 'fgfCust', customerCode: 'fgfCustCode', customerTag: 'fgfCustTag', min: 'fgfMin', hsn: 'fgfHsn', gst: 'fgfGst', note: 'fgfNote' };
   Object.keys(map).forEach(function (k) { const val = v(map[k]); if (val !== undefined) f[k] = val; });
+  const dev = document.getElementById('fgfDev'); if (dev) f.dev = dev.checked;
 }
 function fgPickType(name) {
   const f = pcView.fgf, t = fgEntry('Type', name);
@@ -12090,6 +12111,7 @@ async function fgCreate() {
     const r = await api('createFgCode', { list: f.list, type: f.type, construction: b.conUsed ? f.construction : '', ratingUnit: f.ratingUnit, rating: f.rating, detuning: f.detuning,
       voltage: f.voltage, frequency: f.frequency, canDia: b.cyl ? f.canDia : '', canHt: b.cyl ? f.canHt : '', customer: f.customer, customerCode: b.newCustomer ? f.customerCode : '',
       customerTag: b.newCustomer ? f.customerTag : '', unit: f.unit, minQty: f.min, hsn: f.hsn, gst: f.gst, note: f.note, clientTxnId: pcView.fgTxn,
+      development: !!f.dev, devNote: f.dev ? (f.note || 'Made for a product in development') : '',
       newType: b.type && b.type.isNew ? { code: b.type.code, tag: b.type.tag, rule: b.type.rule } : null,
       newConstruction: b.con && b.con.isNew ? { code: b.con.code, tag: b.con.tag, canSize: b.con.rule === 'Can size' } : null,
       newRatingUnit: b.unit && b.unit.isNew ? { code: b.unit.code, tag: b.unit.tag } : null });
@@ -12104,9 +12126,10 @@ async function fgCreate() {
       if (b.newRating) d.ratings.push({ unit: b.unit.name, rating: fgRating(f.rating) });
       f.newType = null; f.newConstruction = null; f.newRatingUnit = null;
       fgTakenCache = null;
+      if (r.development) state.fgDev = (state.fgDev || []).concat([{ code: r.code, list: r.kind, note: 'Made for a product in development' }]);
     }
     pcView.fgTxn = null;
-    f.rating = ''; f.canHt = ''; f.min = ''; f.note = ''; f.customerCode = ''; f.customerTag = '';
+    f.rating = ''; f.canHt = ''; f.min = ''; f.note = ''; f.customerCode = ''; f.customerTag = ''; f.dev = false;
     if (!r.pending) pcView.lastFg = { code: r.code, name: r.name, id: r.idNo, kind: r.kind };
     pcRefresh('');
     if (!r.pending) refreshAllData().then(function () { renderStockPage(r.kind === 'Trade' ? 'trade' : 'fg'); }).catch(function () {});
@@ -12118,8 +12141,10 @@ function fgFiltered() {
   const q = pcView.fgSearch.trim().toUpperCase(), flt = pcView.fgFilter, d = fgData();
   if (flt === 'extra') return (d.stockOnly || []).filter(function (s) { return !q || (s.code + ' ' + s.name + ' ' + s.id).toUpperCase().indexOf(q) > -1; })
     .map(function (s) { return { extra: true, code: s.code, name: s.name, no: '', list: s.kind, stock: { kind: s.kind, id: s.id, code: s.code } }; });
+  const devSet = fgDevSet();
   return d.register.filter(function (r) {
-    if (flt === 'FG' || flt === 'Trade') { if (r.list !== flt) return false; }
+    if (flt === 'dev') { if (!devSet[String(r.code).toUpperCase()]) return false; }
+    else if (flt === 'FG' || flt === 'Trade') { if (r.list !== flt) return false; }
     else if (flt === 'in' && !r.stock) return false;
     else if (flt === 'out' && r.stock) return false;
     if (!q) return true;
@@ -12129,22 +12154,25 @@ function fgFiltered() {
 function renderFgCodes() {
   const rows = fgFiltered(), shown = rows.slice(0, 500), who = pcWho(), d = fgData();
   const inStock = d.register.filter(function (r) { return r.stock; }).length;
+  const devSet = fgDevSet(), nDev = d.register.filter(function (r) { return devSet[String(r.code).toUpperCase()]; }).length;
+  const canDev = function (r) { return who.admin || (r.list === 'Trade' ? who.trade : who.fg); };
   document.getElementById('pcBody').innerHTML = '<div class="tool-sum"><span><b>' + formatNum(rows.length) + '</b> ' + (pcView.fgFilter === 'extra' ? 'stock item' + (rows.length === 1 ? '' : 's') + ' not in the list' : 'code' + (rows.length === 1 ? '' : 's')) +
-    (!pcView.fgFilter ? ' · ' + formatNum(inStock) + ' in stock' : '') + '</span>' +
+    (!pcView.fgFilter ? ' · ' + formatNum(inStock) + ' in stock' : '') + (nDev && !pcView.fgFilter ? ' · <b>' + formatNum(nDev) + '</b> for products in development' : '') + '</span>' +
     '<span class="tool-sum-actions"><button type="button" class="btn-ghost btn-compact" data-pcexport="fg">' + PC_ICON.down + ' Export</button>' +
     (who.admin ? '<button type="button" class="btn-ghost btn-compact" id="fgReimport">Bring in again</button>' : '') + '</span></div>' +
-    '<div class="db-card pc-table-wrap"><table class="pc-table"><thead><tr><th>Code</th><th>Name</th><th>List</th><th>Stock</th><th>BOM</th><th class="pc-acts"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
+    '<div class="db-card pc-table-wrap"><table class="pc-table"><thead><tr><th>Code</th><th>Name</th><th>List</th><th>Stock</th><th>BOM</th><th>Range</th><th class="pc-acts"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
     (shown.length ? shown.map(function (r) {
-      const off = String(r.active).toUpperCase() === 'NO';
+      const off = String(r.active).toUpperCase() === 'NO', dev = devSet[String(r.code).toUpperCase()];
       const stock = r.stock ? '<span class="pc-chip is-ok">' + escapeHtml(r.stock.kind + ' · ' + r.stock.id) + '</span>' + (r.stock.old ? '<div class="muted mono" title="In stock under the code it had before">as ' + escapeHtml(r.stock.code) + '</div>' : '')
         : r.extra ? '' : (who.fg || who.trade) && !off ? '<button type="button" class="btn-ghost btn-compact" data-fgstock="' + escapeHtml(r.code) + '">Add to stock</button>' : '<span class="muted">Not in stock</span>';
       return '<tr class="' + (off ? 'is-off' : '') + '"><td class="mono">' + escapeHtml(r.code) + (r.readable ? '<div class="muted">' + escapeHtml(r.readable) + '</div>' : '') + '</td>' +
-        '<td>' + escapeHtml(r.name) + (off ? ' <span class="pc-chip">Retired</span>' : '') + (r.extra ? ' <span class="pc-chip is-prop">Not in the code list</span>' : '') + '</td>' +
+        '<td>' + escapeHtml(r.name) + (off ? ' <span class="pc-chip">Retired</span>' : '') + (dev ? ' <span class="pc-dev-chip" title="' + escapeHtml(dev.note || 'For a product in development') + '">Dev</span>' : '') + (r.extra ? ' <span class="pc-chip is-prop">Not in the code list</span>' : '') + '</td>' +
         '<td class="mono">' + escapeHtml(r.no || r.list) + (r.no ? '<div class="muted">' + escapeHtml(r.list) + ' list</div>' : '') + '</td>' +
         '<td>' + stock + '</td>' +
         '<td>' + escapeHtml(r.bom || '') + (r.bomLink ? ' <a href="' + escapeHtml(r.bomLink) + '" target="_blank" rel="noopener">Open</a>' : '') + '</td>' +
+        '<td>' + (canDev(r) && !off ? '<button type="button" class="link-btn pc-dev-btn" data-fgdev="' + escapeHtml(r.code) + '" data-on="' + (dev ? '0' : '1') + '">' + (dev ? 'Make standard' : 'Mark Dev') + '</button>' : dev ? 'Development' : 'Standard') + '</td>' +
         pcActsHtml(r.list === 'Trade' ? 'Trade' : 'FG', r.code, r.name, r.stock ? 'In ' + r.stock.kind + ' stock as ' + r.stock.id + ': it can be edited, not deleted' : '') + '</tr>';
-    }).join('') : '<tr><td colspan="6" class="tool-empty">No codes match.</td></tr>') + '</tbody></table></div>' +
+    }).join('') : '<tr><td colspan="7" class="tool-empty">No codes match.</td></tr>') + '</tbody></table></div>' +
     (rows.length > shown.length ? '<div class="tool-more">Showing 500 of ' + formatNum(rows.length) + '. Search to narrow it down.</div>' : '');
 }
 // A code from the list into FG or Trade stock.
@@ -12411,23 +12439,25 @@ async function pcDeleteCode(kind, code, btn) {
 }
 async function pcExport(kind, btn) {
   const fg = kind === 'fg';
+  const fdev = fgDevSet(), rdev = rmDevSet();
   const rows = fg ? fgFiltered().map(function (r) {
     return { no: r.no || '', list: r.list || '', code: r.code, readable: r.readable || '', name: r.name, stock: r.stock ? r.stock.kind + ' · ' + r.stock.id : 'Not in stock',
-             unit: r.unit || '', family: r.family || '', category: r.category || '', bom: r.bom || '', active: String(r.active).toUpperCase() === 'NO' ? 'Retired' : '' };
+             unit: r.unit || '', family: r.family || '', category: r.category || '', bom: r.bom || '', active: String(r.active).toUpperCase() === 'NO' ? 'Retired' : '',
+             dev: fdev[String(r.code).toUpperCase()] ? 'Dev' : '' };
   }) : pcFiltered().map(function (i) {
     const t = i.parts ? pcType(i.parts.cat, i.parts.type) : null;
     return { id: i.id, code: i.code, name: i.name, cat: t ? t.Category_Name : '', type: t ? t.Type_Name : '', size: i.parts ? i.parts.size : '', detail: i.parts ? i.parts.detail : '',
-             unit: i.unit, posted: i.posted ? 'Yes' : 'No', active: i.active ? '' : 'Retired' };
+             unit: i.unit, posted: i.posted ? 'Yes' : 'No', active: i.active ? '' : 'Retired', dev: rdev[String(i.code).toUpperCase()] ? 'Dev' : '' };
   });
   if (!rows.length) { toast('No codes to export.', true); return; }
   const columns = fg
     ? [{ key: 'no', label: 'List no.', width: 80 }, { key: 'list', label: 'List', width: 55, align: 'center' }, { key: 'code', label: 'Code', width: 150 }, { key: 'readable', label: 'Readable code', width: 170 },
        { key: 'name', label: 'Name', width: 260 }, { key: 'stock', label: 'Stock', width: 110 }, { key: 'unit', label: 'Unit', width: 50, align: 'center' }, { key: 'family', label: 'Family', width: 70 },
-       { key: 'category', label: 'Category', width: 90 }, { key: 'bom', label: 'BOM', width: 140 }, { key: 'active', label: 'Retired', width: 60 }]
+       { key: 'category', label: 'Category', width: 90 }, { key: 'bom', label: 'BOM', width: 140 }, { key: 'dev', label: 'Development', width: 80, align: 'center' }, { key: 'active', label: 'Retired', width: 60 }]
     : [{ key: 'id', label: 'Item', width: 80 }, { key: 'code', label: 'Code', width: 150 }, { key: 'name', label: 'Name', width: 260 }, { key: 'cat', label: 'Category', width: 110 },
        { key: 'type', label: 'Type', width: 110 }, { key: 'size', label: 'Size / spec', width: 100 }, { key: 'detail', label: 'Detail', width: 60 }, { key: 'unit', label: 'Unit', width: 50, align: 'center' },
-       { key: 'posted', label: 'Has entries', width: 75, align: 'center' }, { key: 'active', label: 'Retired', width: 60 }];
-  const flt = fg ? (pcView.fgFilter ? ' · ' + ({ FG: 'FG list', Trade: 'Trade list', in: 'in stock', out: 'not in stock', extra: 'stock items not in the list' }[pcView.fgFilter] || pcView.fgFilter) : '')
+       { key: 'posted', label: 'Has entries', width: 75, align: 'center' }, { key: 'dev', label: 'Development', width: 80, align: 'center' }, { key: 'active', label: 'Retired', width: 60 }];
+  const flt = fg ? (pcView.fgFilter ? ' · ' + ({ FG: 'FG list', Trade: 'Trade list', in: 'in stock', out: 'not in stock', dev: 'for products in development', extra: 'stock items not in the list' }[pcView.fgFilter] || pcView.fgFilter) : '')
     : (pcView.cat ? ' · category ' + pcView.cat : '');
   const q = fg ? pcView.fgSearch : pcView.search;
   setBtnLoading(btn, 'Exporting…', true);
