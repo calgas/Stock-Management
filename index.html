@@ -3402,7 +3402,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
 /* =========================================================================
    CONFIG & PWA SETUP
    ========================================================================= */
-const APP_VERSION = '3.44.0';
+const APP_VERSION = '3.44.1';
 const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbzs_aW0G-NvVvs-_Yk41d4esq1lkKVBTzQEQTrbbIKe7kQfoYdXD3cuhd6Wt2UQ6MU0/exec';
 const COMPANY_NAME = 'CALGAS CAPACITORS';
 const COMPANY_LOGO_ICON_URL = './logo/icon-192.png';
@@ -14839,10 +14839,10 @@ function labelSheetHtml(cells, layoutKey, skip, title) {
     '.sheet{width:' + (L.page === 'A4' ? '210mm' : L.w + 'mm') + ';height:' + (L.page === 'A4' ? '297mm' : L.h + 'mm') + ';padding:' + L.top + 'mm 0 0 ' + L.left + 'mm;display:grid;grid-template-columns:repeat(' + L.cols + ',' + L.w + 'mm);grid-auto-rows:' + L.h + 'mm;column-gap:' + L.gapX + 'mm;row-gap:' + L.gapY + 'mm;page-break-after:always;overflow:hidden}' +
     '.sheet:last-child{page-break-after:auto}.lb{display:flex;align-items:center;gap:2.2mm;padding:2mm 2.5mm;overflow:hidden}' +
     '.qr{flex:none;width:' + L.qr + 'mm;height:' + L.qr + 'mm}.qr svg{width:100%;height:100%;display:block}.tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:.8mm}' +
-    '.cd{font-family:"Courier New",monospace;font-weight:700;font-size:' + (L.qr > 40 ? 14 : 9.5) + 'pt;word-break:break-all;line-height:1.1}' +
+    '.cd{font-family:"Courier New",monospace;font-weight:700;font-size:' + (L.qr > 40 ? 14 : 9.5) + 'pt;white-space:nowrap;line-height:1.1}' +
     '.nm{font-size:' + (L.qr > 40 ? 11 : 7) + 'pt;line-height:1.2;max-height:' + (L.qr > 40 ? 40 : 10.5) + 'mm;overflow:hidden}' +
     '.mt{font-size:' + (L.qr > 40 ? 9 : 6.3) + 'pt;color:#222;display:flex;gap:2mm;flex-wrap:wrap}.mt b{font-weight:700}' +
-    '.bin{font-size:' + (L.qr > 40 ? 34 : 18) + 'pt;font-weight:800;letter-spacing:.02em;line-height:1}.br{font-size:6pt;color:#333;margin-top:auto}';
+    '.bin{font-size:' + (L.qr > 40 ? 34 : 18) + 'pt;font-weight:800;letter-spacing:.02em;line-height:1;white-space:nowrap}.br{font-size:6pt;color:#333;margin-top:auto}';
   return '<!doctype html><html><head><meta charset="utf-8"><title>' + escapeHtml(title) + '</title><style>' + css + '</style></head><body>' +
     pages.map(function (p) { return '<div class="sheet">' + p.map(function (c) { return '<div class="lb">' + c + '</div>'; }).join('') + '</div>'; }).join('') + '</body></html>';
 }
@@ -14853,13 +14853,20 @@ function printHtml(html) {
   f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
   setTimeout(function () { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function () { f.remove(); }, 2000); }, 250);
 }
+// A code or bin printed on one line: the type shrinks to fit the label (3.44.1).
+function labelFitPt(text, layoutKey, maxPt) {
+  const L = LABEL_LAYOUTS[layoutKey] || LABEL_LAYOUTS['a4-3x8'];
+  const room = L.w - 5 - L.qr - 2.2;              // mm beside the QR code
+  const n = Math.max(1, String(text || '').length);
+  return Math.max(5, Math.min(maxPt, Math.floor(room * 2.835 / (0.62 * n) * 10) / 10));
+}
 async function printItemLabels(kind, codes, layout, skip) {
   try { await loadScript('./vendor/qrcode.min.js'); } catch (e) { toast('The QR maker didn’t load. Check the connection and try again.', true); return; }
   const config = uiConfig(kind);
   const cells = codes.map(function (code) {
     const it = findItem(kind, code); if (!it) return '';
     const info = itemInfoOf(kind, code) || {};
-    return '<div class="qr">' + qrSvg(itemQrUrl(kind, it.code)) + '</div><div class="tx"><div class="cd">' + escapeHtml(it.code) + '</div><div class="nm">' + escapeHtml(it.name || '') + '</div>' +
+    return '<div class="qr">' + qrSvg(itemQrUrl(kind, it.code)) + '</div><div class="tx"><div class="cd" style="font-size:' + labelFitPt(it.code, layout, LABEL_LAYOUTS[layout] && LABEL_LAYOUTS[layout].qr > 40 ? 14 : 9.5) + 'pt">' + escapeHtml(it.code) + '</div><div class="nm">' + escapeHtml(it.name || '') + '</div>' +
       '<div class="mt"><span>' + escapeHtml(config.label) + '</span>' + (it.unit ? '<span>' + escapeHtml(it.unit) + '</span>' : '') + (info.bin ? '<span>Bin <b>' + escapeHtml(info.bin) + '</b></span>' : '') + '</div><div class="br">CALGAS · Stock Management</div></div>';
   }).filter(Boolean);
   if (!cells.length) return;
@@ -14869,7 +14876,7 @@ async function printBinLabels(bins, layout, skip) {
   try { await loadScript('./vendor/qrcode.min.js'); } catch (e) { toast('The QR maker didn’t load. Check the connection and try again.', true); return; }
   const cells = bins.map(function (b) {
     const n = binItems(b).length;
-    return '<div class="qr">' + qrSvg(binQrUrl(b)) + '</div><div class="tx"><div class="mt">BIN</div><div class="bin">' + escapeHtml(b) + '</div><div class="mt">' + n + (n === 1 ? ' item' : ' items') + '</div><div class="br">Scan to see what is kept here · CALGAS Stock Management</div></div>';
+    return '<div class="qr">' + qrSvg(binQrUrl(b)) + '</div><div class="tx"><div class="mt">BIN</div><div class="bin" style="font-size:' + labelFitPt(b, layout, LABEL_LAYOUTS[layout] && LABEL_LAYOUTS[layout].qr > 40 ? 34 : 18) + 'pt">' + escapeHtml(b) + '</div><div class="mt">' + n + (n === 1 ? ' item' : ' items') + '</div><div class="br">Scan to see what is kept here · CALGAS Stock Management</div></div>';
   });
   printHtml(labelSheetHtml(cells, layout, skip, 'Bin labels'));
 }
