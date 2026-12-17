@@ -24,7 +24,7 @@
 // of being stuck on an old cached one. Keep this in step with APP_VERSION
 // in index.html.
 const CACHE_PREFIX = 'calgas-shell-';
-const CACHE_VERSION = CACHE_PREFIX + 'v76';
+const CACHE_VERSION = CACHE_PREFIX + 'v77';
 const APP_SHELL = [
   './',
   './index.html',
@@ -36,7 +36,9 @@ const APP_SHELL = [
   './icons/calgas-logo-white.png',
   './logo/calgas-tm-logo.png',
   './vendor/chart.umd.min.js',
-  './vendor/xlsx.full.min.js'
+  './vendor/xlsx.full.min.js',
+  './vendor/qrcode.min.js',
+  './vendor/jsQR.min.js'
 ];
 
 self.addEventListener('install', (e) => {
