@@ -21,3 +21,15 @@ Download: `https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js`
 Previously loaded as an unpinned `chart.js` URL, which resolves to whatever is
 latest — a major release could have broken the charts without a single line of
 this repo changing.
+
+## 3. `qrcode.min.js` — qrcode-generator **2.0.4** (MIT, Kazuhiko Arase)
+
+Makes the QR codes on item and bin labels (Labels & QR, 3.44.0). Minified from
+`qrcode-generator@2.0.4/dist/qrcode.js` with terser; loaded only when a label
+is printed.
+
+## 4. `jsQR.min.js` — jsQR **1.4.0** (Apache-2.0, Cosmo Wolfe)
+
+Reads a QR code from the camera where the browser has no BarcodeDetector
+(iPhone, desktop Firefox). Minified from `jsqr@1.4.0/dist/jsQR.js` with
+terser; loaded only when the scanner opens on such a browser.

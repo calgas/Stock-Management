@@ -2300,6 +2300,78 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
   .rail.collapsed .rail-co { display: none; }
   @media (max-height: 520px) { .splash-co { display: none; } }
 </style>
+<style>
+  /* 3.44.0: item photos and bins, labels, scanning, minimums, sortable tables */
+  .it-thumb { flex: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--line-soft); color: var(--ink-faint); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; padding: 0; cursor: pointer; vertical-align: middle; transition: border-color .15s, transform .15s; }
+  .it-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .it-thumb:hover { border-color: var(--copper); }
+  .it-thumb.is-empty { background: transparent; border-style: dashed; opacity: .75; }
+  .it-thumb.is-sm { width: 28px; height: 28px; border-radius: 7px; }
+  .it-thumb.is-head { width: 52px; height: 52px; border-radius: 10px; }
+  .it-thumb-wait { width: 100%; height: 100%; background: linear-gradient(90deg, var(--line-soft), var(--line), var(--line-soft)); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  .st-name-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .st-name-text { min-width: 0; }
+  .bin-chip { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: var(--azure-soft); color: var(--azure-ink); white-space: nowrap; border: 0; }
+  .bin-chip::before { content: ''; width: 6px; height: 6px; border-radius: 2px; background: currentColor; opacity: .55; }
+  .bin-chip.is-link { cursor: pointer; } .bin-chip.is-link:hover { background: var(--azure); color: #fff; }
+  .link-btn { background: none; border: 0; padding: 0; color: var(--copper-ink); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  #txnModalPhoto { display: contents; }
+  .modal-head .it-thumb.is-head { margin-right: 12px; align-self: center; }
+  .ic-modal { max-width: 640px; }
+  .ic-body { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 18px; align-items: start; margin: 4px 0 8px; }
+  .ic-photo { width: 100%; aspect-ratio: 1; border-radius: 12px; border: 1px solid var(--line); background: var(--line-soft); overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative; }
+  .ic-photo img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .ic-photo img.is-small { filter: blur(1px); }
+  .ic-photo.is-busy::after { content: 'Saving…'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--panel) 75%, transparent); font-weight: 600; color: var(--ink); }
+  .ic-nophoto { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px; text-align: center; font-size: 12.5px; color: var(--ink-faint); }
+  .ic-nophoto svg { width: 30px; height: 30px; }
+  .ic-photo-acts { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .ic-photo-acts .btn-ghost svg, .ic-actions svg { vertical-align: -3px; margin-right: 6px; }
+  .ic-facts { margin: 0; display: grid; gap: 10px; }
+  .ic-facts > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+  .ic-facts dt { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+  .ic-facts dd { margin: 0; font-size: 14px; color: var(--ink); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ic-facts .status { font-size: 12px; }
+  .bv-list { display: flex; flex-direction: column; gap: 6px; max-height: 60vh; overflow: auto; margin: 4px 0 10px; }
+  .bv-row { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); text-align: left; cursor: pointer; font: inherit; color: var(--ink); }
+  .bv-row:hover { border-color: var(--copper); }
+  .bv-main { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+  .bv-code { font-weight: 600; font-size: 13px; } .bv-name { font-size: 13px; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bv-bal { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 13px; }
+  .bv-bal .status { font-size: 11px; }
+  .lb-row { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+  .lb-row:has(input:checked) { border-color: color-mix(in srgb, var(--copper) 45%, var(--line)); background: color-mix(in srgb, var(--copper-soft) 40%, var(--panel)); }
+  .lb-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--copper); flex: none; }
+  .lb-main { min-width: 0; flex: 1; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+  .lb-code { font-weight: 600; font-size: 13px; } .lb-name { font-size: 13.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+  .lb-bal { font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lb-print { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  .lb-opt { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+  .lb-opt select, .lb-opt input { height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; font-size: 13px; padding: 0 10px; }
+  .lb-opt input { width: 64px; }
+  .lb-print .btn-primary { margin-left: auto; }
+  .scan-box { position: relative; width: 100%; aspect-ratio: 1; background: #000; border-radius: 12px; overflow: hidden; margin: 4px 0 12px; }
+  .scan-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .scan-frame { position: absolute; inset: 18%; border: 3px solid rgba(255,255,255,.85); border-radius: 14px; box-shadow: 0 0 0 999px rgba(0,0,0,.28); }
+  .scan-type { display: flex; gap: 8px; }
+  .scan-type input { flex: 1; min-width: 0; height: 40px; border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; background: var(--panel); color: var(--ink); font: inherit; font-family: var(--font-mono); }
+  .txn-order { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--azure-soft); color: var(--ink); font-size: 13px; line-height: 1.5; }
+  .txn-order.is-blocked { background: var(--critical-soft); color: var(--critical-ink); }
+  .txn-order.is-blocked .btn-ghost { align-self: flex-start; }
+  .txn-order .field { margin: 0; }
+  .min-row .cr-item .it-thumb { margin-right: 4px; align-self: center; }
+  th.dom-sortable { cursor: pointer; user-select: none; }
+  th.dom-sortable:hover { color: var(--ink); }
+  th.dom-sortable.asc::after { content: ' \2191'; color: var(--copper); }
+  th.dom-sortable.desc::after { content: ' \2193'; color: var(--copper); }
+  @media (max-width: 780px) {
+    .ic-body { grid-template-columns: 1fr; }
+    .ic-photo { max-width: 320px; margin: 0 auto; }
+    .lb-print .btn-primary { margin-left: 0; width: 100%; }
+    .lb-bal { display: none; }
+  }
+</style>
 </head>
 <body>
 
@@ -2424,6 +2496,8 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
       <a href="#" class="nav-link nav-sub-link" data-page="reorder" data-perm="stock.tool.reorder"><span class="nav-dot" aria-hidden="true"></span><span class="label">Reorder list</span><span class="nav-abbr" aria-hidden="true">ORD</span></a>
       <a href="#" class="nav-link nav-sub-link" data-page="costs" data-perm="stock.tool.costs,stock.cost.view,items"><span class="nav-dot" aria-hidden="true"></span><span class="label">Standard costs</span><span class="nav-abbr" aria-hidden="true">&#8377;</span></a>
       <a href="#" class="nav-link nav-sub-link hidden" data-page="partcodes" data-perm="partcodes"><span class="nav-dot" aria-hidden="true"></span><span class="label">Part codes</span><span class="nav-abbr" aria-hidden="true">PC</span></a>
+      <a href="#" class="nav-link nav-sub-link" data-page="labels"><span class="nav-dot" aria-hidden="true"></span><span class="label">Labels &amp; QR</span><span class="nav-abbr" aria-hidden="true">QR</span></a>
+      <a href="#" class="nav-link nav-sub-link hidden" data-page="minimums" data-perm="stock.tool.minimums,items"><span class="nav-dot" aria-hidden="true"></span><span class="label">Minimum levels</span><span class="nav-abbr" aria-hidden="true">MIN</span></a>
       </div>
     </div>
     <a href="#" class="nav-link hidden" id="navUsers" data-page="users">
@@ -2442,6 +2516,8 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
       <a href="#" class="nav-link nav-sub-link nav-phone-only" data-page="costs" data-perm="stock.tool.costs,stock.cost.view,items"><span class="nav-dot" aria-hidden="true"></span><span class="label">Standard costs</span><span class="nav-abbr" aria-hidden="true">&#8377;</span></a>
       <a href="#" class="nav-link nav-sub-link nav-phone-only" data-page="dropdowns" data-perm="stock.dropdowns"><span class="nav-dot" aria-hidden="true"></span><span class="label">Dropdowns</span><span class="nav-abbr" aria-hidden="true">DD</span></a>
       <a href="#" class="nav-link nav-sub-link nav-phone-only hidden" data-page="partcodes" data-perm="partcodes"><span class="nav-dot" aria-hidden="true"></span><span class="label">Part codes</span><span class="nav-abbr" aria-hidden="true">PC</span></a>
+      <a href="#" class="nav-link nav-sub-link nav-phone-only" data-page="labels"><span class="nav-dot" aria-hidden="true"></span><span class="label">Labels &amp; QR</span><span class="nav-abbr" aria-hidden="true">QR</span></a>
+      <a href="#" class="nav-link nav-sub-link nav-phone-only hidden" data-page="minimums" data-perm="stock.tool.minimums,items"><span class="nav-dot" aria-hidden="true"></span><span class="label">Minimum levels</span><span class="nav-abbr" aria-hidden="true">MIN</span></a>
       <a href="#" class="nav-link nav-sub-link" data-page="apps"><span class="nav-dot" aria-hidden="true"></span><span class="label">Apps</span><span class="nav-abbr" aria-hidden="true">APP</span></a>
       <a href="#" class="nav-link nav-sub-link" data-page="feedback" data-fb="feedback"><span class="nav-dot" aria-hidden="true"></span><span class="label">Feedback</span><span class="nav-abbr" aria-hidden="true">FB</span></a>
       <a href="#" class="nav-link nav-sub-link" data-page="feedback" data-fb="bug"><span class="nav-dot" aria-hidden="true"></span><span class="label">Report a bug</span><span class="nav-abbr" aria-hidden="true">BUG</span></a>
@@ -2484,6 +2560,9 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
           <button type="button" class="zoom-level" id="zoomResetBtn" title="Back to 100%" aria-label="Zoom 100%, press to reset">100%</button>
           <button type="button" class="zoom-btn" id="zoomInBtn" title="Zoom in" aria-label="Zoom in"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M8 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
+        <button id="scanBtn" type="button" class="btn-ghost theme-btn" title="Scan a QR label" aria-label="Scan a QR label">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="13" width="4" height="4"/><path d="M13 7h4v2M7 15v2h2"/></svg>
+        </button>
         <div class="notif-wrap">
           <button id="notifBtn" type="button" class="btn-ghost theme-btn notif-btn" title="Notifications" aria-label="Notifications" aria-haspopup="dialog" aria-expanded="false">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
@@ -2845,6 +2924,45 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
       </div>
     </section>
 
+    <section class="page page-doc hidden" id="page-labels">
+      <div class="page-head"><h2>Labels &amp; QR</h2><p>Print QR labels for items and bins. Scan one with the app&rsquo;s camera button, or any phone camera, to open the item&rsquo;s card or see what a bin holds.</p></div>
+      <div class="page-doc-body tool-page">
+        <div class="tool-bar">
+          <div class="seg" id="lbMode" role="group" aria-label="Labels for"><button type="button" data-mode="items">Item labels</button><button type="button" data-mode="bins">Bin labels</button></div>
+          <div class="seg" id="lbKind" role="group" aria-label="Ledger"></div>
+          <select id="lbBin" class="no-combo" aria-label="Bin"></select>
+          <input type="search" id="lbSearch" placeholder="Search code, name or bin" aria-label="Search">
+        </div>
+        <div class="tool-sticky">
+          <div class="tool-sum"><span id="lbSummary"></span>
+            <span class="tool-sum-actions"><button type="button" class="btn-ghost btn-compact" id="lbAllBtn">Tick all shown</button><button type="button" class="btn-ghost btn-compact hidden" id="lbBinBtn">Set bin&hellip;</button></span></div>
+          <div class="lb-print">
+            <label class="lb-opt">Labels <select id="lbLayout" class="no-combo"></select></label>
+            <label class="lb-opt" title="For a sheet that is partly used">Skip the first <input type="number" id="lbSkip" min="0" max="23" inputmode="numeric" placeholder="0"> labels</label>
+            <button type="button" class="btn-primary btn-compact" id="lbPrintBtn">Print</button>
+          </div>
+        </div>
+        <div class="count-list" id="lbList"></div>
+      </div>
+    </section>
+
+    <section class="page page-doc hidden" id="page-minimums">
+      <div class="page-head"><h2>Minimum levels</h2><p>An item below its minimum shows as Low or Critical and goes on the reorder list. Suggested: enough for the chosen days at the last 90 days&rsquo; use.</p></div>
+      <div class="page-doc-body tool-page">
+        <div class="tool-bar">
+          <div class="seg" id="minKind" role="group" aria-label="Ledger"></div>
+          <div class="seg" id="minMode" role="group" aria-label="Which items"><button type="button" data-mode="none">No minimum yet</button><button type="button" data-mode="used">Used lately</button><button type="button" data-mode="all">All</button></div>
+          <div class="seg" id="minCover" role="group" aria-label="Enough for"><button type="button" data-cover="7">7 days</button><button type="button" data-cover="15">15 days</button><button type="button" data-cover="30">30 days</button></div>
+          <input type="search" id="minSearch" placeholder="Search code or name" aria-label="Search">
+        </div>
+        <div class="tool-sticky">
+          <div class="tool-sum"><span id="minSummary"></span>
+            <span class="tool-sum-actions"><button type="button" class="btn-ghost btn-compact" id="minFillBtn">Fill in every suggestion</button><button type="button" class="btn-primary btn-compact" id="minSaveBtn" disabled>Save</button></span></div>
+        </div>
+        <div class="count-list" id="minList"></div>
+      </div>
+    </section>
+
     <section class="page page-doc hidden" id="page-dropdowns">
       <div class="page-head"><h2>Dropdowns</h2><p>The lists the app&rsquo;s forms offer: categories, units, suppliers, holidays. Changes show the next time a form opens.</p></div>
       <div class="page-doc-body tool-page">
@@ -2972,7 +3090,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
   <div class="modal modal-form">
     <div class="modal-drag-handle" aria-hidden="true"></div>
     <div class="modal-head">
-      <div class="txn-head-main"><div class="modal-eyebrow" id="txnModalEyebrow"></div><h3 id="txnModalTitle"></h3><div class="mono muted" id="txnModalCode"></div></div>
+      <span id="txnModalPhoto"></span><div class="txn-head-main"><div class="modal-eyebrow" id="txnModalEyebrow"></div><h3 id="txnModalTitle"></h3><div class="mono muted" id="txnModalCode"></div></div>
       <div class="txn-stock" id="txnStockBox" aria-live="polite">
         <div class="txn-stock-label">In stock</div>
         <div class="txn-stock-value" id="txnStockValue">—</div>
@@ -2987,6 +3105,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
         <div class="field"><label for="txnType">Transaction type</label><select id="txnType" data-sort="none" class="no-combo" required></select><div class="hint lot-hint hidden" id="txnLotHint"></div></div>
         <div class="field"><label for="txnQty">Quantity</label><div class="input-with-unit"><input type="number" id="txnQty" step="any" required><span class="input-unit hidden" id="txnQtyUnit"></span></div><div class="hint" id="txnQtyHint"></div><div class="modal-warn field-warn" id="txnWarn"></div></div>
         <div class="field"><label for="txnDept">Department</label><select id="txnDept" required></select></div>
+        <div id="txnOrderBox" class="txn-order span-2 hidden" aria-live="polite"></div>
         <div class="field hidden" id="txnDateField"><label for="txnDate">Entry date</label><input type="date" id="txnDate"><div class="hint" id="txnDateHint">Today. Pick an earlier day only when the paperwork is late.</div></div>
         <div class="field" id="txnRateField"><label for="txnRate">Rate (optional)</label><input type="number" id="txnRate" step="any" min="0"><div class="hint" id="txnRateHint"></div></div>
 
@@ -3283,7 +3402,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
 /* =========================================================================
    CONFIG & PWA SETUP
    ========================================================================= */
-const APP_VERSION = '3.43.0';
+const APP_VERSION = '3.44.0';
 const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbzs_aW0G-NvVvs-_Yk41d4esq1lkKVBTzQEQTrbbIKe7kQfoYdXD3cuhd6Wt2UQ6MU0/exec';
 const COMPANY_NAME = 'CALGAS CAPACITORS';
 const COMPANY_LOGO_ICON_URL = './logo/icon-192.png';
@@ -4126,7 +4245,7 @@ const CalgasShell = (function () {
 // sidebar and Collapse, so only the profile button and About tools are used.
 CalgasShell.init({
   key: 'stock_', name: 'Stock Management', toast: function (m, bad) { toast(m, bad ? 'error' : undefined); },
-  storeKeys: ['stock_'], caches: ['calgas-shell-', 'stock-files', 'calgas-stock-push'], idb: ['stock-ledgers'],
+  storeKeys: ['stock_'], caches: ['calgas-shell-', 'stock-files', 'calgas-stock-push'], idb: ['stock-ledgers', 'stock-item-photos'],
   pending: function () { try { return JSON.parse(localStorage.getItem('stock_pending_txn') || 'null') ? 1 : 0; } catch (e) { return 0; } },
   foldNav: false, collapse: false
 });
@@ -4604,6 +4723,7 @@ function loadSession() {
 function wipeDeviceCopies() {
   ['stock_ldg_cache_rm', 'stock_ldg_cache_fg', 'stock_ldg_cache_trade', 'stock_hist_cache', 'stock_boot_cache'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
   forgetLedgersOnDevice();
+  if (typeof forgetThumbsOnDevice === 'function') forgetThumbsOnDevice();
 }
 // Signing out wipes them, so a shared device never shows the last person's
 // figures. A session closed from elsewhere (this account signed in on
@@ -4697,7 +4817,10 @@ function syncLabel(action, p) {
     testPush: 'Sending a test notification', getAttachments: 'Listing the entry’s files', getAttachmentsBulk: 'Checking which entries have files',
     uploadAttachment: 'Uploading a file', removeAttachment: 'Removing a file', checkTransaction: 'Checking an entry the network dropped',
     getDropdowns: 'Loading the drop-down lists', saveDropdownList: 'Saving a drop-down list', postStockCount: 'Posting the stock count',
-    setStandardCosts: 'Saving standard costs', sendFeedback: 'Sending feedback', getUsers: 'Loading the team', version: 'Checking for a new version',
+    setStandardCosts: 'Saving standard costs', sendFeedback: 'Sending feedback',
+    getItemThumbs: 'Loading item photos', getItemPhoto: 'Loading the photo of ' + (p.code || 'an item'), setItemPhoto: 'Saving the photo of ' + (p.code || 'an item'),
+    removeItemPhoto: 'Removing the photo of ' + (p.code || 'an item'), setItemBin: 'Saving the bin' + (p.bin ? ' ' + p.bin : ''), getFgOrderNeed: 'Checking open orders for ' + (p.code || 'the item'),
+    setMinimums: 'Saving minimum levels', getUsers: 'Loading the team', version: 'Checking for a new version',
     login: 'Signing in', logout: 'Signing out', whoAmI: 'Checking your sign-in', changePassword: 'Changing your password'
   };
   if (words[action]) return words[action];
@@ -5213,6 +5336,7 @@ function afterSignIn() {
   handleIndentLink();
   handleAccessLink();
   handleNotifLink();
+  handleItemLink();
 }
 
 async function boot(opts) {
@@ -5251,7 +5375,7 @@ async function boot(opts) {
       const id = shown ? shown.id.replace(/^page-/, '') : 'home';
       if (id === 'home' && kinds.length) renderHome();
       if (STOCK_KINDS.indexOf(id) > -1 && kinds.indexOf(id) > -1) renderStockPage(id);
-      if (['count', 'reorder', 'costs'].indexOf(id) > -1 && kinds.length) navigateTo(id);
+      if (['count', 'reorder', 'costs', 'minimums', 'labels'].indexOf(id) > -1 && kinds.length) navigateTo(id);
       STOCK_KINDS.forEach(updateFreshnessLabel);
     }).catch(function (err) {
       if (!err.sessionRejected) toast('Showing the figures saved on this device — couldn’t refresh: ' + err.message, true);
@@ -5378,6 +5502,13 @@ function applyBootstrap(data, at) {
   state.rmDev = Array.isArray(data.rmDev) ? data.rmDev : [];
   state.fgDev = Array.isArray(data.fgDev) ? data.fgDev : [];
   state.backup = data.backup || null;
+  // Item photos and bins (3.44.0): which items have a photo, and when it was set.
+  if (data.itemInfo) {
+    const infoChanged = JSON.stringify(state.itemInfo || {}) !== JSON.stringify(data.itemInfo);
+    state.itemInfo = data.itemInfo;
+    if (infoChanged) changed.itemInfo = true;
+  } else if (!state.itemInfo) state.itemInfo = {};
+  if (state.session && typeof loadItemThumbs === 'function') setTimeout(function () { loadItemThumbs(); if (changed.itemInfo) refreshItemViews(); }, 0);
   syncPcWaiting();
   const when = at ? new Date(at) : new Date();
   state.rmLastUpdated = when; state.fgLastUpdated = when; state.tradeLastUpdated = when;
@@ -5622,6 +5753,8 @@ function navigateTo(page, kind) {
   if (page === 'costs') renderCostsPage();
   if (page === 'dropdowns') renderDropdownsPage();
   if (page === 'partcodes') renderPartCodesPage();
+  if (page === 'labels') renderLabelsPage();
+  if (page === 'minimums') renderMinimumsPage();
   // Loads on first visit rather than at boot — the ledger can be large and
   // most sessions never open it.
   if (page === 'ledger') {
@@ -6032,7 +6165,7 @@ function renderStockTable(config) {
     return '<tr data-code="' + escapeHtml(r.code) + '" data-key="' + config.key + '"' + (r.active ? '' : ' class="row-inactive"') + '>' +
       '<td class="mono st-id">' + escapeHtml(r.idNo || '—') + '</td>' +
       '<td class="mono st-code">' + escapeHtml(r.code) + '</td>' +
-      '<td class="st-name">' + escapeHtml(r.name || '') + (r.active ? '' : ' <span class="muted">(inactive)</span>') + '</td>' +
+      '<td class="st-name"><div class="st-name-wrap">' + thumbHtml(k, r.code) + '<span class="st-name-text">' + escapeHtml(r.name || '') + (r.active ? '' : ' <span class="muted">(inactive)</span>') + ' ' + binChip(k, r.code) + '</span></div></td>' +
       '<td class="st-cat"><span class="tag' + tagExtra + '">' + escapeHtml(r.category || '—') + '</span></td>' +
       (config.subCategoryField ? '<td class="st-sub"><span class="tag">' + escapeHtml(r.subCategory || '—') + '</span></td>' : '') +
       '<td class="mono num st-bal">' + formatQty(r.balance) + ' <span class="unit">' + escapeHtml(r.unit) + '</span></td>' +
@@ -6602,6 +6735,7 @@ function dashLedgerArrived() {
   clearTimeout(_dashRedrawTimer);
   _dashRedrawTimer = setTimeout(function () {
     if (!document.getElementById('page-reorder').classList.contains('hidden')) renderReorderPage();
+    if (!document.getElementById('page-minimums').classList.contains('hidden')) renderMinimumsList();
     const page = document.getElementById('page-home');
     if (page && !page.classList.contains('hidden')) renderHome();
   }, 150);
@@ -6733,6 +6867,7 @@ function openTxnModal(key, code) {
   document.getElementById('txnModalEyebrow').textContent = activeTxnConfig.longLabel + ' · STOCK ENTRY';
   document.getElementById('txnModalTitle').textContent = item[activeTxnConfig.nameField] || code;
   document.getElementById('txnModalCode').textContent = code; document.getElementById('txnCode').value = code; document.getElementById('txnKey').value = key;
+  syncTxnPhoto(key, code);
 
   document.getElementById('txnType').innerHTML = typeOptions(postableTypes(activeTxnConfig));
   const deptSelect = document.getElementById('txnDept');
@@ -6845,6 +6980,7 @@ function updateTxnFormVisibility() {
   if (typeof txnQtyMinSync === 'function') txnQtyMinSync();
   if (activeTxnConfig) renderTxnPrice(priceCache[activeTxnConfig.key + ':' + document.getElementById('txnCode').value]);
   validateTxnQty();
+  syncTxnOrderBox();
 }
 
 // Lot and expiry on RM receipts; on taking RM out, the oldest lot on hand (3.27).
@@ -7197,7 +7333,7 @@ async function handleTxnSubmit(e) {
     : typeNow === 'Return to supplier' && !document.getElementById('txnSupplier').value ? 'Pick the supplier it is going back to.'
     : typeNow === 'Return to supplier' && !document.getElementById('txnReference').value.trim() ? 'Put the debit note or return challan number in Reference.'
     : '';
-  if (missing) { document.getElementById('txnError').textContent = missing; return; }
+  if (missing || txnOrderMissing()) { document.getElementById('txnError').textContent = missing || 'Say which order this dispatch is for, or pick “Not for an order”.'; return; }
   // A supplier that is new but nearly one already listed is asked about once.
   if (activeTxnConfig && (activeTxnConfig.supplierTypes || []).indexOf(typeNow) > -1) {
     const supIn = document.getElementById('txnSupplier');
@@ -7219,6 +7355,7 @@ async function handleTxnSubmit(e) {
   if (config.key === 'rm' && txnType === 'Issue') { payload.noIndentReason = payload.remarks; payload.remarks = ''; }
   const rateRaw = document.getElementById('txnRate').value; if (rateRaw !== '' && canSeeCosts()) payload.rate = Number(rateRaw);
   if (entryDate) payload.date = entryDate;
+  txnOrderPayload(payload);
   // The ID identifies this ENTRY, not this attempt. It was minted when the
   // form opened and is reused by every resend, so pressing Post again after
   // a dropped connection cannot produce a second row.
@@ -10238,7 +10375,7 @@ function syncPermLinks() {
     if (links.length) g.classList.toggle('hidden', links.every(function (a) { return a.classList.contains('hidden'); }));
   });
 }
-const PAGE_PERMS = { count: 'stock.count', reorder: 'stock.tool.reorder', costs: 'stock.tool.costs,stock.cost.view,items', dropdowns: 'stock.dropdowns', indents: 'indents', partcodes: 'partcodes' };
+const PAGE_PERMS = { count: 'stock.count', reorder: 'stock.tool.reorder', costs: 'stock.tool.costs,stock.cost.view,items', dropdowns: 'stock.dropdowns', indents: 'indents', partcodes: 'partcodes', minimums: 'stock.tool.minimums,items' };
 
 function kindSeg(kinds, current, withAll) {
   return (withAll ? ['all'] : []).concat(kinds).map(function (k) {
@@ -13149,7 +13286,7 @@ function wireStaticEvents() {
       if (d) stepZoom(d); else applyZoom(1, true);
     });
   });
-  wireCountPage(); wireReorderPage(); wireCostsPage(); wireDropdownsPage(); wirePartCodesPage();
+  wireCountPage(); wireReorderPage(); wireCostsPage(); wireDropdownsPage(); wirePartCodesPage(); wireItemsModule();
   document.getElementById('ledgerEarlierBtn').addEventListener('click', loadEarlierYears);
   window.addEventListener('resize', debounce(function () { updateNavIndicator(); syncNavGroupCounts(); }, 100));
 
@@ -14325,6 +14462,824 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
+
+
+/* =========================================================================
+   ITEM PHOTOS AND BINS, QR LABELS AND SCANNING, MINIMUM LEVELS, SORTABLE
+   TABLES, AND FG THAT AN OPEN ORDER NEEDS (3.44.0)
+
+   Photos: every item can carry one. The start-up says which items have one
+   and when it was set (state.itemInfo); the small copies come separately,
+   once, and are kept on this device, so lists show them without waiting.
+   Admins add them, and anyone an Admin gives "Add item photos and bin
+   locations" in Team & Access. The same people set bins.
+   ========================================================================= */
+const ITEMS_APP_URL = 'https://calgas.github.io/Stock-Management/';
+const CAMERA_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const QR_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h3v4h-3"/></svg>';
+function itemKey(kind, code) { return kind + ':' + String(code || '').trim().toUpperCase(); }
+function itemInfoOf(kind, code) { return (state.itemInfo || {})[itemKey(kind, code)] || null; }
+function canItemInfo() { return can('stock.item.info'); }
+function findItem(kind, code) {
+  const config = uiConfig(kind), up = String(code || '').trim().toUpperCase();
+  return mergeStock(state[config.masterKey] || [], state[config.stockKey] || [], config, true).find(function (i) { return String(i.code).toUpperCase() === up; }) || null;
+}
+// An item by code, in whichever list has it (a scanned or typed code).
+function findItemAnyKind(code) {
+  for (let i = 0; i < STOCK_KINDS.length; i++) { const it = findItem(STOCK_KINDS[i], code); if (it) return { kind: STOCK_KINDS[i], item: it }; }
+  return null;
+}
+
+// ---- thumbnails, kept on this device ----
+const thumbs = { mem: {}, restored: false, loading: null, db: null };
+function thumbDb() {
+  if (thumbs.db) return thumbs.db;
+  thumbs.db = new Promise(function (resolve) {
+    try {
+      if (!window.indexedDB) return resolve(null);
+      const req = indexedDB.open('stock-item-photos', 1);
+      req.onupgradeneeded = function () { req.result.createObjectStore('thumbs'); };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { resolve(null); };
+    } catch (e) { resolve(null); }
+  });
+  return thumbs.db;
+}
+async function thumbsFromDevice() {
+  const db = await thumbDb();
+  if (!db) return;
+  await new Promise(function (resolve) {
+    try {
+      const req = db.transaction('thumbs', 'readonly').objectStore('thumbs').openCursor();
+      req.onsuccess = function () { const c = req.result; if (!c) return resolve(); if (!thumbs.mem[c.key]) thumbs.mem[c.key] = c.value; c.continue(); };
+      req.onerror = function () { resolve(); };
+    } catch (e) { resolve(); }
+  });
+}
+async function thumbsToDevice(entries) {
+  const db = await thumbDb();
+  if (!db) return;
+  try { const st = db.transaction('thumbs', 'readwrite').objectStore('thumbs'); Object.keys(entries).forEach(function (k) { if (entries[k]) st.put(entries[k], k); else st.delete(k); }); } catch (e) {}
+}
+function forgetThumbsOnDevice() { thumbs.mem = {}; thumbs.restored = false; try { indexedDB.deleteDatabase('stock-item-photos'); } catch (e) {} thumbs.db = null; }
+function loadItemThumbs() {
+  if (thumbs.loading) return thumbs.loading;
+  thumbs.loading = (async function () {
+    if (!thumbs.restored) { thumbs.restored = true; await thumbsFromDevice(); hydrateThumbs(); }
+    const info = state.itemInfo || {};
+    const need = Object.keys(info).filter(function (k) { return info[k].photo && (!thumbs.mem[k] || thumbs.mem[k].s !== info[k].photo); });
+    for (let i = 0; i < need.length; i += 250) {
+      const got = await api('getItemThumbs', { keys: need.slice(i, i + 250) });
+      Object.keys(got).forEach(function (k) { thumbs.mem[k] = got[k]; });
+      thumbsToDevice(got);
+      hydrateThumbs();
+    }
+  })().catch(function () {}).then(function () { thumbs.loading = null; });
+  return thumbs.loading;
+}
+function thumbSrc(kind, code) {
+  const info = itemInfoOf(kind, code), t = thumbs.mem[itemKey(kind, code)];
+  return info && info.photo && t && t.t ? t.t : '';
+}
+// A button that opens the item's card; inside something already clickable
+// (a row that opens the card itself), a plain picture.
+function thumbHtml(kind, code, extra, still) {
+  const info = itemInfoOf(kind, code), has = !!(info && info.photo), src = thumbSrc(kind, code);
+  const label = has ? 'Photo of ' + code : canItemInfo() ? 'Add a photo of ' + code : 'No photo of ' + code + ' yet';
+  const inner = src ? '<img src="' + src + '" alt="" loading="lazy">' : has ? '<span class="it-thumb-wait"></span>' : CAMERA_ICON;
+  const cls = 'it-thumb' + (has ? '' : ' is-empty') + (extra ? ' ' + extra : '');
+  if (still) return '<span class="' + cls + '" data-thumb="' + escapeHtml(itemKey(kind, code)) + '" aria-hidden="true">' + inner + '</span>';
+  return '<button type="button" class="' + cls + '" data-item-card="' + escapeHtml(kind + '|' + code) +
+    '" data-thumb="' + escapeHtml(itemKey(kind, code)) + '" title="' + escapeHtml(label) + '" aria-label="' + escapeHtml(label) + '">' + inner + '</button>';
+}
+function binChip(kind, code) {
+  const info = itemInfoOf(kind, code);
+  return info && info.bin ? '<span class="bin-chip" title="Bin">' + escapeHtml(info.bin) + '</span>' : '';
+}
+function hydrateThumbs() {
+  document.querySelectorAll('[data-thumb]').forEach(function (el) {
+    const k = el.dataset.thumb, i = k.indexOf(':'), kind = k.slice(0, i), code = k.slice(i + 1);
+    const src = thumbSrc(kind, code);
+    if (!src) return;
+    const img = el.querySelector('img');
+    if (img && img.getAttribute('src') === src) return;
+    el.innerHTML = '<img src="' + src + '" alt="">';
+    el.classList.remove('is-empty');
+  });
+}
+
+// ---- making a photo ready to send: at most 1600 px, and a 160 px square ----
+function readImageFile(file) {
+  return new Promise(function (resolve, reject) {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () { resolve({ img: img, url: url }); };
+    img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('That file isn’t a photo this phone can open.')); };
+    img.src = url;
+  });
+}
+async function preparePhoto(file) {
+  const r = await readImageFile(file);
+  try {
+    const img = r.img, max = 1600;
+    const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.max(1, Math.round(img.naturalWidth * scale)), h = Math.max(1, Math.round(img.naturalHeight * scale));
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+    const full = cv.toDataURL('image/jpeg', 0.85);
+    const side = Math.min(img.naturalWidth, img.naturalHeight), t = document.createElement('canvas'); t.width = 160; t.height = 160;
+    const tg = t.getContext('2d'); tg.fillStyle = '#fff'; tg.fillRect(0, 0, 160, 160);
+    tg.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 160, 160);
+    let thumb = t.toDataURL('image/jpeg', 0.78);
+    if (thumb.length > 28000) thumb = t.toDataURL('image/jpeg', 0.55);
+    return { data: full.split(',')[1], mimeType: 'image/jpeg', thumb: thumb };
+  } finally { URL.revokeObjectURL(r.url); }
+}
+async function saveItemPhoto(kind, code, file) {
+  const p = await preparePhoto(file);
+  const r = await api('setItemPhoto', Object.assign({ kind: kind, code: code }, p));
+  state.itemInfo = state.itemInfo || {};
+  const k = itemKey(kind, code);
+  state.itemInfo[k] = Object.assign({}, state.itemInfo[k] || {}, { photo: r.photo });
+  thumbs.mem[k] = { t: r.thumb, s: r.photo };
+  fullPhotos[k] = { s: r.photo, url: 'data:image/jpeg;base64,' + p.data };
+  const keep = {}; keep[k] = thumbs.mem[k]; thumbsToDevice(keep);
+  hydrateThumbs();
+  return r;
+}
+
+// ---- the item card: photo, bin, stock, and what can be done with it ----
+const fullPhotos = {};
+let itemCardNow = null;
+function ensureItemCard() {
+  if (document.getElementById('itemCardModal')) return;
+  document.body.insertAdjacentHTML('beforeend',
+    '<div id="itemCardModal" class="modal-backdrop hidden"><div class="modal ic-modal">' +
+    '<div class="modal-drag-handle" aria-hidden="true"></div>' +
+    '<div class="modal-head"><div class="txn-head-main"><div class="modal-eyebrow" id="icEyebrow"></div><h3 id="icTitle"></h3><div class="mono muted" id="icCode"></div></div>' +
+    '<button class="icon-btn" id="icClose" aria-label="Close">✕</button></div>' +
+    '<div class="ic-body"><div class="ic-photo-col"><div class="ic-photo" id="icPhoto"></div><div class="ic-photo-acts" id="icPhotoActs"></div>' +
+    '<input type="file" id="icFile" accept="image/*" hidden></div><dl class="ic-facts" id="icFacts"></dl></div>' +
+    '<div class="modal-error" id="icError"></div>' +
+    '<div class="modal-actions ic-actions" id="icActions"></div></div></div>');
+  const m = document.getElementById('itemCardModal');
+  document.getElementById('icClose').addEventListener('click', closeItemCard);
+  m.addEventListener('click', function (e) { if (e.target === m) closeItemCard(); });
+  document.getElementById('icFile').addEventListener('change', async function (e) {
+    const f = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!f || !itemCardNow) return;
+    const err = document.getElementById('icError'); err.textContent = '';
+    const box = document.getElementById('icPhoto'); box.classList.add('is-busy');
+    try { await saveItemPhoto(itemCardNow.kind, itemCardNow.code, f); toast('Photo saved for ' + itemCardNow.code + '.'); renderItemCard(); refreshItemViews(); }
+    catch (x) { err.textContent = x.message; } finally { box.classList.remove('is-busy'); }
+  });
+  m.addEventListener('click', async function (e) {
+    const b = e.target.closest('[data-ic]'); if (!b || !itemCardNow) return;
+    const kind = itemCardNow.kind, code = itemCardNow.code, act = b.dataset.ic;
+    if (act === 'photo') document.getElementById('icFile').click();
+    if (act === 'remove') {
+      if (!await confirmDialog('The photo comes off ' + code + '. (Its file is kept in Drive.)', { title: 'Remove the photo?', confirmText: 'Remove', danger: true })) return;
+      try {
+        await api('removeItemPhoto', { kind: kind, code: code });
+        const k = itemKey(kind, code); if (state.itemInfo && state.itemInfo[k]) delete state.itemInfo[k].photo;
+        delete thumbs.mem[k]; delete fullPhotos[k]; const gone = {}; gone[k] = null; thumbsToDevice(gone);
+        renderItemCard(); refreshItemViews(); toast('Photo removed.');
+      } catch (x) { toast(x.message, true); }
+    }
+    if (act === 'bin') openBinSet(kind, [code]);
+    if (act === 'label') printItemLabels(kind, [code], 'a4-3x8', 0);
+    if (act === 'history') { closeItemCard(); openLedgerModal(kind, code); }
+    if (act === 'post') { closeItemCard(); openTxnModal(kind, code); }
+    if (act === 'binview') openBinView(b.dataset.bin);
+  });
+}
+function openItemCard(kind, code) {
+  const it = findItem(kind, code);
+  if (!it) { toast('No ' + uiConfig(kind).label + ' item ' + code + ' here.', true); return; }
+  ensureItemCard();
+  itemCardNow = { kind: kind, code: it.code };
+  document.getElementById('icError').textContent = '';
+  renderItemCard();
+  document.getElementById('itemCardModal').classList.remove('hidden');
+}
+function closeItemCard() { const m = document.getElementById('itemCardModal'); if (m) m.classList.add('hidden'); itemCardNow = null; }
+function renderItemCard() {
+  if (!itemCardNow) return;
+  const kind = itemCardNow.kind, config = uiConfig(kind), it = findItem(kind, itemCardNow.code);
+  if (!it) return;
+  const info = itemInfoOf(kind, it.code) || {}, k = itemKey(kind, it.code);
+  document.getElementById('icEyebrow').textContent = config.longLabel + (it.active ? '' : ' · RETIRED');
+  document.getElementById('icTitle').textContent = it.name || it.code;
+  document.getElementById('icCode').textContent = it.code;
+  const box = document.getElementById('icPhoto');
+  const small = thumbSrc(kind, it.code);
+  if (info.photo) {
+    const full = fullPhotos[k] && fullPhotos[k].s === info.photo ? fullPhotos[k].url : '';
+    box.innerHTML = '<img src="' + (full || small || '') + '" alt="Photo of ' + escapeHtml(it.code) + '"' + (full ? '' : ' class="is-small"') + '>';
+    box.classList.remove('is-empty');
+    if (!full) {
+      api('getItemPhoto', { kind: kind, code: it.code }).then(function (p) {
+        fullPhotos[k] = { s: p.photo, url: 'data:' + p.mimeType + ';base64,' + p.data };
+        if (itemCardNow && itemKey(itemCardNow.kind, itemCardNow.code) === k) { const img = box.querySelector('img'); if (img) { img.src = fullPhotos[k].url; img.classList.remove('is-small'); } }
+      }).catch(function () {});
+    }
+  } else {
+    box.innerHTML = '<div class="ic-nophoto">' + CAMERA_ICON + '<span>' + (canItemInfo() ? 'No photo yet. Add one so everyone knows the item at a glance.' : 'No photo yet.') + '</span></div>';
+    box.classList.add('is-empty');
+  }
+  document.getElementById('icPhotoActs').innerHTML = canItemInfo()
+    ? '<button type="button" class="btn-ghost btn-compact" data-ic="photo">' + CAMERA_ICON + (info.photo ? 'Change photo' : 'Add photo') + '</button>' + (info.photo ? '<button type="button" class="btn-ghost btn-compact" data-ic="remove">Remove</button>' : '')
+    : '';
+  const fact = function (t, v) { return '<div><dt>' + t + '</dt><dd>' + v + '</dd></div>'; };
+  document.getElementById('icFacts').innerHTML =
+    fact('In stock', '<b>' + escapeHtml(qtyWithUnit(it.balance, it.unit)) + '</b> <span class="status status-' + statusClass(it.status) + '">' + statusIcon(statusClass(it.status)) + escapeHtml(it.status) + '</span>') +
+    fact('Minimum', it.reorder > 0 ? escapeHtml(qtyWithUnit(it.reorder, it.unit)) : '<span class="muted">Not set</span>') +
+    fact('Bin', (info.bin ? '<button type="button" class="bin-chip is-link" data-ic="binview" data-bin="' + escapeHtml(info.bin) + '">' + escapeHtml(info.bin) + '</button>' : '<span class="muted">Not set</span>') +
+      (canItemInfo() ? ' <button type="button" class="link-btn" data-ic="bin">' + (info.bin ? 'Change' : 'Set bin') + '</button>' : '')) +
+    fact(config.catLabel, escapeHtml(it.category || '—')) +
+    (it.idNo ? fact('ID no.', '<span class="mono">' + escapeHtml(it.idNo) + '</span>') : '');
+  const canPost = can(config.postPerm) && it.active;
+  document.getElementById('icActions').innerHTML =
+    '<button type="button" class="btn-ghost" data-ic="label">' + QR_ICON + 'Print label</button>' +
+    '<button type="button" class="btn-ghost" data-ic="history">History</button>' +
+    (canPost ? '<button type="button" class="btn-primary" data-ic="post">Post an entry</button>' : '');
+}
+// Lists that show photos or bins, drawn again after a change.
+function refreshItemViews() {
+  const shown = document.querySelector('.page:not(.hidden)');
+  const id = shown ? shown.id.replace(/^page-/, '') : '';
+  if (STOCK_KINDS.indexOf(id) > -1) renderStockPage(id);
+  if (id === 'labels') renderLabelsList();
+  const bv = document.getElementById('binViewModal');
+  if (bv && !bv.classList.contains('hidden') && binViewNow) renderBinView();
+}
+
+// ---- bins ----
+function allBins() {
+  const out = {};
+  Object.keys(state.itemInfo || {}).forEach(function (k) { const b = state.itemInfo[k].bin; if (b) out[b] = (out[b] || 0) + 1; });
+  return Object.keys(out).sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); }).map(function (b) { return { bin: b, n: out[b] }; });
+}
+function ensureBinSet() {
+  if (document.getElementById('binSetModal')) return;
+  document.body.insertAdjacentHTML('beforeend',
+    '<div id="binSetModal" class="modal-backdrop hidden"><div class="modal modal-form" style="max-width:440px">' +
+    '<div class="modal-drag-handle" aria-hidden="true"></div>' +
+    '<div class="modal-head"><div><div class="modal-eyebrow">BIN</div><h3 id="bsTitle">Set the bin</h3><div class="muted" id="bsSub"></div></div><button class="icon-btn" id="bsClose" aria-label="Close">✕</button></div>' +
+    '<div class="field"><label for="bsBin">Bin or rack</label><input id="bsBin" list="bsBins" maxlength="30" autocomplete="off" placeholder="e.g. A-03 or RACK 2/4" style="text-transform:uppercase"><datalist id="bsBins"></datalist>' +
+    '<div class="hint">Letters, numbers, spaces, dots, dashes and slashes. Leave it empty to take the item out of its bin.</div></div>' +
+    '<div class="modal-error" id="bsError"></div>' +
+    '<div class="modal-actions"><button type="button" class="btn-ghost" id="bsCancel">Cancel</button><button type="button" class="btn-primary" id="bsSave">Save</button></div></div></div>');
+  const close = function () { document.getElementById('binSetModal').classList.add('hidden'); };
+  document.getElementById('bsClose').addEventListener('click', close);
+  document.getElementById('bsCancel').addEventListener('click', close);
+  document.getElementById('bsSave').addEventListener('click', async function () {
+    const s = binSetNow; if (!s) return;
+    const btn = this, err = document.getElementById('bsError'); err.textContent = '';
+    const bin = document.getElementById('bsBin').value.trim().toUpperCase().replace(/\s+/g, ' ');
+    setBtnLoading(btn, 'Saving…');
+    try {
+      const r = await api('setItemBin', { kind: s.kind, codes: s.codes, bin: bin });
+      state.itemInfo = state.itemInfo || {};
+      s.codes.forEach(function (c) {
+        const k = itemKey(s.kind, c), cur = Object.assign({}, state.itemInfo[k] || {});
+        if (r.bin) cur.bin = r.bin; else delete cur.bin;
+        if (cur.bin || cur.photo) state.itemInfo[k] = cur; else delete state.itemInfo[k];
+      });
+      close();
+      toast(r.bin ? plural(s.codes.length, 'item') + ' in bin ' + r.bin + '.' : 'Bin taken off ' + plural(s.codes.length, 'item') + '.');
+      if (itemCardNow) renderItemCard();
+      if (s.done) s.done();
+      refreshItemViews();
+    } catch (x) { err.textContent = x.message; } finally { clearBtnLoading(btn, 'Save'); }
+  });
+}
+let binSetNow = null;
+function openBinSet(kind, codes, done) {
+  ensureBinSet();
+  binSetNow = { kind: kind, codes: codes.slice(), done: done };
+  const one = codes.length === 1 ? itemInfoOf(kind, codes[0]) : null;
+  document.getElementById('bsTitle').textContent = codes.length === 1 ? 'Bin for ' + codes[0] : 'Bin for ' + plural(codes.length, 'item');
+  document.getElementById('bsSub').textContent = uiConfig(kind).label + (codes.length > 1 ? ' · ' + codes.slice(0, 4).join(', ') + (codes.length > 4 ? '…' : '') : '');
+  document.getElementById('bsBin').value = one && one.bin ? one.bin : '';
+  document.getElementById('bsBins').innerHTML = allBins().map(function (b) { return '<option value="' + escapeHtml(b.bin) + '">'; }).join('');
+  document.getElementById('bsError').textContent = '';
+  document.getElementById('binSetModal').classList.remove('hidden');
+  setTimeout(function () { document.getElementById('bsBin').focus(); }, 50);
+}
+let binViewNow = null;
+function ensureBinView() {
+  if (document.getElementById('binViewModal')) return;
+  document.body.insertAdjacentHTML('beforeend',
+    '<div id="binViewModal" class="modal-backdrop hidden"><div class="modal ic-modal">' +
+    '<div class="modal-drag-handle" aria-hidden="true"></div>' +
+    '<div class="modal-head"><div><div class="modal-eyebrow">BIN</div><h3 id="bvTitle"></h3><div class="muted" id="bvSub"></div></div><button class="icon-btn" id="bvClose" aria-label="Close">✕</button></div>' +
+    '<div class="bv-list" id="bvList"></div>' +
+    '<div class="modal-actions"><button type="button" class="btn-ghost" id="bvLabel">' + QR_ICON + 'Print bin label</button><button type="button" class="btn-primary" id="bvDone">Done</button></div></div></div>');
+  const m = document.getElementById('binViewModal'), close = function () { m.classList.add('hidden'); binViewNow = null; };
+  document.getElementById('bvClose').addEventListener('click', close);
+  document.getElementById('bvDone').addEventListener('click', close);
+  document.getElementById('bvLabel').addEventListener('click', function () { if (binViewNow) printBinLabels([binViewNow], 'a4-2x4', 0); });
+  const openRow = function (e) {
+    const r = e.target.closest('[data-item-card]'); if (!r) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); e.stopPropagation();
+    const p = r.dataset.itemCard.split('|'); openItemCard(p[0], p.slice(1).join('|'));
+  };
+  document.getElementById('bvList').addEventListener('click', openRow);
+  document.getElementById('bvList').addEventListener('keydown', openRow);
+}
+function binItems(bin) {
+  const out = [];
+  Object.keys(state.itemInfo || {}).forEach(function (k) {
+    if (state.itemInfo[k].bin !== bin) return;
+    const i = k.indexOf(':'), kind = k.slice(0, i), it = findItem(kind, k.slice(i + 1));
+    if (it) out.push({ kind: kind, item: it });
+  });
+  return out.sort(function (a, b) { return String(a.item.code).localeCompare(String(b.item.code)); });
+}
+function openBinView(bin) {
+  ensureBinView();
+  binViewNow = String(bin || '').toUpperCase();
+  renderBinView();
+  document.getElementById('binViewModal').classList.remove('hidden');
+}
+function renderBinView() {
+  const list = binItems(binViewNow);
+  document.getElementById('bvTitle').textContent = 'Bin ' + binViewNow;
+  document.getElementById('bvSub').textContent = list.length ? plural(list.length, 'item') + ' kept here' : 'No item is in this bin.';
+  document.getElementById('bvList').innerHTML = list.map(function (x) {
+    const it = x.item;
+    return '<div class="bv-row" role="button" tabindex="0" data-item-card="' + escapeHtml(x.kind + '|' + it.code) + '">' + thumbHtml(x.kind, it.code, '', true) +
+      '<span class="bv-main"><span class="mono bv-code">' + escapeHtml(it.code) + '</span><span class="bv-name">' + escapeHtml(it.name || '') + '</span></span>' +
+      '<span class="bv-bal"><b>' + escapeHtml(qtyWithUnit(it.balance, it.unit)) + '</b><span class="status status-' + statusClass(it.status) + '">' + escapeHtml(it.status) + '</span></span></div>';
+  }).join('') || '<div class="tool-empty">Set an item’s bin from its card, or from Labels &amp; QR.</div>';
+}
+
+// ---- QR codes and printed labels ----
+function itemQrUrl(kind, code) { return ITEMS_APP_URL + '#item=' + kind + ':' + encodeURIComponent(code); }
+function binQrUrl(bin) { return ITEMS_APP_URL + '#bin=' + encodeURIComponent(bin); }
+function qrSvg(text) {
+  const qr = window.qrcode(0, 'M'); qr.addData(text); qr.make();
+  const n = qr.getModuleCount(); let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 ' + (n + 4) + ' ' + (n + 4) + '" shape-rendering="crispEdges"><rect x="-2" y="-2" width="' + (n + 4) + '" height="' + (n + 4) + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+}
+const LABEL_LAYOUTS = {
+  'a4-3x8': { label: 'A4 sheet, 3 × 8 (63.5 × 33.9 mm)', page: 'A4', cols: 3, rows: 8, w: 63.5, h: 33.9, top: 12.9, left: 7.2, gapX: 2.5, gapY: 0, qr: 27 },
+  'a4-2x4': { label: 'A4 sheet, 2 × 4 (99 × 67.7 mm)', page: 'A4', cols: 2, rows: 4, w: 99.1, h: 67.7, top: 13, left: 4.6, gapX: 2.6, gapY: 0, qr: 48 },
+  'roll-50x25': { label: 'Label printer roll, 50 × 25 mm', page: '50mm 25mm', cols: 1, rows: 1, w: 50, h: 25, top: 0, left: 0, gapX: 0, gapY: 0, qr: 21 }
+};
+function labelSheetHtml(cells, layoutKey, skip, title) {
+  const L = LABEL_LAYOUTS[layoutKey] || LABEL_LAYOUTS['a4-3x8'];
+  const per = L.cols * L.rows;
+  const all = new Array(Math.max(0, Math.min(skip || 0, per - 1))).fill('').concat(cells);
+  const pages = [];
+  for (let i = 0; i < all.length; i += per) pages.push(all.slice(i, i + per));
+  const css = '@page{size:' + L.page + ';margin:0}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#000}' +
+    '.sheet{width:' + (L.page === 'A4' ? '210mm' : L.w + 'mm') + ';height:' + (L.page === 'A4' ? '297mm' : L.h + 'mm') + ';padding:' + L.top + 'mm 0 0 ' + L.left + 'mm;display:grid;grid-template-columns:repeat(' + L.cols + ',' + L.w + 'mm);grid-auto-rows:' + L.h + 'mm;column-gap:' + L.gapX + 'mm;row-gap:' + L.gapY + 'mm;page-break-after:always;overflow:hidden}' +
+    '.sheet:last-child{page-break-after:auto}.lb{display:flex;align-items:center;gap:2.2mm;padding:2mm 2.5mm;overflow:hidden}' +
+    '.qr{flex:none;width:' + L.qr + 'mm;height:' + L.qr + 'mm}.qr svg{width:100%;height:100%;display:block}.tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:.8mm}' +
+    '.cd{font-family:"Courier New",monospace;font-weight:700;font-size:' + (L.qr > 40 ? 14 : 9.5) + 'pt;word-break:break-all;line-height:1.1}' +
+    '.nm{font-size:' + (L.qr > 40 ? 11 : 7) + 'pt;line-height:1.2;max-height:' + (L.qr > 40 ? 40 : 10.5) + 'mm;overflow:hidden}' +
+    '.mt{font-size:' + (L.qr > 40 ? 9 : 6.3) + 'pt;color:#222;display:flex;gap:2mm;flex-wrap:wrap}.mt b{font-weight:700}' +
+    '.bin{font-size:' + (L.qr > 40 ? 34 : 18) + 'pt;font-weight:800;letter-spacing:.02em;line-height:1}.br{font-size:6pt;color:#333;margin-top:auto}';
+  return '<!doctype html><html><head><meta charset="utf-8"><title>' + escapeHtml(title) + '</title><style>' + css + '</style></head><body>' +
+    pages.map(function (p) { return '<div class="sheet">' + p.map(function (c) { return '<div class="lb">' + c + '</div>'; }).join('') + '</div>'; }).join('') + '</body></html>';
+}
+function printHtml(html) {
+  const f = document.createElement('iframe');
+  f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+  document.body.appendChild(f);
+  f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+  setTimeout(function () { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function () { f.remove(); }, 2000); }, 250);
+}
+async function printItemLabels(kind, codes, layout, skip) {
+  try { await loadScript('./vendor/qrcode.min.js'); } catch (e) { toast('The QR maker didn’t load. Check the connection and try again.', true); return; }
+  const config = uiConfig(kind);
+  const cells = codes.map(function (code) {
+    const it = findItem(kind, code); if (!it) return '';
+    const info = itemInfoOf(kind, code) || {};
+    return '<div class="qr">' + qrSvg(itemQrUrl(kind, it.code)) + '</div><div class="tx"><div class="cd">' + escapeHtml(it.code) + '</div><div class="nm">' + escapeHtml(it.name || '') + '</div>' +
+      '<div class="mt"><span>' + escapeHtml(config.label) + '</span>' + (it.unit ? '<span>' + escapeHtml(it.unit) + '</span>' : '') + (info.bin ? '<span>Bin <b>' + escapeHtml(info.bin) + '</b></span>' : '') + '</div><div class="br">CALGAS · Stock Management</div></div>';
+  }).filter(Boolean);
+  if (!cells.length) return;
+  printHtml(labelSheetHtml(cells, layout, skip, 'Labels · ' + config.label));
+}
+async function printBinLabels(bins, layout, skip) {
+  try { await loadScript('./vendor/qrcode.min.js'); } catch (e) { toast('The QR maker didn’t load. Check the connection and try again.', true); return; }
+  const cells = bins.map(function (b) {
+    const n = binItems(b).length;
+    return '<div class="qr">' + qrSvg(binQrUrl(b)) + '</div><div class="tx"><div class="mt">BIN</div><div class="bin">' + escapeHtml(b) + '</div><div class="mt">' + n + (n === 1 ? ' item' : ' items') + '</div><div class="br">Scan to see what is kept here · CALGAS Stock Management</div></div>';
+  });
+  printHtml(labelSheetHtml(cells, layout, skip, 'Bin labels'));
+}
+
+// ---- Labels & QR page ----
+const labelView = { kind: 'rm', mode: 'items', search: '', bin: '', picked: {}, layout: 'a4-3x8', skip: 0 };
+function labelRows() {
+  const config = uiConfig(labelView.kind), q = lc(labelView.search).trim();
+  return mergeStock(state[config.masterKey] || [], state[config.stockKey] || [], config, false).filter(function (i) {
+    const info = itemInfoOf(labelView.kind, i.code) || {};
+    if (labelView.bin === '(none)' ? info.bin : labelView.bin && info.bin !== labelView.bin) return false;
+    return !q || lc(i.code).indexOf(q) > -1 || lc(i.name).indexOf(q) > -1 || lc(info.bin).indexOf(q) > -1;
+  }).sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); });
+}
+function renderLabelsPage() {
+  document.getElementById('lbKind').innerHTML = kindSeg(STOCK_KINDS, labelView.kind);
+  document.getElementById('lbKind').classList.toggle('hidden', labelView.mode !== 'items');
+  document.querySelectorAll('#lbMode [data-mode]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.mode === labelView.mode); });
+  const bins = allBins();
+  const sel = document.getElementById('lbBin');
+  sel.innerHTML = '<option value="">Every bin</option><option value="(none)">Not in a bin</option>' + bins.map(function (b) { return '<option value="' + escapeHtml(b.bin) + '">' + escapeHtml(b.bin) + ' (' + b.n + ')</option>'; }).join('');
+  sel.value = labelView.bin; sel.classList.toggle('hidden', labelView.mode !== 'items');
+  document.getElementById('lbSearch').value = labelView.search;
+  document.getElementById('lbLayout').innerHTML = Object.keys(LABEL_LAYOUTS).map(function (k) { return '<option value="' + k + '">' + escapeHtml(LABEL_LAYOUTS[k].label) + '</option>'; }).join('');
+  document.getElementById('lbLayout').value = labelView.layout;
+  document.getElementById('lbSkip').value = labelView.skip || '';
+  document.getElementById('lbBinBtn').classList.toggle('hidden', !(canItemInfo() && labelView.mode === 'items'));
+  renderLabelsList();
+}
+function labelPickedKeys() { return Object.keys(labelView.picked).filter(function (k) { return labelView.picked[k]; }); }
+function renderLabelsList() {
+  const list = document.getElementById('lbList');
+  if (!list) return;
+  if (labelView.mode === 'bins') {
+    const bins = allBins().filter(function (b) { return !labelView.search || lc(b.bin).indexOf(lc(labelView.search)) > -1; });
+    list.innerHTML = bins.length ? bins.map(function (b) {
+      const k = 'bin:' + b.bin;
+      return '<label class="lb-row"><input type="checkbox" data-pick="' + escapeHtml(k) + '"' + (labelView.picked[k] ? ' checked' : '') + '><span class="bin-chip">' + escapeHtml(b.bin) + '</span><span class="lb-name">' + plural(b.n, 'item') + '</span><button type="button" class="link-btn" data-binview="' + escapeHtml(b.bin) + '">See items</button></label>';
+    }).join('') : '<div class="tool-empty">No bins yet. Set an item’s bin from its card, or tick items here and press “Set bin…”.</div>';
+  } else {
+    const rows = labelRows(), shown = rows.slice(0, 500);
+    list.innerHTML = shown.length ? shown.map(function (i) {
+      const k = labelView.kind + ':' + i.code;
+      return '<label class="lb-row"><input type="checkbox" data-pick="' + escapeHtml(k) + '"' + (labelView.picked[k] ? ' checked' : '') + '>' + thumbHtml(labelView.kind, i.code) +
+        '<span class="lb-main"><span class="mono lb-code">' + escapeHtml(i.code) + '</span><span class="lb-name">' + escapeHtml(i.name || '') + '</span></span>' + binChip(labelView.kind, i.code) +
+        '<span class="lb-bal">' + escapeHtml(qtyWithUnit(i.balance, i.unit)) + '</span></label>';
+    }).join('') + (rows.length > shown.length ? '<div class="tool-more">Showing 500 of ' + formatNum(rows.length) + '. Search or pick a bin to see the rest.</div>' : '')
+      : '<div class="tool-empty">Nothing matches.</div>';
+  }
+  const picked = labelPickedKeys().filter(function (k) { return labelView.mode === 'bins' ? k.indexOf('bin:') === 0 : k.indexOf(labelView.kind + ':') === 0; });
+  document.getElementById('lbSummary').innerHTML = picked.length ? '<b>' + formatNum(picked.length) + '</b> ' + (labelView.mode === 'bins' ? 'bin' : 'item') + (picked.length === 1 ? '' : 's') + ' ticked' : 'Tick the ' + (labelView.mode === 'bins' ? 'bins' : 'items') + ' to print labels for.';
+  document.getElementById('lbPrintBtn').disabled = !picked.length;
+  document.getElementById('lbPrintBtn').textContent = picked.length ? 'Print ' + formatNum(picked.length) : 'Print';
+  document.getElementById('lbBinBtn').disabled = !picked.length;
+}
+function wireLabelsPage() {
+  const page = document.getElementById('page-labels');
+  document.getElementById('lbKind').addEventListener('click', function (e) { const b = e.target.closest('[data-kind]'); if (!b) return; labelView.kind = b.dataset.kind; renderLabelsPage(); });
+  document.getElementById('lbMode').addEventListener('click', function (e) { const b = e.target.closest('[data-mode]'); if (!b) return; labelView.mode = b.dataset.mode; labelView.layout = b.dataset.mode === 'bins' ? 'a4-2x4' : 'a4-3x8'; renderLabelsPage(); });
+  document.getElementById('lbBin').addEventListener('change', function () { labelView.bin = this.value; renderLabelsList(); });
+  document.getElementById('lbSearch').addEventListener('input', debounce(function () { labelView.search = document.getElementById('lbSearch').value; renderLabelsList(); }, 150));
+  document.getElementById('lbLayout').addEventListener('change', function () { labelView.layout = this.value; });
+  document.getElementById('lbSkip').addEventListener('input', function () { labelView.skip = Math.max(0, Math.floor(Number(this.value) || 0)); });
+  document.getElementById('lbAllBtn').addEventListener('click', function () {
+    const keys = labelView.mode === 'bins' ? allBins().map(function (b) { return 'bin:' + b.bin; }) : labelRows().slice(0, 500).map(function (i) { return labelView.kind + ':' + i.code; });
+    const allOn = keys.length && keys.every(function (k) { return labelView.picked[k]; });
+    keys.forEach(function (k) { labelView.picked[k] = !allOn; });
+    renderLabelsList();
+  });
+  page.addEventListener('change', function (e) { const c = e.target.closest('[data-pick]'); if (!c) return; labelView.picked[c.dataset.pick] = c.checked; renderLabelsList(); });
+  page.addEventListener('click', function (e) {
+    const t = e.target.closest('[data-item-card]');
+    if (t && page.contains(t)) { e.preventDefault(); e.stopPropagation(); const p = t.dataset.itemCard.split('|'); openItemCard(p[0], p.slice(1).join('|')); return; }
+    const bv = e.target.closest('[data-binview]');
+    if (bv) { e.preventDefault(); openBinView(bv.dataset.binview); }
+  });
+  document.getElementById('lbPrintBtn').addEventListener('click', function () {
+    const picked = labelPickedKeys();
+    if (labelView.mode === 'bins') printBinLabels(picked.filter(function (k) { return k.indexOf('bin:') === 0; }).map(function (k) { return k.slice(4); }), labelView.layout, labelView.skip);
+    else printItemLabels(labelView.kind, picked.filter(function (k) { return k.indexOf(labelView.kind + ':') === 0; }).map(function (k) { return k.slice(labelView.kind.length + 1); }), labelView.layout, labelView.skip);
+  });
+  document.getElementById('lbBinBtn').addEventListener('click', function () {
+    const codes = labelPickedKeys().filter(function (k) { return k.indexOf(labelView.kind + ':') === 0; }).map(function (k) { return k.slice(labelView.kind.length + 1); });
+    if (codes.length) openBinSet(labelView.kind, codes);
+  });
+}
+
+// ---- scanning a label with the camera ----
+const scanView = { stream: null, timer: null, det: null, busy: false };
+function ensureScanner() {
+  if (document.getElementById('scanModal')) return;
+  document.body.insertAdjacentHTML('beforeend',
+    '<div id="scanModal" class="modal-backdrop hidden"><div class="modal modal-form" style="max-width:460px">' +
+    '<div class="modal-drag-handle" aria-hidden="true"></div>' +
+    '<div class="modal-head"><div><div class="modal-eyebrow">SCAN</div><h3>Scan a label</h3><div class="muted" id="scanHint">Point the camera at an item or bin QR label.</div></div><button class="icon-btn" id="scanClose" aria-label="Close">✕</button></div>' +
+    '<div class="scan-box"><video id="scanVideo" playsinline muted></video><div class="scan-frame" aria-hidden="true"></div></div>' +
+    '<form class="scan-type" id="scanForm"><input id="scanCode" placeholder="Or type an item code or bin" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase"><button type="submit" class="btn-primary btn-compact">Open</button></form>' +
+    '<div class="modal-error" id="scanError"></div></div></div>');
+  document.getElementById('scanClose').addEventListener('click', closeScanner);
+  document.getElementById('scanModal').addEventListener('click', function (e) { if (e.target.id === 'scanModal') closeScanner(); });
+  document.getElementById('scanForm').addEventListener('submit', function (e) { e.preventDefault(); const v = document.getElementById('scanCode').value.trim(); if (v) handleScanText(v, true); });
+}
+async function openScanner() {
+  ensureScanner();
+  document.getElementById('scanError').textContent = '';
+  document.getElementById('scanCode').value = '';
+  document.getElementById('scanModal').classList.remove('hidden');
+  const video = document.getElementById('scanVideo');
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('This browser can’t use the camera here. Type the code instead.');
+    scanView.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+    video.srcObject = scanView.stream; await video.play();
+    if ('BarcodeDetector' in window) { try { scanView.det = new window.BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { scanView.det = null; } }
+    if (!scanView.det) await loadScript('./vendor/jsQR.min.js');
+    scanTick();
+  } catch (err) {
+    document.getElementById('scanError').textContent = err && err.name === 'NotAllowedError' ? 'The camera was not allowed. Allow it for this app in the browser’s settings, or type the code.' : (err.message || 'The camera didn’t start. Type the code instead.');
+  }
+}
+function closeScanner() {
+  clearTimeout(scanView.timer); scanView.timer = null;
+  if (scanView.stream) { scanView.stream.getTracks().forEach(function (t) { t.stop(); }); scanView.stream = null; }
+  const m = document.getElementById('scanModal'); if (m) m.classList.add('hidden');
+}
+let scanCanvas = null;
+async function scanTick() {
+  const video = document.getElementById('scanVideo');
+  if (!scanView.stream || !video) return;
+  let text = '';
+  try {
+    if (video.readyState >= 2) {
+      if (scanView.det) { const r = await scanView.det.detect(video); if (r && r[0]) text = r[0].rawValue; }
+      else if (window.jsQR) {
+        const w = Math.min(640, video.videoWidth), h = Math.round(video.videoHeight * w / video.videoWidth);
+        scanCanvas = scanCanvas || document.createElement('canvas'); scanCanvas.width = w; scanCanvas.height = h;
+        const g = scanCanvas.getContext('2d', { willReadFrequently: true }); g.drawImage(video, 0, 0, w, h);
+        const d = g.getImageData(0, 0, w, h), r = window.jsQR(d.data, w, h, { inversionAttempts: 'dontInvert' });
+        if (r) text = r.data;
+      }
+    }
+  } catch (e) {}
+  if (text && handleScanText(text, false)) return;
+  scanView.timer = setTimeout(scanTick, 180);
+}
+// What a label (or a typed code) opens. True when it was ours.
+function handleScanText(text, typed) {
+  const t = String(text || '').trim();
+  let m = t.match(/#item=(rm|fg|trade):(.+)$/i);
+  if (m) { closeScanner(); openItemCard(m[1].toLowerCase(), decodeURIComponent(m[2])); return true; }
+  m = t.match(/#bin=(.+)$/i);
+  if (m) { closeScanner(); openBinView(decodeURIComponent(m[1])); return true; }
+  m = t.match(/Batch-Card-Tracker\/?#\/batch\/([A-Z0-9-]+)/i);
+  if (m) { closeScanner(); toast('That is batch ' + m[1] + '’s card — opening Batch Card Tracker.'); window.open(t, '_blank', 'noopener'); return true; }
+  const code = t.toUpperCase();
+  const hit = findItemAnyKind(code);
+  if (hit) { closeScanner(); openItemCard(hit.kind, hit.item.code); return true; }
+  if (allBins().some(function (b) { return b.bin === code; })) { closeScanner(); openBinView(code); return true; }
+  if (typed) document.getElementById('scanError').textContent = 'No item or bin ' + code + ' here.';
+  return false;
+}
+// #item=rm:CODE or #bin=A-03 — a label scanned with the phone's own camera.
+function handleItemLink() {
+  const m = location.hash.match(/^#(item|bin)=(.+)$/);
+  if (!m || !state.session) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  const v = decodeURIComponent(m[2]);
+  if (m[1] === 'bin') { openBinView(v); return; }
+  const p = v.match(/^(rm|fg|trade):(.+)$/i);
+  if (p) openItemCard(p[1].toLowerCase(), p[2]);
+  else { const hit = findItemAnyKind(v); if (hit) openItemCard(hit.kind, hit.item.code); else toast('No item ' + v + ' here.', true); }
+}
+
+/* ---- Minimum levels (3.44.0): a minimum for each item from its use ---- */
+const minView = { kind: 'rm', mode: 'none', cover: 15, search: '', edits: {} };
+function minKinds() { return STOCK_KINDS.filter(function (k) { return can(uiConfig(k).itemsPerm); }); }
+function minRows() {
+  const config = uiConfig(minView.kind), q = lc(minView.search).trim();
+  const use = dailyUse(minView.kind, 90);
+  const rows = mergeStock(state[config.masterKey] || [], state[config.stockKey] || [], config, false).map(function (i) {
+    const perDay = use ? use[i.code] || 0 : 0;
+    return Object.assign({}, i, { perDay: perDay, suggest: perDay > 0 ? Math.ceil(perDay * minView.cover) : 0 });
+  });
+  const none = rows.filter(function (i) { return !(i.reorder > 0); });
+  const shown = (minView.mode === 'none' ? none : minView.mode === 'used' ? rows.filter(function (i) { return i.perDay > 0; }) : rows)
+    .filter(function (i) { return !q || lc(i.code).indexOf(q) > -1 || lc(i.name).indexOf(q) > -1; })
+    .sort(function (a, b) { return b.perDay - a.perDay || String(a.code).localeCompare(String(b.code)); });
+  return { rows: shown, none: none.length, all: rows.length, ready: !!use };
+}
+function minEdits() { return Object.keys(minView.edits).filter(function (k) { return k.indexOf(minView.kind + ':') === 0 && minView.edits[k] !== '' && !isNaN(Number(minView.edits[k])); }); }
+function renderMinimumsPage() {
+  const kinds = minKinds();
+  if (kinds.indexOf(minView.kind) < 0) minView.kind = kinds[0] || 'rm';
+  document.getElementById('minKind').innerHTML = kindSeg(kinds, minView.kind);
+  document.querySelectorAll('#minMode [data-mode]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.mode === minView.mode); });
+  document.querySelectorAll('#minCover [data-cover]').forEach(function (b) { b.classList.toggle('is-on', Number(b.dataset.cover) === minView.cover); });
+  document.getElementById('minSearch').value = minView.search;
+  renderMinimumsList();
+}
+function renderMinimumsList() {
+  const config = uiConfig(minView.kind), r = minRows();
+  const edits = minEdits().length;
+  const withSug = r.rows.filter(function (i) { return i.suggest > 0 && i.suggest !== i.reorder; }).length;
+  document.getElementById('minSummary').innerHTML = '<b>' + formatNum(r.none) + '</b> of ' + formatNum(r.all) + ' ' + escapeHtml(config.label) + ' items have no minimum' +
+    (r.ready ? ' · a suggestion for <b>' + formatNum(withSug) + '</b> shown here' : ' · <span class="sub-zero">working out use from the ledger…</span>');
+  const save = document.getElementById('minSaveBtn'); save.textContent = edits ? 'Save ' + formatNum(edits) : 'Save'; save.disabled = !edits;
+  document.getElementById('minFillBtn').disabled = !withSug;
+  const shown = r.rows.slice(0, 400);
+  document.getElementById('minList').innerHTML = shown.length ? shown.map(function (i) {
+    const k = minView.kind + ':' + i.code, v = hasOwn(minView.edits, k) ? minView.edits[k] : '';
+    return '<div class="cost-row min-row' + (v !== '' ? ' is-edited' : '') + '">' +
+      '<div class="cr-item">' + thumbHtml(minView.kind, i.code, 'is-sm') + '<span class="mono cr-code">' + escapeHtml(i.code) + '</span><span class="cr-name">' + escapeHtml(i.name || '') + '</span></div>' +
+      '<div class="cr-sys"><span class="cr-lab">On hand</span><span class="cr-num">' + qtyPlain(i.balance) + ' ' + escapeHtml(i.unit) + '</span></div>' +
+      '<div class="cost-sug">' + (i.perDay > 0
+        ? '<button type="button" class="chip-btn" data-use-min="' + escapeHtml(i.code) + '" title="Use this minimum">' + escapeHtml(qtyPlain(i.suggest) + ' ' + i.unit) + '</button><span class="sug-meta">' + escapeHtml(qtyPlain(Math.round(i.perDay * 100) / 100)) + ' ' + escapeHtml(i.unit) + ' a day over 90 days' + (i.reorder > 0 ? ' · now ' + qtyPlain(i.reorder) : ' · none set') + '</span>'
+        : '<span class="sub-zero">Not used in 90 days' + (i.reorder > 0 ? ' · now ' + qtyPlain(i.reorder) : '') + '</span>') + '</div>' +
+      '<div class="cr-count"><input type="number" inputmode="decimal" min="0" step="any" data-min="' + escapeHtml(i.code) + '" value="' + escapeHtml(String(v)) + '" placeholder="' + (i.reorder > 0 ? escapeHtml(qtyPlain(i.reorder)) : 'Minimum') + '" aria-label="Minimum for ' + escapeHtml(i.code) + '"><span class="cr-unit">' + escapeHtml(i.unit) + '</span></div>' +
+      '</div>';
+  }).join('') + (r.rows.length > shown.length ? '<div class="tool-more">Showing 400 of ' + formatNum(r.rows.length) + '. Save these, or search, to see the rest.</div>' : '')
+    : '<div class="tool-empty"><div class="db-allclear">✓ ' + (minView.mode === 'none' ? 'Every ' + escapeHtml(config.label) + ' item here has a minimum.' : 'Nothing matches.') + '</div></div>';
+}
+async function saveMinimums() {
+  const config = uiConfig(minView.kind);
+  const items = minEdits().map(function (k) { return { code: k.slice(minView.kind.length + 1), min: Number(minView.edits[k]) }; });
+  if (!items.length) return;
+  const btn = document.getElementById('minSaveBtn');
+  setBtnLoading(btn, 'Saving…');
+  try {
+    const r = await api('setMinimums', { key: config.key, items: items });
+    const by = {}; items.forEach(function (x) { by[x.code] = x.min; });
+    (state[config.masterKey] || []).forEach(function (m) { if (hasOwn(by, m[config.codeField])) m[config.reorderField] = by[m[config.codeField]]; });
+    (state[config.stockKey] || []).forEach(function (s) { if (hasOwn(by, s[config.codeField])) s[config.reorderField] = by[s[config.codeField]]; });
+    items.forEach(function (x) { delete minView.edits[config.key + ':' + x.code]; });
+    invalidateMergeCache();
+    toast('Saved minimums for ' + plural(r.saved, 'item') + '. Their status follows from now on.');
+    renderHome();
+  } catch (err) { toast(err.message, true); } finally { clearBtnLoading(btn); renderMinimumsList(); }
+}
+function wireMinimumsPage() {
+  document.getElementById('minKind').addEventListener('click', function (e) { const b = e.target.closest('[data-kind]'); if (!b) return; minView.kind = b.dataset.kind; renderMinimumsPage(); });
+  document.getElementById('minMode').addEventListener('click', function (e) { const b = e.target.closest('[data-mode]'); if (!b) return; minView.mode = b.dataset.mode; renderMinimumsPage(); });
+  document.getElementById('minCover').addEventListener('click', function (e) { const b = e.target.closest('[data-cover]'); if (!b) return; minView.cover = Number(b.dataset.cover); renderMinimumsPage(); });
+  document.getElementById('minSearch').addEventListener('input', debounce(function () { minView.search = document.getElementById('minSearch').value; renderMinimumsList(); }, 150));
+  const list = document.getElementById('minList');
+  list.addEventListener('input', function (e) {
+    const i = e.target.closest('[data-min]'); if (!i) return;
+    minView.edits[minView.kind + ':' + i.dataset.min] = i.value.trim();
+    i.closest('.cost-row').classList.toggle('is-edited', i.value.trim() !== '');
+    const n = minEdits().length, btn = document.getElementById('minSaveBtn'); btn.textContent = n ? 'Save ' + formatNum(n) : 'Save'; btn.disabled = !n;
+  });
+  list.addEventListener('click', function (e) {
+    const t = e.target.closest('[data-item-card]');
+    if (t) { e.stopPropagation(); const p = t.dataset.itemCard.split('|'); openItemCard(p[0], p.slice(1).join('|')); return; }
+    const b = e.target.closest('[data-use-min]'); if (!b) return;
+    const row = minRows().rows.find(function (i) { return i.code === b.dataset.useMin; });
+    if (row) { minView.edits[minView.kind + ':' + row.code] = String(row.suggest); renderMinimumsList(); }
+  });
+  document.getElementById('minFillBtn').addEventListener('click', function () {
+    minRows().rows.slice(0, 400).forEach(function (i) {
+      const k = minView.kind + ':' + i.code;
+      if (i.suggest > 0 && i.suggest !== i.reorder && (!hasOwn(minView.edits, k) || minView.edits[k] === '')) minView.edits[k] = String(i.suggest);
+    });
+    renderMinimumsList();
+  });
+  document.getElementById('minSaveBtn').addEventListener('click', saveMinimums);
+}
+
+/* ---- FG that an open order still needs (3.44.0) ----
+   Dispatching it here leaves the order showing nothing dispatched, so it
+   goes through Orders & Dispatch. Someone given "Dispatch FG on open orders
+   straight from Stock" (Stores, by default) may still post it here, saying
+   which order it is for; Orders & Dispatch then links it. */
+const fgNeed = {};
+let txnOrderState = null;
+function txnOrderBoxApplies() {
+  return !!(activeTxnConfig && activeTxnConfig.key === 'fg' && document.getElementById('txnType').value === 'Dispatch');
+}
+function syncTxnOrderBox() {
+  const box = document.getElementById('txnOrderBox');
+  if (!box) return;
+  const submit = document.getElementById('txnSubmit');
+  if (!txnOrderBoxApplies()) { box.classList.add('hidden'); box.innerHTML = ''; txnOrderState = null; if (submit && submit.dataset.blocked) { delete submit.dataset.blocked; submit.disabled = false; } return; }
+  const code = document.getElementById('txnCode').value;
+  const hit = fgNeed[code];
+  const draw = function (d) {
+    txnOrderState = d;
+    if (!d || !d.orders.length) { box.classList.add('hidden'); box.innerHTML = ''; if (submit.dataset.blocked) { delete submit.dataset.blocked; submit.disabled = false; } return; }
+    const list = d.orders.map(function (o) { return '<b>' + escapeHtml(o.orderNo) + '</b> (' + escapeHtml(o.customer) + ', ' + qtyPlain(o.left) + ' to go)'; }).join(', ');
+    box.classList.remove('hidden');
+    if (!d.direct) {
+      box.className = 'txn-order span-2 is-blocked';
+      box.innerHTML = '<div><b>This item is on open order ' + list + '.</b> Dispatch it in Orders &amp; Dispatch, so the order and its delivery note stay right. An Admin can allow you to dispatch it here.</div>' +
+        '<a class="btn-ghost btn-compact" href="https://calgas.github.io/Orders-Dispatch/" target="_blank" rel="noopener">Open Orders &amp; Dispatch</a>';
+      submit.disabled = true; submit.dataset.blocked = '1';
+    } else {
+      box.className = 'txn-order span-2';
+      const prev = document.getElementById('txnForOrder') ? document.getElementById('txnForOrder').value : '';
+      box.innerHTML = '<div>This item is on open order ' + list + '. Posting it here doesn’t update the order: link it afterwards in Orders &amp; Dispatch → Dispatch.</div>' +
+        '<div class="field"><label for="txnForOrder">Which order is it for?</label><select id="txnForOrder" class="no-combo"><option value="">Choose…</option>' +
+        d.orders.map(function (o) { return '<option value="' + escapeHtml(o.orderNo) + '">' + escapeHtml(o.orderNo + ' · ' + o.customer) + '</option>'; }).join('') + '<option value="NONE">Not for an order</option></select></div>';
+      if (prev) document.getElementById('txnForOrder').value = prev;
+      if (submit.dataset.blocked) { delete submit.dataset.blocked; submit.disabled = false; }
+    }
+  };
+  if (hit && Date.now() - hit.at < 60000) { draw(hit.d); return; }
+  box.className = 'txn-order span-2'; box.classList.remove('hidden'); box.innerHTML = '<div class="muted">Checking open orders for this item…</div>';
+  api('getFgOrderNeed', { code: code }).then(function (d) { fgNeed[code] = { d: d, at: Date.now() }; if (txnOrderBoxApplies() && document.getElementById('txnCode').value === code) draw(d); })
+    .catch(function () { box.classList.add('hidden'); box.innerHTML = ''; });
+}
+function txnOrderMissing() {
+  return !!(txnOrderBoxApplies() && txnOrderState && txnOrderState.orders.length && txnOrderState.direct && document.getElementById('txnForOrder') && !document.getElementById('txnForOrder').value);
+}
+function txnOrderPayload(payload) {
+  const sel = document.getElementById('txnForOrder');
+  if (txnOrderBoxApplies() && sel && sel.value) payload.forOrder = sel.value;
+}
+function syncTxnPhoto(key, code) {
+  const el = document.getElementById('txnModalPhoto');
+  if (!el) return;
+  el.outerHTML = '<span id="txnModalPhoto">' + thumbHtml(key, code, 'is-head') + '</span>';
+}
+
+/* ---- every table sorts (3.44.0): a heading click sorts the rows shown ----
+   The stock lists and the Ledger sort their full lists already; the other
+   tables (Team & Access, history, tools, part codes, indents) sort here by
+   the text in each cell, numbers as numbers and dates as dates. A table
+   drawn again keeps its sort. */
+const DOM_SORT_SKIP = '.stock-table, #page-ledger table, .sig, #importModal table';
+function sortCellValue(td) {
+  if (!td) return '';
+  const raw = td.dataset && td.dataset.sort !== undefined ? td.dataset.sort : (td.textContent || '').trim();
+  const num = raw.replace(/[₹,\s]/g, '').match(/^[-+]?\d+(\.\d+)?/);
+  if (num && /^[-+]?[\d,.]+\s*[A-Za-z%]*$/.test(raw.replace(/[₹\s]/g, ''))) return Number(num[0]);
+  const d = /^\d{1,2} [A-Z][a-z]{2}( \d{4})?/.test(raw) || /^\d{4}-\d{2}-\d{2}/.test(raw) ? Date.parse(raw.replace(/,/g, '')) : NaN;
+  return isNaN(d) ? raw.toLowerCase() : d;
+}
+function sortDomTable(table) {
+  const st = table._domSort; if (!st) return;
+  const body = table.tBodies[0]; if (!body) return;
+  const rows = Array.from(body.rows);
+  const cols = table.tHead && table.tHead.rows[0] ? table.tHead.rows[0].cells.length : 0;
+  // Grouped tables (a line under its parent, an empty-state row) stay as drawn.
+  if (rows.length < 2 || rows.some(function (r) { return r.cells.length !== cols; })) return;
+  const sorted = rows.slice().sort(function (a, b) {
+    const x = sortCellValue(a.cells[st.col]), y = sortCellValue(b.cells[st.col]);
+    const c = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true });
+    return (st.dir === 'asc' ? c : -c) || rows.indexOf(a) - rows.indexOf(b);
+  });
+  // Already in order: nothing is moved, so the watcher below isn't woken again.
+  if (sorted.every(function (r, i) { return r === rows[i]; })) return;
+  table._sorting = true;
+  sorted.forEach(function (r) { body.appendChild(r); });
+  table._sorting = false;
+}
+function wireDomSort() {
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.resizer')) return;
+    const th = e.target.closest('thead th');
+    if (!th || th.classList.contains('actions-head') || th.classList.contains('sortable') || th.closest(DOM_SORT_SKIP)) return;
+    if (e.target.closest('input, button, select, a')) return;
+    const table = th.closest('table');
+    if (!table || !table.tBodies[0]) return;
+    const col = Array.from(th.parentElement.children).indexOf(th);
+    const st = table._domSort && table._domSort.col === col ? { col: col, dir: table._domSort.dir === 'asc' ? 'desc' : 'asc' } : { col: col, dir: 'asc' };
+    table._domSort = st;
+    th.parentElement.querySelectorAll('th').forEach(function (x) { x.classList.remove('asc', 'desc'); x.removeAttribute('aria-sort'); });
+    th.classList.add(st.dir); th.setAttribute('aria-sort', st.dir === 'asc' ? 'ascending' : 'descending');
+    sortDomTable(table);
+    if (!table._sortObserver && window.MutationObserver) {
+      table._sortObserver = new MutationObserver(function () { if (!table._sorting && table._domSort) sortDomTable(table); });
+      table._sortObserver.observe(table.tBodies[0], { childList: true });
+    }
+  });
+  // Headings that sort look it.
+  document.querySelectorAll('table').forEach(markDomSortable);
+  new MutationObserver(function (list) {
+    list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (n.tagName === 'TABLE') markDomSortable(n); else if (n.querySelectorAll) n.querySelectorAll('table').forEach(markDomSortable); } }); });
+  }).observe(document.body, { childList: true, subtree: true });
+}
+function markDomSortable(table) {
+  if (table.closest(DOM_SORT_SKIP) || !table.tHead) return;
+  table.tHead.querySelectorAll('th').forEach(function (th) {
+    if (th.classList.contains('actions-head') || th.classList.contains('sortable') || !th.textContent.trim()) return;
+    th.classList.add('dom-sortable');
+  });
+}
+
+function wireItemsModule() {
+  ensureItemCard();
+  wireLabelsPage();
+  wireMinimumsPage();
+  wireDomSort();
+  const scan = document.getElementById('scanBtn');
+  if (scan) scan.addEventListener('click', function (e) { e.preventDefault(); openScanner(); });
+  // Thumbnails anywhere open the item's card (the stock lists' rows open
+  // the entry form; the photo opens the card).
+  document.addEventListener('click', function (e) {
+    const t = e.target.closest('[data-item-card]');
+    if (!t || t.closest('#page-labels, #minList, #bvList, #itemCardModal')) return;
+    e.preventDefault(); e.stopPropagation();
+    const p = t.dataset.itemCard.split('|'); openItemCard(p[0], p.slice(1).join('|'));
+  }, true);
+  window.addEventListener('hashchange', handleItemLink);
+  window.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (document.getElementById('scanModal') && !document.getElementById('scanModal').classList.contains('hidden')) closeScanner();
+    else if (document.getElementById('binSetModal') && !document.getElementById('binSetModal').classList.contains('hidden')) document.getElementById('binSetModal').classList.add('hidden');
+    else if (document.getElementById('binViewModal') && !document.getElementById('binViewModal').classList.contains('hidden')) { document.getElementById('binViewModal').classList.add('hidden'); binViewNow = null; }
+    else if (itemCardNow) closeItemCard();
+  });
+}
 
 </script>
 </body>
