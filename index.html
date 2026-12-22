@@ -373,6 +373,7 @@
   @media (prefers-reduced-motion: reduce) { .nav-sub-link.has-count .nav-dot { animation: none; } }
   .nav-group-head .nav-count:not(:empty) + .nav-caret { margin-left: 8px; }
   .nav-group:not(.is-closed) .nav-group-head .nav-count { display: none; }
+  .nav-group:not(.is-closed) .nav-group-head .nav-count + .nav-caret { margin-left: auto; }
   .nav-group + .nav-group, .nav-link + .nav-group { margin-top: 4px; }
   .rail.collapsed .nav-count { position: absolute; top: 2px; right: 4px; min-width: 17px; height: 17px; padding: 0 4px; font-size: 10px; box-shadow: 0 0 0 2px var(--rail); }
   .rail.collapsed .nav-sub-link.active::before { top: 5px; bottom: 5px; }
@@ -2314,12 +2315,14 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
 @keyframes cn-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
 .cn-apps-h { font-size: 12px; font-weight: 600; color: var(--ink-faint); padding: 7px 10px 6px; }
 .cn-app { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 11px; color: inherit; text-decoration: none; outline: none; }
-.cn-app-i { width: 34px; height: 34px; border-radius: 10px; flex: none; overflow: hidden; } .cn-app-i img { display: block; width: 34px; height: 34px; }
+.cn-app-i { width: 34px; height: 34px; border-radius: 10px; flex: none; overflow: hidden; } .cn-app-i > svg { display: block; width: 34px; height: 34px; padding: 7px; color: #fff; } .cn-app-i img { display: block; width: 34px; height: 34px; }
 .cn-app-t { flex: 1; min-width: 0; } .cn-app-t b { display: block; font-size: 13.5px; font-weight: 650; } .cn-app-t small { display: block; font-size: 11.5px; color: var(--ink-faint); }
 .cn-app:hover, .cn-app:focus-visible { background: var(--hover, var(--hover-surface, rgba(120, 130, 150, .12))); }
 .cn-app.is-here { cursor: default; } .cn-app.is-here svg { color: var(--ok, #2f7d4f); }
 
-.cn-search { display: inline-flex; align-items: center; gap: 9px; height: 40px; width: min(340px, 30vw); padding: 0 8px 0 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--panel, var(--surface, #fff)); color: var(--ink-faint); font: inherit; font-size: 13.5px; cursor: text; text-align: left; flex: 0 1 auto; transition: border-color .15s, box-shadow .15s; }
+/* The page's name keeps its place; the search box gives way first. */
+.cn-host { flex: 0 1 340px; min-width: 150px; } .has-cn .topbar .grow { min-width: 124px; }
+.cn-search { display: inline-flex; align-items: center; gap: 9px; height: 40px; width: 100%; padding: 0 8px 0 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--panel, var(--surface, #fff)); color: var(--ink-faint); font: inherit; font-size: 13.5px; cursor: text; text-align: left; flex: 0 1 auto; transition: border-color .15s, box-shadow .15s; }
 .cn-search span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cn-search:focus-visible, .cn-search:hover { border-color: var(--copper, #b5652e); outline: none; }
 .cn-search:focus-visible { box-shadow: 0 0 0 3px var(--copper-soft, rgba(181, 101, 46, .18)); }
@@ -2355,7 +2358,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
 @media (max-width: 1180px) { .cn-caret { display: none; } .cn-apps { left: 8px !important; } }
 @media (max-width: 780px) {
   .cn-search { width: 40px; height: 40px; padding: 0; justify-content: center; border-color: transparent; background: none; cursor: pointer; color: var(--ink); } .cn-search span, .cn-search kbd { display: none; }
-  .has-cn .topbar { column-gap: 6px; } .cn-host { margin-left: auto; }
+  .has-cn .topbar { column-gap: 6px; } .cn-host { margin-left: auto; flex: none; min-width: 0; }
   .has-cn .topbar .mobile-brand { flex: 1 1 0; } .has-cn .topbar .mobile-brand-name { font-size: 14px; white-space: normal; line-height: 1.15; } .has-cn .topbar .mobile-brand-sub { display: none; }
   .btn.phone-only { display: inline-flex !important; }
   .cn-pal { padding: 0; } .cn-box { max-height: 100dvh; height: 100dvh; border-radius: 0; border: 0; } .cn-foot { display: none; }
@@ -3499,7 +3502,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
 /* =========================================================================
    CONFIG & PWA SETUP
    ========================================================================= */
-const APP_VERSION = '3.45.0';
+const APP_VERSION = '3.45.1';
 const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbzs_aW0G-NvVvs-_Yk41d4esq1lkKVBTzQEQTrbbIKe7kQfoYdXD3cuhd6Wt2UQ6MU0/exec';
 const COMPANY_NAME = 'CALGAS CAPACITORS';
 const COMPANY_LOGO_ICON_URL = './logo/icon-192.png';
@@ -4600,6 +4603,7 @@ const CalgasNav = (function () {
   let C = null, pal = null, list = [], idx = 0, others = {}, lastFocus = null;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const svg = (d, w) => '<svg viewBox="0 0 24 24" width="' + (w || 18) + '" height="' + (w || 18) + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const GLOBE = svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>', 34);
   const I = {
     find: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>', page: '<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/>', go: '<path d="M5 12h13"/><path d="m13 6 6 6-6 6"/>',
     plus: '<path d="M12 5v14M5 12h14"/>', batch: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>', order: '<path d="M4 5h2l2 11h10l2-8H7"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="16.5" cy="20" r="1.2"/>',
@@ -4623,7 +4627,7 @@ const CalgasNav = (function () {
       pop.innerHTML = '<div class="cn-apps-h">CALGAS apps</div>' + CalgasApps.list().map((a) => {
         const here = a.id === C.appId;
         return '<a role="menuitem" class="cn-app' + (here ? ' is-here' : '') + '" href="' + (here ? '#' : esc(a.url)) + '"' + (/github\.io/.test(a.url) ? '' : ' target="_blank" rel="noopener"') + '><span class="cn-app-i" style="background:' + esc(a.color) + '">' +
-          (a.img ? '<img src="' + esc(a.img) + '" alt="" width="34" height="34" onerror="this.remove()">' : '') + '</span><span class="cn-app-t"><b>' + esc(a.name) + '</b><small>' + esc(here ? 'You are here' : a.category || '') + '</small></span>' + (here ? svg(I.tick, 16) : '') + '</a>';
+          (a.img ? '<img src="' + esc(a.img) + '" alt="" width="34" height="34" onerror="this.replaceWith(CalgasNav.globe())">' : GLOBE) + '</span><span class="cn-app-t"><b>' + esc(a.name) + '</b><small>' + esc(here ? 'You are here' : a.category || '') + '</small></span>' + (here ? svg(I.tick, 16) : '') + '</a>';
       }).join('');
       document.body.appendChild(pop);
       const r = brand.getBoundingClientRect(); pop.style.left = Math.max(8, r.left + 8) + 'px'; pop.style.top = Math.round(r.bottom + 6) + 'px';
@@ -4759,7 +4763,8 @@ const CalgasNav = (function () {
       if (e.key === '/' && !pal && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '') && !(document.activeElement || {}).isContentEditable) { e.preventDefault(); open(); }
     });
   }
-  return { init, open, close: () => close() };
+  const globe = () => { const d = document.createElement('span'); d.innerHTML = GLOBE; return d.firstChild; };
+  return { init, open, globe, close: () => close() };
 })();
 
 // Stock Management's settings for the shared shell. Stock keeps its own
@@ -6154,6 +6159,7 @@ async function handleLogin(e) {
   try {
     const data = await api('login', { app: 'stock', username: document.getElementById('loginUsername').value.trim(), password: document.getElementById('loginPassword').value });
     saveSession(data);
+    document.getElementById('loginPassword').value = '';   // not kept on the page once it has done its work
     state.permissions = data.permissions || {};
     if (loader) { loader.classList.remove('hidden', 'loader-exit'); loader.setAttribute('aria-busy', 'true'); }
     setLoaderProgress(55, 'Signing you in…');
