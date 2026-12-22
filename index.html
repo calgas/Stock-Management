@@ -14,7 +14,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="preload" href="./logo/icon-192.png" as="image">
-<link rel="dns-prefetch" href="https://script.google.com">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -370,7 +371,7 @@
   .nav-sub-link.has-count:not(.active) .nav-dot { animation: navPing 2.6s ease-out infinite; }
   @keyframes navPing { 0% { box-shadow: 0 0 0 0 rgba(224, 138, 82, 0.6); } 70%, 100% { box-shadow: 0 0 0 7px rgba(224, 138, 82, 0); } }
   @media (prefers-reduced-motion: reduce) { .nav-sub-link.has-count .nav-dot { animation: none; } }
-  .nav-group-head .nav-count + .nav-caret { margin-left: 8px; }
+  .nav-group-head .nav-count:not(:empty) + .nav-caret { margin-left: 8px; }
   .nav-group:not(.is-closed) .nav-group-head .nav-count { display: none; }
   .nav-group + .nav-group, .nav-link + .nav-group { margin-top: 4px; }
   .rail.collapsed .nav-count { position: absolute; top: 2px; right: 4px; min-width: 17px; height: 17px; padding: 0 4px; font-size: 10px; box-shadow: 0 0 0 2px var(--rail); }
@@ -1697,6 +1698,16 @@
   .pc-code-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .pc-code-row .pc-code { min-width: 0; }
   .pc-code-row .pc-act { flex: 0 0 auto; }
+  .pc-next { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .pc-next a { text-decoration: none; }
+  .pc-asked { display: flex; align-items: flex-start; gap: 14px; justify-content: space-between; padding: 12px 16px; margin-bottom: 14px; border-radius: 12px; border: 1px solid var(--copper); background: var(--surface); }
+  .pc-asked b { display: block; } .pc-asked span { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-soft); }
+  .pc-made { text-align: center; }
+  .pc-made h3 { font-family: var(--font-mono); font-size: 20px; margin: 12px 0 2px; word-break: break-all; }
+  .pc-made p { margin: 4px 0; } .pc-made .pc-next { justify-content: center; margin: 18px 0 14px; }
+  .pc-made-tick { width: 52px; height: 52px; border-radius: 50%; margin: 6px auto 0; display: grid; place-items: center; background: var(--ok-soft); color: var(--ok-ink); }
+  .pc-made-back { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--ok-soft); color: var(--ok-ink); font-size: 13.5px; }
+  .ind-saving { font-family: var(--font-body, inherit); font-size: 11.5px; font-weight: 600; color: var(--ink-faint); margin-left: 6px; }
   .pc-last { margin-top: 12px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--ok-soft); color: var(--ok-ink); font-size: 13px; }
   .pc-last > div { min-width: 0; flex: 1; }
   .pc-last b { display: block; font-family: var(--font-mono); font-size: 13.5px; color: var(--ink); word-break: break-all; }
@@ -2266,6 +2277,91 @@ a.ca-card:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
    sidebar's foot keeps just the company mark and Collapse (3.41.0). */
 body.has-me-chip .rail-foot { display: none; }
 body.has-me-chip .rail-collapse { margin-bottom: 16px; }
+
+/* ---------- saving in the background, and part codes to make (22 Dec 2026) ---------- */
+#calgasFails { position: fixed; right: 18px; bottom: 18px; z-index: 9000; display: flex; flex-direction: column; gap: 10px; width: min(380px, calc(100vw - 24px)); }
+.cs-fail { background: var(--card, var(--surface, #fff)); color: var(--ink, #1f2a37); border: 1px solid var(--bad, #b4372b); border-left-width: 5px; border-radius: 12px; padding: 13px 15px; box-shadow: 0 18px 44px -14px rgba(15, 20, 30, .45); font-size: 13px; }
+.cs-fail b { display: block; font-size: 13.5px; }
+.cs-fail p { margin: 5px 0 11px; line-height: 1.45; }
+.cs-fail-acts { display: flex; gap: 7px; justify-content: flex-end; flex-wrap: wrap; }
+.cs-fail-acts button { font: inherit; font-weight: 650; padding: 8px 13px; border-radius: 9px; border: 1px solid var(--line, #d5d9e0); background: transparent; color: inherit; cursor: pointer; }
+.cs-fail-acts .is-main { background: var(--ink, #1f2a37); color: var(--card, var(--surface, #fff)); border-color: transparent; }
+.sug-make { display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line-soft, var(--line, #e3e6eb)); background: transparent; color: inherit; padding: 11px 12px; font: inherit; cursor: pointer; }
+.sug-make b { display: block; color: var(--copper, #b0622f); font-size: 13.5px; }
+.sug-make small { color: var(--ink-soft, #667); font-size: 12px; }
+.sug-make:hover, .sug-make:focus-visible { background: var(--hover, rgba(120, 130, 150, .12)); outline: none; }
+.linklike { font: inherit; font-weight: 700; color: var(--copper, #b0622f); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.code-new { margin-top: 7px; font-size: 12.5px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.code-new span { color: var(--ink-soft, #667); }
+.code-new button { font: inherit; border: 1px solid var(--ok, #2f7d4f); background: transparent; color: inherit; border-radius: 8px; padding: 5px 9px; cursor: pointer; }
+@keyframes justFilled { 0%, 60% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok, #2f7d4f) 40%, transparent); } 100% { box-shadow: none; } }
+.just-filled input { animation: justFilled 2.4s ease-out; border-color: var(--ok, #2f7d4f); }
+.badge.saving { display: inline-flex; align-items: center; gap: 5px; }
+@media (max-width: 760px) { #calgasFails { right: 12px; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); } }
+@media (prefers-reduced-motion: reduce) { .just-filled input { animation: none; } }
+
+/* CALGAS NAV (Dec 2026) — the app switcher and search, shared. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
+
+.cn-brand { cursor: pointer; border-radius: 12px; transition: background .15s; }
+.cn-brand:focus-visible { outline: 2px solid var(--copper, #b5652e); outline-offset: -2px; }
+.cn-caret { margin-left: auto; flex: none; display: inline-flex; color: #8b94a1; transition: transform .18s ease, color .15s; }
+.cn-brand[aria-expanded="true"] .cn-caret { transform: rotate(180deg); color: #fff; }
+@media (hover: hover) { .cn-brand:hover .cn-caret { color: #fff; } }
+.cn-apps { position: fixed; z-index: 95; width: 292px; overflow: auto; padding: 8px; border-radius: 16px; background: var(--panel, var(--surface, #fff)); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 24px 60px -18px rgba(8, 12, 20, .5); animation: cn-in .14s ease; }
+@keyframes cn-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
+.cn-apps-h { font-size: 12px; font-weight: 600; color: var(--ink-faint); padding: 7px 10px 6px; }
+.cn-app { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 11px; color: inherit; text-decoration: none; outline: none; }
+.cn-app-i { width: 34px; height: 34px; border-radius: 10px; flex: none; overflow: hidden; } .cn-app-i img { display: block; width: 34px; height: 34px; }
+.cn-app-t { flex: 1; min-width: 0; } .cn-app-t b { display: block; font-size: 13.5px; font-weight: 650; } .cn-app-t small { display: block; font-size: 11.5px; color: var(--ink-faint); }
+.cn-app:hover, .cn-app:focus-visible { background: var(--hover, var(--hover-surface, rgba(120, 130, 150, .12))); }
+.cn-app.is-here { cursor: default; } .cn-app.is-here svg { color: var(--ok, #2f7d4f); }
+
+.cn-search { display: inline-flex; align-items: center; gap: 9px; height: 40px; width: min(340px, 30vw); padding: 0 8px 0 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--panel, var(--surface, #fff)); color: var(--ink-faint); font: inherit; font-size: 13.5px; cursor: text; text-align: left; flex: 0 1 auto; transition: border-color .15s, box-shadow .15s; }
+.cn-search span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cn-search:focus-visible, .cn-search:hover { border-color: var(--copper, #b5652e); outline: none; }
+.cn-search:focus-visible { box-shadow: 0 0 0 3px var(--copper-soft, rgba(181, 101, 46, .18)); }
+.cn-search svg { flex: none; }
+.cn-search kbd, .cn-pal kbd { font: 600 11px/1 var(--font, var(--font-body, inherit)); padding: 5px 7px; border-radius: 6px; border: 1px solid var(--line); background: var(--hover, var(--hover-surface, rgba(120, 130, 150, .1))); color: var(--ink-soft); white-space: nowrap; }
+
+.cn-pal { position: fixed; inset: 0; z-index: 9500; background: rgba(12, 16, 22, .42); display: flex; justify-content: center; align-items: flex-start; padding: min(12vh, 110px) 16px 16px; animation: cn-fade .12s ease; }
+@keyframes cn-fade { from { opacity: 0; } to { opacity: 1; } }
+.cn-box { width: min(640px, 100%); max-height: min(70vh, 620px); display: flex; flex-direction: column; background: var(--panel, var(--surface, #fff)); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 40px 90px -24px rgba(6, 10, 18, .65); animation: cn-in .14s ease; }
+.cn-in { display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid var(--line); color: var(--ink-faint); }
+.cn-in input { flex: 1; min-width: 0; height: 58px; border: 0; background: transparent; font: inherit; font-size: 17px; color: var(--ink); outline: none; box-shadow: none; padding: 0; }
+.cn-list { overflow: auto; padding: 6px 8px 10px; }
+.cn-g { font-size: 12px; font-weight: 600; color: var(--ink-faint); padding: 11px 10px 5px; }
+.cn-it { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 10px; cursor: pointer; }
+.cn-it.on { background: var(--hover, var(--hover-surface, rgba(120, 130, 150, .14))); }
+.cn-ic { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex: none; color: var(--ink-soft); border: 1px solid var(--line); }
+.cn-it.on .cn-ic { color: #fff; background: var(--copper, #b5652e); border-color: transparent; }
+.cn-tx { flex: 1; min-width: 0; } .cn-tx b { display: block; font-size: 14px; font-weight: 620; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cn-tx small { display: block; font-size: 12px; color: var(--ink-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cn-it em { font-style: normal; font-size: 11.5px; color: var(--ink-faint); flex: none; }
+.cn-none { padding: 34px 20px 38px; text-align: center; } .cn-none b { display: block; } .cn-none span { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-faint); }
+.cn-foot { display: flex; gap: 18px; padding: 9px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-faint); } .cn-foot span { display: inline-flex; align-items: center; gap: 5px; }
+
+/* A quieter top bar: the size of the text and the theme are in your menu. */
+.has-cn .topbar .zoom-ctl, .has-cn .topbar #themeBtn, .has-cn .topbar #themeToggleBtn, .has-cn .topbar #adminRecalcBtn { display: none !important; }
+.me-zoom { display: flex; align-items: center; gap: 6px; padding: 6px 10px 6px 12px; font-size: 13.5px; } .me-zoom > span { flex: 1; }
+.me-zoom button { font: inherit; font-weight: 650; min-width: 34px; height: 32px; border-radius: 9px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; } .me-zoom button:hover { background: var(--hover, var(--hover-surface)); } .me-zoom .z { min-width: 54px; font-variant-numeric: tabular-nums; }
+.has-cn .topbar .crumb { text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 550; } .has-cn .topbar .crumb a { color: inherit; text-decoration: none; } .has-cn .topbar .crumb a:hover { color: var(--copper-ink, var(--copper)); text-decoration: underline; }
+.has-cn .topbar .crumb:empty { display: none; }
+/* Room for the word beside the dot: "Live", "Saving 1…", "Offline". */
+@media (min-width: 1181px) { .has-cn .topbar #syncText { display: inline; } }
+.has-cn .topbar .sync.busy #syncText, .has-cn .topbar .sync.off #syncText { display: inline; }
+
+@media (max-width: 1180px) { .cn-caret { display: none; } .cn-apps { left: 8px !important; } }
+@media (max-width: 780px) {
+  .cn-search { width: 40px; height: 40px; padding: 0; justify-content: center; border-color: transparent; background: none; cursor: pointer; color: var(--ink); } .cn-search span, .cn-search kbd { display: none; }
+  .has-cn .topbar { column-gap: 6px; } .cn-host { margin-left: auto; }
+  .has-cn .topbar .mobile-brand { flex: 1 1 0; } .has-cn .topbar .mobile-brand-name { font-size: 14px; white-space: normal; line-height: 1.15; } .has-cn .topbar .mobile-brand-sub { display: none; }
+  .btn.phone-only { display: inline-flex !important; }
+  .cn-pal { padding: 0; } .cn-box { max-height: 100dvh; height: 100dvh; border-radius: 0; border: 0; } .cn-foot { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .cn-apps, .cn-pal, .cn-box { animation: none; } }
+@media print { .cn-pal, .cn-apps { display: none; } }
   /* CALGAS-SHELL-CSS:END */
 
   /* CALGAS brand (10 Dec 2026): the app's own icon and name; the company's TM
@@ -2280,7 +2376,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
   .auth-brand-name { font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; line-height: 1.2; }
   .auth-brand .auth-brand-sub { margin-top: 3px; }
   .rail-brand img.app-icon { height: 40px; width: 40px; }
-  .rail-brand-name { font-size: 15.5px; font-weight: 800; color: #fff; }
+  .rail-brand-name { font-size: 15px; font-weight: 750; color: #fff; white-space: normal; line-height: 1.2; }
   .rail-brand-sub { color: var(--rail-soft); text-transform: none; letter-spacing: 0.01em; font-weight: 500; font-size: 11.5px; }
   .mobile-brand img.app-icon { height: 34px; width: 34px; }
   .mobile-brand-name { font-size: 14.5px; font-weight: 800; }
@@ -2464,7 +2560,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
 </div>
 <div id="appShell" class="hidden">
   <nav class="rail">
-    <div class="rail-brand"><img class="js-app-icon app-icon" alt=""><div><div class="rail-brand-name">Stock Management</div><div class="rail-brand-sub">RM, FG and trade stock</div></div></div>
+    <div class="rail-brand"><img class="js-app-icon app-icon" alt=""><div><div class="rail-brand-name">Stock Management</div><div class="rail-brand-sub">RM, FG and trade</div></div></div>
 
     <div class="rail-scroll">
     <div class="nav-indicator" id="navIndicator"></div>
@@ -2552,6 +2648,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
         <h2 id="topbarTitleText"></h2>
         <p id="topbarTitleSub"></p>
       </div>
+      <div class="cn-host" id="searchHost"></div>
       <div class="user-badge">
         <div class="sync-wrap"><button type="button" class="conn-badge conn-online" id="connBadge" aria-haspopup="dialog" aria-expanded="false"></button>
           <div class="notif-panel sync-panel hidden" id="syncPanel" role="dialog" aria-label="What is syncing"></div></div>
@@ -3402,7 +3499,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
 /* =========================================================================
    CONFIG & PWA SETUP
    ========================================================================= */
-const APP_VERSION = '3.44.1';
+const APP_VERSION = '3.45.0';
 const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbzs_aW0G-NvVvs-_Yk41d4esq1lkKVBTzQEQTrbbIKe7kQfoYdXD3cuhd6Wt2UQ6MU0/exec';
 const COMPANY_NAME = 'CALGAS CAPACITORS';
 const COMPANY_LOGO_ICON_URL = './logo/icon-192.png';
@@ -3906,6 +4003,247 @@ var CalgasFiles = (function () {
 /* CALGAS-APPS-JS:END */
 /* CALGAS-SHELL-JS:BEGIN */
 /* =========================================================================
+   CALGAS SYNC (22 Dec 2026) — shared by Stock Management, Orders & Dispatch
+   and Batch Card Tracker (source: apps-backend/shared/calgas-sync.js).
+
+   CalgasSync.create(…)   keeps the app's data in step with its server: it
+     asks "what changed?" every few seconds while someone is using the app and
+     is sent only the parts that differ. The parts are kept in IndexedDB, so
+     the app opens on them at once. A save in one app tells the other CALGAS
+     tabs on this device straight away (BroadcastChannel); other devices see
+     it at their next question.
+
+   CalgasSync.outbox(…)   saves in the background: the form closes at once,
+     what was entered shows as done, and the save goes out behind it, one
+     after another. Each waits in IndexedDB until the server has taken it, so
+     a lost connection or a closed tab loses nothing. If the server refuses
+     one, a card says why and offers to open it again.
+   ========================================================================= */
+const CalgasSync = (function () {
+  'use strict';
+  /* ---------- a small key-value store in IndexedDB ---------- */
+  let dbp = null;
+  const mem = new Map();                       // when IndexedDB isn't there (private windows)
+  function db() {
+    if (!dbp) dbp = new Promise((res) => {
+      try {
+        const rq = indexedDB.open('calgas-apps', 1);
+        rq.onupgradeneeded = () => rq.result.createObjectStore('kv');
+        rq.onsuccess = () => { rq.result.onversionchange = () => { rq.result.close(); dbp = null; }; res(rq.result); };
+        rq.onerror = () => res(null); rq.onblocked = () => res(null);
+      } catch (e) { res(null); }
+    });
+    return dbp;
+  }
+  async function tx(mode, fn) {
+    const d = await db(); if (!d) return undefined;
+    return new Promise((res) => {
+      let out;
+      try {
+        const t = d.transaction('kv', mode), rq = fn(t.objectStore('kv'));
+        if (rq) rq.onsuccess = () => { out = rq.result; };
+        t.oncomplete = () => res(out); t.onerror = t.onabort = () => res(undefined);
+      } catch (e) { res(undefined); }
+    });
+  }
+  async function get(k) { const v = await tx('readonly', s => s.get(k)); return v === undefined ? mem.get(k) : v; }
+  async function set(k, v) { mem.set(k, v); await tx('readwrite', s => { s.put(v, k); }); }
+  async function del(k) { mem.delete(k); await tx('readwrite', s => { s.delete(k); }); }
+  async function clear(prefix) {
+    const keys = await tx('readonly', s => s.getAllKeys()) || [];
+    for (const k of keys.concat(Array.from(mem.keys()))) if (String(k).indexOf(prefix) === 0) await del(k);
+  }
+
+  /* ---------- other CALGAS tabs on this device ---------- */
+  let bc = null; const hears = [];
+  try {
+    bc = new BroadcastChannel('calgas-sync');
+    bc.onmessage = (e) => { const m = e.data || {}; hears.forEach(f => { try { f(m); } catch (x) {} }); };
+  } catch (e) {}
+  function tell(msg) { try { if (bc) bc.postMessage(Object.assign({ at: Date.now() }, msg)); } catch (e) {} }
+  function hear(fn) { hears.push(fn); }
+
+  /* ---------- keeping in step ----------
+     o.app          'bct' | 'od' | 'stock'
+     o.key()        whose copy this is (the cache key), '' when signed out
+     o.ask(params)  getSync on the server: { have, fresh, nudge } → { hash, same, parts, version, serverTime }
+     o.took(names, reply)  the parts named have changed (names may be empty)
+     o.busy()       true while a save is on its way (its answer comes first)   */
+  const BUSY_EVERY = 8000, IDLE_EVERY = 30000, IDLE_AFTER = 180000;
+  function create(o) {
+    const st = { have: {}, parts: {}, at: 0, serverAt: 0, running: null, again: null, next: null, timer: null, on: false, wrote: 0, input: Date.now(), fails: 0, key: '' };
+    let saveTimer = null;
+    function persist() {
+      clearTimeout(saveTimer);
+      const key = st.key;
+      saveTimer = setTimeout(() => {
+        if (!key || key !== st.key) return;
+        const have = Object.assign({}, st.have), parts = Object.assign({}, st.parts);
+        (o.transient || []).forEach(k => { delete have[k]; delete parts[k]; });      // not for this device to keep
+        set('data:' + key, { at: st.at, have, parts });
+      }, 600);
+    }
+    // The copy kept on this device; true when there is one.
+    async function open() {
+      st.key = o.key(); st.have = {}; st.parts = {}; st.at = 0;
+      const kept = st.key && await get('data:' + st.key);
+      if (!kept || !kept.parts || !Object.keys(kept.parts).length) return false;
+      st.have = kept.have || {}; st.parts = kept.parts; st.at = kept.at || 0;
+      return true;
+    }
+    function take(r) {
+      if (!r || !r.hash) return [];
+      const names = Object.keys(r.parts || {});
+      Object.keys(st.parts).forEach(k => { if (!(k in r.hash)) { delete st.parts[k]; names.push(k); } });
+      Object.assign(st.parts, r.parts || {});
+      st.have = r.hash; st.at = Date.now(); st.fails = 0;
+      if (names.length) persist();
+      return names;
+    }
+    function sync(x) {
+      x = x || {};
+      if (st.running) {
+        if (!x.nudge && !x.fresh) return st.running;
+        // A question already on its way was asked before this one's reason: ask again after it.
+        st.again = Object.assign(st.again || {}, x);
+        if (!st.next) st.next = st.running.catch(() => {}).then(() => { const a = st.again; st.again = null; st.next = null; return sync(a); });
+        return st.next;
+      }
+      if (!st.key || st.key !== o.key()) return Promise.resolve([]);
+      clearTimeout(st.timer);
+      const key = st.key;
+      return (st.running = (async () => {
+        try {
+          let nudge = x.nudge ? 1 : undefined;
+          for (let go = 0; ; go++) {
+            const from = Date.now();
+            const r = await o.ask({ have: x.fresh ? {} : st.have, fresh: x.fresh ? 1 : undefined, nudge });
+            if (key !== o.key()) return [];
+            // Asked before a save finished: its answer may be from before the save.
+            if (st.wrote > from && go < 3) { nudge = 1; continue; }
+            const names = take(r);
+            o.took(names, r);
+            return names;
+          }
+        } catch (e) { st.fails++; if (!x.quiet) throw e; return []; }
+        finally { st.running = null; if (!st.next) plan(); }
+      })());
+    }
+    // What a save was answered with (its "sync"): taken at once.
+    function accept(r) { const names = take(r); if (names.length) o.took(names, r); return names; }
+    // A save has gone through: later answers count, and other tabs are told.
+    function wrote(topic) { st.wrote = Date.now(); tell({ app: o.app, user: st.key, topic: topic || '' }); }
+    function plan() {
+      clearTimeout(st.timer);
+      if (!st.on || document.visibilityState === 'hidden' || navigator.onLine === false) return;
+      const every = Date.now() - st.input > IDLE_AFTER ? IDLE_EVERY : BUSY_EVERY;
+      st.timer = setTimeout(() => { if (o.busy && o.busy()) plan(); else sync({ quiet: 1 }).catch(() => {}); }, Math.min(120000, every * Math.pow(2, Math.min(4, st.fails))));
+    }
+    function wake() { if (st.on && navigator.onLine !== false && document.visibilityState !== 'hidden' && Date.now() - st.at > 2500) sync({ quiet: 1, nudge: 1 }).catch(() => {}); }
+    function start() { st.on = true; plan(); }
+    function stop() { st.on = false; clearTimeout(st.timer); st.key = ''; }
+    const active = () => { const was = st.input; st.input = Date.now(); if (Date.now() - was > IDLE_AFTER && Date.now() - st.at > 10000) wake(); };
+    ['pointerdown', 'keydown'].forEach(t => window.addEventListener(t, active, { passive: true, capture: true }));
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { st.input = Date.now(); wake(); } else { clearTimeout(st.timer); } });
+    window.addEventListener('focus', wake); window.addEventListener('online', () => { st.fails = 0; wake(); });
+    hear((m) => { if (st.on && !m.quiet) setTimeout(() => sync({ quiet: 1, nudge: 1 }).catch(() => {}), 60); });
+    return { state: st, parts: () => st.parts, open, sync, accept, wrote, start, stop, persist };
+  }
+
+  /* ---------- saving in the background ----------
+     o.key()            whose saves these are
+     kinds[kind] = { label(item), run(item, file) → Promise, done(result, item), show(D, item), again(item) }
+       show puts what was entered into the copy on screen (never into the
+       server's own rows); again opens the form with it, after a refusal.
+     o.changed()        the list changed: draw the screen again                */
+  function outbox(o) {
+    const items = [], live = {};
+    let running = false, timer = null, wait = 0;
+    const keyNow = () => 'out:' + o.key();
+    function keep() { const k = o.key(); if (k) set('out:' + k, items.map(i => Object.assign({}, i, { state: i.state === 'run' ? 'wait' : i.state }))); }
+    // uploads: { name: Promise → file ID } already on their way (a photo sent
+    // as soon as it was taken). If one is lost, its picture goes with the save.
+    function add(kind, item, uploads) {
+      const it = Object.assign({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), at: Date.now(), state: 'wait' }, item, { kind });
+      items.push(it); if (uploads) live[it.id] = uploads;
+      keep(); o.changed(it); next(); return it;
+    }
+    const blob64 = (b) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(b); });
+    // The item's files as the server takes them: an ID when it is already up, else the picture itself.
+    async function filesFor(it) {
+      const ids = {}, files = {};
+      for (const n of Object.keys(it.files || {})) {
+        const up = live[it.id] && live[it.id][n];
+        if (up) { try { ids['file:' + n] = await up; continue; } catch (e) {} }
+        const f = it.files[n]; files[n] = Object.assign({ data: await blob64(f.blob), mime: f.blob.type }, f.meta);
+      }
+      return { ids, files };
+    }
+    async function next() {
+      if (running || !o.key()) return;
+      const it = items.find(i => i.state === 'wait'); if (!it) return;
+      running = true; it.state = 'run'; clearTimeout(timer); o.changed();
+      const key = o.key(), k = o.kinds[it.kind];
+      try {
+        const params = JSON.parse(JSON.stringify(it.params || {}));
+        const f = await filesFor(it);
+        const swap = (x) => { Object.keys(x || {}).forEach(n => { if (typeof x[n] === 'string' && f.ids[x[n]]) x[n] = f.ids[x[n]]; }); };
+        swap(params); swap(params.media);
+        if (Object.keys(f.files).length) params.files = f.files;
+        const r = await k.run(params, it);
+        drop(it); wait = 0;
+        if (key === o.key()) { k.done(r, it); o.changed(it, r); }
+      } catch (e) {
+        if (e && (e.network || e.code === 'SESSION')) {
+          it.state = 'wait'; it.tries = (it.tries || 0) + 1;
+          // Signed out: it waits for the same person's next sign-in.
+          if (e.code !== 'SESSION') { wait = Math.min(60000, (wait || 2500) * 2); timer = setTimeout(next, wait); }
+          o.changed(); running = false; return;
+        }
+        it.state = 'failed'; it.error = (e && e.message) || 'It couldn’t be saved.'; keep();
+        o.changed(it); cards();
+      }
+      running = false; next();
+    }
+    function drop(it) { const i = items.indexOf(it); if (i > -1) items.splice(i, 1); delete live[it.id]; keep(); cards(); }
+    async function open() {
+      items.length = 0;
+      const kept = o.key() && await get(keyNow());
+      (kept || []).forEach(i => { if (o.kinds[i.kind]) items.push(i); });
+      if (items.length) { o.changed(); cards(); next(); }
+      return items.length;
+    }
+    function close() { clearTimeout(timer); items.length = 0; cards(); }
+    // What is on its way, laid over a copy of the data.
+    function over(D) { items.forEach(i => { if (i.state !== 'failed') { try { o.kinds[i.kind].show(D, i); } catch (e) {} } }); return D; }
+    // A save the server refused stays in view until something is done about it.
+    function cards() {
+      let box = document.getElementById('calgasFails');
+      const bad = items.filter(i => i.state === 'failed');
+      if (!bad.length) { if (box) box.remove(); return; }
+      if (!box) { box = document.createElement('div'); box.id = 'calgasFails'; box.setAttribute('role', 'alert'); document.body.appendChild(box); }
+      box.innerHTML = '';
+      bad.forEach(it => {
+        const c = document.createElement('div'), k = o.kinds[it.kind]; c.className = 'cs-fail';
+        const b = document.createElement('b'), p = document.createElement('p'), acts = document.createElement('div'); acts.className = 'cs-fail-acts';
+        b.textContent = 'Not saved: ' + k.label(it); p.textContent = it.error;
+        const btn = (t, cls, fn) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = t; if (cls) x.className = cls; x.onclick = fn; acts.appendChild(x); };
+        btn('Dismiss', '', () => { drop(it); o.changed(); });
+        btn('Try again', k.again ? '' : 'is-main', () => { it.state = 'wait'; it.error = ''; cards(); keep(); o.changed(); next(); });
+        if (k.again) btn('Open it', 'is-main', () => { drop(it); o.changed(); k.again(it); });
+        c.append(b, p, acts); box.appendChild(c);
+      });
+    }
+    window.addEventListener('online', () => { wait = 0; next(); });
+    window.addEventListener('beforeunload', (e) => { if (items.some(i => i.state === 'run' || (i.state === 'wait' && live[i.id]))) { e.preventDefault(); e.returnValue = ''; } });
+    return { items, add, open, close, over, next, count: () => items.filter(i => i.state !== 'failed').length, pending: () => items.length };
+  }
+  // The device keeps the data for good where it may (no eviction when disk runs low).
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
+  return { create, outbox, get, set, del, clear, tell, hear };
+})();
+
+/* =========================================================================
    CALGAS SHELL — the parts every CALGAS app shares (source:
    apps-backend/shared/calgas-shell.js; Stock Management carries a copy
    between the CALGAS-SHELL markers, written by shared/sync_stock.py).
@@ -4050,6 +4388,7 @@ const CalgasShell = (function () {
           (photo ? '<button type="button" data-me="nophoto" title="Remove photo" aria-label="Remove photo">' + SVG(I.trash, 15) + '</button>' : '') + '</div>' : '') +
         '</div></div>' +
       (P.items || []).map((it, i) => (it.when && !it.when()) ? '' : '<button type="button" class="me-item" data-me-i="' + i + '">' + SVG(I[it.icon] || I.info) + esc(it.label) + '</button>').join('') +
+      (P.zoom ? '<div class="me-zoom"><span>Text size</span><button type="button" data-me="zoom" data-z="-1" aria-label="Smaller">−</button><button type="button" class="z" data-me="zoom" data-z="0" title="Back to 100%">' + esc(P.zoom.label()) + '</button><button type="button" data-me="zoom" data-z="1" aria-label="Larger">+</button></div>' : '') +
       (P.theme ? '<button type="button" class="me-item" data-me="theme">' + SVG(dark ? I.sun : I.moon) + (dark ? 'Light theme' : 'Dark theme') + '</button>' : '') +
       (P.about ? (typeof P.about === 'function' ? '<button type="button" class="me-item" data-me="about">' + SVG(I.info) + 'About this app</button>'
         : '<a class="me-item" data-me="about" href="' + esc(P.about) + '">' + SVG(I.info) + 'About this app</a>') : '') +
@@ -4143,6 +4482,7 @@ const CalgasShell = (function () {
         const k = b.dataset.me;
         if (k === 'photo') { pickPhoto(); return; }
         if (k === 'nophoto') { removePhoto(); return; }
+        if (k === 'zoom') { P.zoom.step(Number(b.dataset.z)); renderPop(); placePop(); return; }
         if (k === 'theme') { const d = document.documentElement.getAttribute('data-theme') === 'dark'; P.theme(d ? 'light' : 'dark'); renderPop(); return; }
         openPop(false);
         if (k === 'out') P.signOut();
@@ -4200,10 +4540,11 @@ const CalgasShell = (function () {
     const ok = await confirmBox('Clear app data on this device?', 'This signs you out of <b>' + esc(C.name || 'this app') + '</b> here, clears what it keeps on this device (saved lists, settings, the offline copy) and loads it fresh. Your data on the server isn’t touched, and the other CALGAS apps stay as they are.', 'Clear and reload');
     if (!ok) return;
     const pre = C.storeKeys || [C.key];
-    try { Object.keys(localStorage).forEach((k) => { if (pre.some((p) => k.indexOf(p) === 0)) localStorage.removeItem(k); }); } catch (e) {}
-    try { Object.keys(sessionStorage).forEach((k) => { if (pre.some((p) => k.indexOf(p) === 0)) sessionStorage.removeItem(k); }); } catch (e) {}
+    const wipe = () => [() => localStorage, () => sessionStorage].forEach((st) => { try { const o = st(); Object.keys(o).forEach((k) => { if (pre.some((p) => k.indexOf(p) === 0)) o.removeItem(k); }); } catch (e) {} });
+    wipe();
     try { if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.filter((k) => (C.caches || []).some((p) => k.indexOf(p) === 0)).map((k) => caches.delete(k))); } } catch (e) {}
     try { (C.idb || []).forEach((n) => indexedDB.deleteDatabase(n)); } catch (e) {}
+    try { for (const p of (C.syncKeys || [])) { await CalgasSync.clear('data:' + p); await CalgasSync.clear('out:' + p); } } catch (e) {}
     try {
       if (navigator.serviceWorker) {
         const scope = new URL('./', location.href).href;
@@ -4211,6 +4552,7 @@ const CalgasShell = (function () {
         await Promise.all(regs.filter((r) => r.scope === scope).map((r) => r.unregister()));
       }
     } catch (e) {}
+    wipe();   // an answer that came in meanwhile may have kept a list again
     location.replace(location.pathname + '?fresh=' + Date.now());
   }
   function bindAbout(root) {
@@ -4241,13 +4583,217 @@ const CalgasShell = (function () {
   return { init: init, foldNav: foldNav, profile: profile, paintProfile: paint, aboutHtml: aboutHtml, bindAbout: bindAbout, clearData: clearData, setMini: setMini, closeMenu: () => openPop(false) };
 })();
 
+/* =========================================================================
+   CALGAS NAV (22 Dec 2026) — getting around, the same in Stock Management,
+   Orders & Dispatch and Batch Card Tracker (source:
+   apps-backend/shared/calgas-nav.js).
+
+   - The app's name at the top left opens the list of CALGAS apps.
+   - Search (Ctrl K, or /): pages, things to do, and every batch, order, item,
+     indent, dispatch and customer — of all three apps, from the copies kept
+     on this device, so it answers as you type.
+   ========================================================================= */
+const CalgasNav = (function () {
+  'use strict';
+  const SITE = { stock: 'https://calgas.github.io/Stock-Management/', od: 'https://calgas.github.io/Orders-Dispatch/', bct: 'https://calgas.github.io/Batch-Card-Tracker/' };
+  const NAMES = { stock: 'Stock Management', od: 'Orders & Dispatch', bct: 'Batch Card Tracker' };
+  let C = null, pal = null, list = [], idx = 0, others = {}, lastFocus = null;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const svg = (d, w) => '<svg viewBox="0 0 24 24" width="' + (w || 18) + '" height="' + (w || 18) + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const I = {
+    find: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>', page: '<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/>', go: '<path d="M5 12h13"/><path d="m13 6 6 6-6 6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>', batch: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>', order: '<path d="M4 5h2l2 11h10l2-8H7"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="16.5" cy="20" r="1.2"/>',
+    truck: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>', box: '<path d="M12 3 20 7v10l-8 4-8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/>',
+    people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.2a3 3 0 0 1 0 5.6M18 14.8c1.9.7 3 2.4 3 5.2"/>', slip: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    trace: '<path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3M8 8v8M12 8v8M16 8v8"/>', clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>', caret: '<path d="m7 10 5 5 5-5"/>', tick: '<path d="m5 12 5 5L20 7"/>'
+  };
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform || '');
+  const KEY = mac ? '⌘ K' : 'Ctrl K';
+
+  /* ---------- the apps, from the app's own name ---------- */
+  function switcher() {
+    const brand = document.querySelector(C.brand); if (!brand || brand._cn) return; brand._cn = 1;
+    brand.classList.add('cn-brand'); brand.setAttribute('role', 'button'); brand.tabIndex = 0; brand.setAttribute('aria-haspopup', 'menu'); brand.setAttribute('aria-expanded', 'false'); brand.title = 'Switch app';
+    const car = document.createElement('span'); car.className = 'cn-caret'; car.innerHTML = svg(I.caret, 16); brand.appendChild(car);
+    let pop = null;
+    const close = () => { if (pop) { pop.remove(); pop = null; brand.setAttribute('aria-expanded', 'false'); } };
+    const open = () => {
+      if (pop) { close(); return; }
+      pop = document.createElement('div'); pop.className = 'cn-apps'; pop.setAttribute('role', 'menu');
+      pop.innerHTML = '<div class="cn-apps-h">CALGAS apps</div>' + CalgasApps.list().map((a) => {
+        const here = a.id === C.appId;
+        return '<a role="menuitem" class="cn-app' + (here ? ' is-here' : '') + '" href="' + (here ? '#' : esc(a.url)) + '"' + (/github\.io/.test(a.url) ? '' : ' target="_blank" rel="noopener"') + '><span class="cn-app-i" style="background:' + esc(a.color) + '">' +
+          (a.img ? '<img src="' + esc(a.img) + '" alt="" width="34" height="34" onerror="this.remove()">' : '') + '</span><span class="cn-app-t"><b>' + esc(a.name) + '</b><small>' + esc(here ? 'You are here' : a.category || '') + '</small></span>' + (here ? svg(I.tick, 16) : '') + '</a>';
+      }).join('');
+      document.body.appendChild(pop);
+      const r = brand.getBoundingClientRect(); pop.style.left = Math.max(8, r.left + 8) + 'px'; pop.style.top = Math.round(r.bottom + 6) + 'px';
+      pop.style.maxHeight = (window.innerHeight - r.bottom - 20) + 'px';
+      brand.setAttribute('aria-expanded', 'true');
+      pop.addEventListener('click', (e) => { const a = e.target.closest('.cn-app'); if (a && a.classList.contains('is-here')) e.preventDefault(); if (a) close(); });
+    };
+    brand.addEventListener('click', (e) => { e.stopPropagation(); open(); });
+    brand.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); if (pop) { const f = pop.querySelector('.cn-app:not(.is-here)'); if (f) f.focus(); } } });
+    document.addEventListener('click', (e) => { if (pop && !pop.contains(e.target)) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (!pop) return;
+      if (e.key === 'Escape') { close(); brand.focus(); }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const all = Array.from(pop.querySelectorAll('.cn-app')), i = all.indexOf(document.activeElement); all[(i + (e.key === 'ArrowDown' ? 1 : all.length - 1) + all.length) % all.length].focus(); }
+    });
+  }
+
+  /* ---------- what can be found ---------- */
+  const norm = (s) => String(s == null ? '' : s).toUpperCase().replace(/[×*]/g, 'X').replace(/[^A-Z0-9.]+/g, '');
+  const rec = (app, icon, title, sub, tag, hash, more) => ({ app, icon, title: String(title || ''), sub: String(sub || ''), tag, hash, more: more || '' });
+  // One app's records from its parts (the same shape on the device and in the app itself).
+  function products(P) {
+    const by = {}, open = {}, names = {};
+    (P.fg || []).forEach((f) => { names[f.code] = f.name; });
+    (P.orders || []).forEach((o) => { open[o.Order_No] = !/^(Completed|Cancelled|Closed)$/.test(o.Status); });
+    (P.lines || []).forEach((l) => { if (!l.FG_Code || l.Status === 'Cancelled') return; const p = by[l.FG_Code] || (by[l.FG_Code] = { code: l.FG_Code, name: l.Product_Name || names[l.FG_Code] || '', o: {} }); p.o[l.Order_No] = 1; });
+    return Object.keys(by).map((c) => { const n = Object.keys(by[c].o), k = n.filter((x) => open[x]).length; return rec('od', 'box', c, [by[c].name, n.length + (n.length === 1 ? ' order' : ' orders') + (k ? ', ' + k + ' open' : '')].filter(Boolean).join(' · '), 'Product', '#/orders?product=' + encodeURIComponent(c)); });
+  }
+  const READ = {
+    bct: (P) => (P.batches || []).filter((b) => b.Status !== 'Void').map((b) => rec('bct', 'batch', b.Batch_No, [b.Product_Name || b.Part_Code, b.Customer_Name, b.Status === 'Done' ? 'completed' : ''].filter(Boolean).join(' · '), 'Batch', '#/batch/' + encodeURIComponent(b.Batch_No), b.Part_Code)).reverse(),
+    od: (P) => (P.orders || []).map((o) => rec('od', 'order', o.Order_No, [o.Customer_Name, o.Customer_PO && 'PO ' + o.Customer_PO, o.Status !== 'Open' && String(o.Status).toLowerCase()].filter(Boolean).join(' · '), 'Order', '#/order/' + encodeURIComponent(o.Order_No))).reverse()
+      .concat((P.dispatches || []).map((d) => rec('od', 'truck', d.Dispatch_No, [d.Customer_Name, d.Invoice_No, d.Vehicle_No, d.LR_No].filter(Boolean).join(' · '), 'Dispatch', '#/dispatch/' + encodeURIComponent(d.Dispatch_No))).reverse(),
+        (P.customers || []).map((c) => rec('od', 'people', c.Name, [c.Bill_City, c.GSTIN].filter(Boolean).join(' · '), 'Customer', '#/customers'))
+        // A product: every order that has it.
+        , products(P)),
+    stock: (P) => [['fgMaster', 'FG', 'fg'], ['rmMaster', 'RM', 'rm'], ['tradeMaster', 'Trade', 'trade']].reduce((a, k) => a.concat((P[k[0]] || []).filter((r) => !/^(false|no|0)$/i.test(String(r.Active))).map((r) => {
+      const code = r[k[1] + '_Code'] || r.Trade_Code || r.Code; return code ? rec('stock', 'box', code, r[k[1] + '_Name'] || r.Trade_Name || '', k[1] + ' item', '#item=' + k[2] + ':' + encodeURIComponent(code)) : null; }).filter(Boolean)), [])
+      .concat(((P.indents && P.indents.indents) || []).map((i) => rec('stock', 'slip', i.Indent_No, [i.Department, i.Batch_No, i.Status].filter(Boolean).join(' · '), 'Indent', '#notif=' + encodeURIComponent('indent:' + i.Indent_No))).reverse())
+  };
+  function prep(l) { l.forEach((x) => { if (x.k === undefined) { x.t = norm(x.title); x.k = x.t + ' ' + norm(x.sub) + ' ' + norm(x.more); } }); return l; }
+  async function readOthers() {
+    const u = String(C.user() || '').toLowerCase(); if (!u) return;
+    for (const app of Object.keys(READ)) {
+      if (app === C.app) continue;
+      try { const kept = await CalgasSync.get('data:' + app + ':' + u); if (kept && kept.parts) others[app] = prep(READ[app](kept.parts)); } catch (e) {}
+    }
+    if (pal) draw();
+  }
+  function found(l, q, words, n) {
+    const out = [];
+    for (const x of l) {
+      let s = 0;
+      if (x.t === q) s = 100; else if (x.t.indexOf(q) === 0) s = 80; else if (x.t.indexOf(q) > -1) s = 60; else if (words.every((w) => x.k.indexOf(w) > -1)) s = 40; else continue;
+      out.push([s, x]);
+    }
+    return out.sort((a, b) => b[0] - a[0]).slice(0, n).map((y) => y[1]);
+  }
+  const RECENT = () => 'calgas_recent:' + String(C.user() || '').toLowerCase();
+  const recent = () => { try { return JSON.parse(localStorage.getItem(RECENT()) || '[]'); } catch (e) { return []; } };
+  function remember(x) { if (!x.hash) return; try { localStorage.setItem(RECENT(), JSON.stringify([{ app: x.app, icon: x.icon, title: x.title, sub: x.sub, tag: x.tag, hash: x.hash }].concat(recent().filter((r) => !(r.app === x.app && r.hash === x.hash))).slice(0, 7))); } catch (e) {} }
+
+  /* ---------- the search box ---------- */
+  function groups(raw) {
+    const q = norm(raw), words = String(raw).split(/\s+/).map(norm).filter(Boolean);
+    const pages = C.pages().map((p) => Object.assign({ icon: 'page', kind: 'page' }, p)), acts = C.actions().map((a) => Object.assign({ icon: 'plus', kind: 'act' }, a));
+    if (!q) return [['Recent', recent().map((r) => Object.assign({}, r, { icon: r.icon || 'clock' }))], ['Do', acts], ['Go to', pages]].filter((g) => g[1].length);
+    const own = found(prep(READ[C.app](C.parts() || {})), q, words, 7), out = [];
+    prep(pages); prep(acts);
+    const a = found(acts, q, words, 4), p = found(pages, q, words, 5);
+    const own1 = C.app === 'od' && ((C.parts() || {}).batches || []).some((b) => norm(b.Batch_No) === q);
+    const serial = own1 || (/^[A-Z]{1,4}\d{3,}$/.test(q) && !/^CM/.test(q)) ? [rec('od', 'trace', 'Trace ' + q, own1 ? 'Its order, stores receipt and dispatch' : 'Which batch, order and dispatch this serial number is in', 'Trace', '#/trace?' + encodeURIComponent(q))] : [];
+    if (own.length) out.push([NAMES[C.app], own]);
+    Object.keys(READ).forEach((k) => { if (k !== C.app && others[k]) { const r = found(others[k], q, words, 5); if (r.length) out.push([NAMES[k], r]); } });
+    if (a.length) out.push(['Do', a]); if (p.length) out.push(['Go to', p]); if (serial.length) out.push([own1 ? 'Trace' : 'Serial number', serial]);
+    // A page or action named outright comes first.
+    const top = (a.concat(p)).some((x) => x.t.indexOf(q) === 0) && !own.some((x) => x.t.indexOf(q) === 0);
+    return top ? out.filter((g) => g[0] === 'Do' || g[0] === 'Go to').concat(out.filter((g) => g[0] !== 'Do' && g[0] !== 'Go to')) : out;
+  }
+  function draw() {
+    const box = pal.querySelector('.cn-list'), raw = pal.querySelector('input').value, gs = groups(raw);
+    list = []; gs.forEach((g) => g[1].forEach((x) => list.push(x))); idx = Math.min(idx, Math.max(0, list.length - 1));
+    let n = -1;
+    box.innerHTML = list.length ? gs.map((g) => '<div class="cn-g">' + esc(g[0]) + '</div>' + g[1].map((x) => { n++; return '<div class="cn-it' + (n === idx ? ' on' : '') + '" role="option" id="cnIt' + n + '" data-i="' + n + '" aria-selected="' + (n === idx) + '"><span class="cn-ic">' + svg(I[x.icon] || I.page) + '</span><span class="cn-tx"><b>' + esc(x.title) + '</b>' + (x.sub ? '<small>' + esc(x.sub) + '</small>' : '') + '</span>' +
+      (x.tag ? '<em>' + esc(x.tag) + '</em>' : '') + '</div>'; }).join('')).join('')
+      : '<div class="cn-none"><b>Nothing matches “' + esc(raw.trim()) + '”</b><span>Try a batch or order number, a part code, or a customer’s name.</span></div>';
+    pal.querySelector('input').setAttribute('aria-activedescendant', list.length ? 'cnIt' + idx : '');
+  }
+  function move(d) { if (!list.length) return; idx = (idx + d + list.length) % list.length; pal.querySelectorAll('.cn-it').forEach((el, i) => { el.classList.toggle('on', i === idx); el.setAttribute('aria-selected', i === idx); if (i === idx) el.scrollIntoView({ block: 'nearest' }); }); pal.querySelector('input').setAttribute('aria-activedescendant', 'cnIt' + idx); }
+  function pick(i, newTab) {
+    const x = list[i]; if (!x) return;
+    close(true); if (x.kind !== 'act') remember(Object.assign({ app: C.app }, x));
+    if (x.run) { x.run(); return; }
+    const app = x.app || C.app, url = SITE[app] + x.hash;
+    if (newTab) { window.open(url, '_blank', 'noopener'); return; }
+    if (app !== C.app) { location.href = url; return; }
+    C.go(x.hash);
+  }
+  function open(start) {
+    if (pal) return; if (C.blocked && C.blocked()) return;
+    lastFocus = document.activeElement; idx = 0;
+    pal = document.createElement('div'); pal.className = 'cn-pal'; pal.setAttribute('role', 'dialog'); pal.setAttribute('aria-modal', 'true'); pal.setAttribute('aria-label', 'Search');
+    pal.innerHTML = '<div class="cn-box"><div class="cn-in">' + svg(I.find, 20) + '<input type="text" id="cnInput" role="combobox" aria-expanded="true" aria-controls="cnList" autocomplete="off" spellcheck="false" placeholder="' + esc(C.placeholder) + '" aria-label="Search"><kbd>Esc</kbd></div><div class="cn-list" id="cnList" role="listbox"></div>' +
+      '<div class="cn-foot"><span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>' + (mac ? '⌘' : 'Ctrl') + '</kbd><kbd>Enter</kbd> new tab</span></div></div>';
+    document.body.appendChild(pal);
+    const inp = pal.querySelector('input'); inp.value = start || '';
+    inp.addEventListener('input', () => { idx = 0; draw(); });
+    pal.addEventListener('mousedown', (e) => { if (e.target === pal) close(); });
+    pal.addEventListener('mousemove', (e) => { const it = e.target.closest('.cn-it'); if (it && Number(it.dataset.i) !== idx) { idx = Number(it.dataset.i); pal.querySelectorAll('.cn-it').forEach((el, i) => el.classList.toggle('on', i === idx)); } });
+    pal.addEventListener('click', (e) => { const it = e.target.closest('.cn-it'); if (it) pick(Number(it.dataset.i), e.ctrlKey || e.metaKey); });
+    pal.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'Escape') { e.preventDefault(); close(); } else if (e.key === 'ArrowDown') { e.preventDefault(); move(1); } else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+      else if (e.key === 'Enter') { e.preventDefault(); pick(idx, e.ctrlKey || e.metaKey); } else if (e.key === 'Tab') e.preventDefault();
+    });
+    draw(); inp.focus(); readOthers();
+  }
+  function close(quiet) { if (!pal) return; pal.remove(); pal = null; if (!quiet && lastFocus && lastFocus.isConnected) try { lastFocus.focus(); } catch (e) {} }
+  function button() {
+    const host = document.querySelector(C.searchHost); if (!host || document.getElementById('cnSearch')) return;
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'cnSearch'; b.className = 'cn-search'; b.setAttribute('aria-label', 'Search or jump to'); b.setAttribute('aria-keyshortcuts', 'Control+K');
+    b.innerHTML = svg(I.find) + '<span>' + esc(C.placeholder) + '</span><kbd>' + KEY + '</kbd>';
+    b.addEventListener('click', () => open());
+    if (C.before) host.insertBefore(b, host.querySelector(C.before)); else host.prepend(b);
+  }
+  // app, appId (in the CALGAS Apps list), brand, searchHost, before, placeholder,
+  // user(), parts(), pages(), actions(), go(hash), blocked()
+  function init(cfg) {
+    C = Object.assign({ pages: () => [], actions: () => [], parts: () => ({}), placeholder: 'Search or jump to' }, cfg);
+    document.body.classList.add('has-cn');
+    switcher(); button();
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === 'k') { e.preventDefault(); if (pal) close(); else open(); return; }
+      if (e.key === '/' && !pal && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '') && !(document.activeElement || {}).isContentEditable) { e.preventDefault(); open(); }
+    });
+  }
+  return { init, open, close: () => close() };
+})();
+
 // Stock Management's settings for the shared shell. Stock keeps its own
 // sidebar and Collapse, so only the profile button and About tools are used.
 CalgasShell.init({
   key: 'stock_', name: 'Stock Management', toast: function (m, bad) { toast(m, bad ? 'error' : undefined); },
-  storeKeys: ['stock_'], caches: ['calgas-shell-', 'stock-files', 'calgas-stock-push'], idb: ['stock-ledgers', 'stock-item-photos'],
-  pending: function () { try { return JSON.parse(localStorage.getItem('stock_pending_txn') || 'null') ? 1 : 0; } catch (e) { return 0; } },
+  storeKeys: ['stock_'], caches: ['calgas-shell-', 'stock-files', 'calgas-stock-push'], idb: ['stock-ledgers'],
+  syncKeys: ['stock:'],
+  pending: function () { try { return (JSON.parse(localStorage.getItem('stock_pending_txn') || 'null') ? 1 : 0) + indentOut.pending(); } catch (e) { return 0; } },
   foldNav: false, collapse: false
+});
+// The app switcher and search (shared/calgas-nav.js), once the page is there.
+document.addEventListener('DOMContentLoaded', function () {
+  CalgasNav.init({ app: 'stock', appId: 'stock', brand: '.rail-brand', searchHost: '#searchHost', placeholder: 'Search or jump to',
+    user: function () { return state.session && state.session.username; }, parts: function () { return state.booted ? { fgMaster: state.fgMaster, rmMaster: state.rmMaster, tradeMaster: state.tradeMaster, indents: indentView.data } : {}; },
+    go: function (h) { if (/^#item=/.test(h)) { const p = decodeURIComponent(h.slice(6)).match(/^(rm|fg|trade):(.+)$/); openItemCard(p[1], p[2]); } else openNotifLink(decodeURIComponent(h.replace(/^#notif=/, ''))); },
+    blocked: function () { return !state.booted || !!document.querySelector('.modal-backdrop:not(.hidden)'); },
+    // Whatever this person's menu shows, by its own names.
+    pages: function () {
+      const seen = {}, out = [];
+      document.querySelectorAll('.rail .nav-link[data-page]').forEach(function (a) {
+        if (a.classList.contains('hidden') || a.classList.contains('nav-phone-only')) return;
+        const g = a.closest('.nav-group'), key = a.dataset.page + '|' + (a.dataset.kind || '') + '|' + (a.dataset.fb || ''); if (seen[key]) return; seen[key] = 1;
+        const full = a.querySelector('.lbl-full') || a.querySelector('.label'), group = g ? { stock: 'stock', ledger: 'ledger' }[g.dataset.group] || '' : '';
+        out.push({ title: full.textContent.trim() + (group && a.dataset.page !== 'indents' ? ' ' + group : ''), run: function () { navigateTo(a.dataset.page, a.dataset.kind || a.dataset.fb); } });
+      });
+      return out;
+    },
+    actions: function () {
+      return [(can('stock.indent.raise') || can('stock.indent.any')) && { title: 'New indent', sub: 'Ask Stores for material', run: function () { navigateTo('indents'); openIndentForm(); } },
+        can('stock.partcodes.fg') && { title: 'New FG code', run: function () { pcView.kind = 'fg'; pcView.fgTab = 'new'; navigateTo('partcodes'); } },
+        can('stock.partcodes') && { title: 'New RM code', run: function () { pcView.kind = 'rm'; pcView.tab = 'new'; navigateTo('partcodes'); } },
+        { title: 'Scan a label', icon: 'trace', run: function () { document.getElementById('scanBtn').click(); } }, { title: 'Refresh', icon: 'clock', run: function () { refreshAllData().then(function () { toast('Up to date.'); }).catch(function (e) { toast(e.message, true); }); } }].filter(Boolean);
+    } });
 });
 /* CALGAS-SHELL-JS:END */
 
@@ -4410,11 +4956,19 @@ async function api(action, params) {
   if (_inflight.has(cacheKey)) return _inflight.get(cacheKey);
   setConnSyncing(true);
   const job = syncStart(action, params);
-  const promise = _apiRequest(action, params).then(function (d) { syncEnd(job, true); return d; }, function (e) { syncEnd(job, false, e && e.message); throw e; })
+  const promise = _apiRequest(action, params).then(function (d) {
+    syncEnd(job, true);
+    // Something was saved: what was asked for before it is out of date, the
+    // other CALGAS tabs on this device look at once, and so does this page.
+    if (!STOCK_LOOKS.test(action)) { stockLive.wrote(); setTimeout(function () { stockLive.sync({ quiet: 1, nudge: 1 }).catch(function () {}); }, 30); }
+    return d; }, function (e) { syncEnd(job, false, e && e.message); throw e; })
     .finally(function () { _inflight.delete(cacheKey); setConnSyncing(false); });
   _inflight.set(cacheKey, promise);
   return promise;
 }
+
+// Look-ups, and saves that change nothing the pages show (3.45.0).
+const STOCK_LOOKS = /^(get[A-Z]|check|version$|whoAmI$|login$|logout$|pushPeek$|export|sendPendingPush$|markNotificationsRead$|dismissNotifications$|savePushSubscription$|removePushSubscription$|sendFeedback$|setMyPhoto$|requestPasswordReset$|resetPasswordWithOtp$|changePassword$|sendTestStockMail$|sendReorderList$|backupNow$)/;
 
 // Actions that change server state. Only these need idempotency protection;
 // everything else is a read and is free to retry on a transport failure.
@@ -4731,7 +5285,10 @@ function wipeDeviceCopies() {
 // account after its password, and a different person signing in wipes them
 // first (3.33).
 function clearSession(opts) {
-  state.session = null; localStorage.removeItem('stock_session');
+  const mine = stockLive.state.key;
+  state.session = null; localStorage.removeItem('stock_session'); state.booted = false;
+  stockLive.stop(); indentOut.close();
+  if (mine && !(opts && opts.keepDeviceCopy)) CalgasSync.del('data:' + mine);
   try { stopNotifications(); indentView.data = null; indentView.loadedAt = 0; } catch (e) {}
   if (!(opts && opts.keepDeviceCopy)) wipeDeviceCopies();
   ledgerComplete.rm = ledgerComplete.fg = ledgerComplete.trade = null;
@@ -4889,9 +5446,9 @@ function updateConnBadge() {
   if (!navigator.onLine) {
     el.className = 'conn-badge conn-offline';
     el.innerHTML = '<span class="conn-dot"></span>Offline';
-  } else if (_inFlightCount > 0) {
+  } else if (_inFlightCount > 0 || indentOut.count()) {
     el.className = 'conn-badge conn-syncing';
-    el.innerHTML = '<span class="conn-dot"></span>Syncing…';
+    el.innerHTML = '<span class="conn-dot"></span>' + (indentOut.count() ? 'Saving…' : 'Syncing…');
   } else {
     el.className = 'conn-badge conn-online';
   }
@@ -5212,7 +5769,7 @@ function hideInitialLoader(finalMessage) {
     setLoaderProgress(100, finalMessage || 'Ready');
     el.classList.add('loader-exit');
     el.setAttribute('aria-busy', 'false');
-    setTimeout(function () { el.classList.add('hidden'); resolve(); }, REDUCE_MOTION ? 0 : 520);
+    setTimeout(function () { el.classList.add('hidden'); resolve(); }, REDUCE_MOTION ? 0 : 260);
   });
 }
 function showAppProgress(pct) {
@@ -5275,11 +5832,10 @@ async function init() {
     // The figures this device saw last, shown at once and brought up to date
     // behind them (3.27). One request at start-up instead of two: the
     // bootstrap now says who is signed in, so whoAmI isn't asked first.
-    const cached = readBootCache();
-    if (cached) {
+    if (await stockLive.open()) {
       try {
-        state.permissions = cached.data.permissions || {};
-        applyBootstrap(cached.data, cached.at);
+        state.permissions = (stockLive.parts().base || {}).permissions || {};
+        applyBootstrap(stockParts(), stockLive.state.at);
         await boot({ cached: true });
         return;
       } catch (err) { /* fall through to a normal start */ }
@@ -5330,9 +5886,14 @@ async function init() {
 }
 
 // Indents and notifications, once the app is open (from the saved copy or not).
-function afterSignIn() {
-  loadIndents(true);
+async function afterSignIn() {
+  state.booted = true;
+  try { localStorage.removeItem('stock_boot_cache'); } catch (e) {}   // the copy kept before 3.45.0
+  await indentOut.open();
+  takeBell(); takeIndents();
+  stockLive.start();
   startNotifications();
+  handleNewCodeLink();
   handleIndentLink();
   handleAccessLink();
   handleNotifLink();
@@ -5360,24 +5921,11 @@ async function boot(opts) {
     afterSignIn();
     setLoaderProgress(100, 'Ready');
     await hideInitialLoader();
-    // Brought up to date behind the figures already showing, the way the
-    // Batch Card Tracker does it: the refresh button turns while it runs,
-    // and only what changed is drawn again.
+    // Brought up to date behind the figures already showing: the refresh
+    // button turns while it runs, and only what changed is drawn again.
     const spin = document.getElementById('dbRefreshBtn');
     if (spin) spin.classList.add('is-busy');
-    refreshAllData().then(function () {
-      const ch = lastBootstrapChanges || {};
-      const kinds = kindsChanged(ch);
-      if (kinds.length || ch.dropdowns) populateCategoryFilters();
-      syncAccessUi();
-      resolvePendingTxn();
-      const shown = document.querySelector('.page:not(.hidden)');
-      const id = shown ? shown.id.replace(/^page-/, '') : 'home';
-      if (id === 'home' && kinds.length) renderHome();
-      if (STOCK_KINDS.indexOf(id) > -1 && kinds.indexOf(id) > -1) renderStockPage(id);
-      if (['count', 'reorder', 'costs', 'minimums', 'labels'].indexOf(id) > -1 && kinds.length) navigateTo(id);
-      STOCK_KINDS.forEach(updateFreshnessLabel);
-    }).catch(function (err) {
+    refreshAllData().then(function () { resolvePendingTxn(); }).catch(function (err) {
       if (!err.sessionRejected) toast('Showing the figures saved on this device — couldn’t refresh: ' + err.message, true);
     }).finally(function () { if (spin) spin.classList.remove('is-busy'); });
     return;
@@ -5421,8 +5969,9 @@ function syncAccessUi() {
     photo: { load: function () { return api('getMyPhoto'); }, save: function (p) { return api('setMyPhoto', { photo: p }); } }, photoKey: 'stock_photo:',
     items: [
       { label: 'Change password', icon: 'key', run: openPasswordModal },
-      { label: 'Recalculate stock', icon: 'fresh', run: handleRecalc, when: function () { return can('stock.recalculate') && isMobileNav(); } }
+      { label: 'Recalculate stock', icon: 'fresh', run: handleRecalc, when: function () { return can('stock.recalculate'); } }
     ],
+    zoom: { label: function () { return document.getElementById('zoomResetBtn').textContent.trim(); }, step: function (d) { document.getElementById(d < 0 ? 'zoomOutBtn' : d > 0 ? 'zoomInBtn' : 'zoomResetBtn').click(); } },
     theme: function (t) { toggleTheme(t === 'dark'); }, about: function () { navigateTo('about'); }, signOut: handleLogout });
   // Gated on the resolved permission, not the role name — that's what the
   // backend checks, and a button that only fails on click is worse than no
@@ -5457,17 +6006,48 @@ function syncItemButtons() {
   });
 }
 
+// Kept in step with the server by shared/calgas-sync.js (3.45.0): the parts
+// that changed arrive every few seconds, and they are kept on this device, so
+// the app opens on them at once. Accounts (Admins') are not kept.
 let lastBootstrapChanges = {};
+const stockLive = CalgasSync.create({
+  app: 'stock', transient: ['users', 'partCodesWaiting'],
+  key: function () { return state.session ? 'stock:' + String(state.session.username).toLowerCase() : ''; },
+  ask: function (p) { return state.booted && !p.fresh ? _apiRequest('getSync', p) : api('getSync', p); },
+  busy: function () { return _inFlightCount > 0 || indentOut.count() > 0; },
+  took: function (names) {
+    lastBootstrapChanges = {};
+    if (names.length) lastBootstrapChanges = applyBootstrap(stockParts());
+    else STOCK_KINDS.forEach(function (k) { state[k + 'LastUpdated'] = new Date(); });
+    if (names.indexOf('bell') > -1) takeBell();
+    if (names.some(function (n) { return /^indent/.test(n) || n === 'rmStock'; })) takeIndents(names);
+    if (state.booted) stockRepaint(lastBootstrapChanges, names);
+  }
+});
+function stockParts() {
+  const P = stockLive.parts();
+  return Object.assign({}, P.base, { departments: P.departments || [], dropdowns: P.dropdowns || {}, rmMaster: P.rmMaster, fgMaster: P.fgMaster, tradeMaster: P.tradeMaster,
+    rmStock: P.rmStock, fgStock: P.fgStock, tradeStock: P.tradeStock, rmDev: P.rmDev, fgDev: P.fgDev, itemInfo: P.itemInfo, users: P.users, partCodesWaiting: P.partCodesWaiting });
+}
+// Only what changed is drawn again, and never a page someone is typing on.
+function stockRepaint(ch, names) {
+  const kinds = kindsChanged(ch);
+  if (kinds.length || ch.dropdowns) populateCategoryFilters();
+  if (names.indexOf('base') > -1) syncAccessUi();
+  const shown = document.querySelector('.page:not(.hidden)');
+  const id = shown ? shown.id.replace(/^page-/, '') : 'home';
+  if (kinds.length) {
+    markLedgersStale();
+    if (id === 'home') renderHome();
+    if (STOCK_KINDS.indexOf(id) > -1 && kinds.indexOf(id) > -1) renderStockPage(id);
+    if (id === 'reorder' && !shown.contains(document.activeElement)) navigateTo(id);
+  }
+  // A part code asked for or decided: the open page follows.
+  if (names.indexOf('partCodesWaiting') > -1 && id === 'partcodes' && pcView.data && pcView.kind === 'req') renderPartCodesPage(true);
+  STOCK_KINDS.forEach(updateFreshnessLabel);
+}
 async function refreshAllData() {
-  // One round trip instead of five-to-six parallel ones. Each separate
-  // api() call pays its own session validation (a Sessions-sheet read) and
-  // script-boot overhead even though they fire in parallel from here, so
-  // bundling everything into a single getBootstrap action is materially
-  // faster — especially noticeable right after login, on slower
-  // connections, and on every "Refresh" click.
-  const data = await api('getBootstrap');
-  lastBootstrapChanges = applyBootstrap(data);
-  writeBootCache(data);
+  await stockLive.sync({ nudge: 1 });
   warmLedgers();
 }
 
@@ -5541,26 +6121,11 @@ function kindsChanged(changed) {
 // live data here, none of this is gated by role.
 const STOCK_REFRESH_MIN_GAP_MS = 5000; // don't re-fetch on rapid tab-flicking
 async function refreshStockData(key) {
-  const config = uiConfig(key);
-  const lastField = key + 'LastUpdated';
-  if (state[lastField] && (Date.now() - state[lastField].getTime()) < STOCK_REFRESH_MIN_GAP_MS) return;
-  try {
-    const [master, stock] = await Promise.all([api(config.masterAction), api(config.stockAction)]);
-    state[lastField] = new Date();
-    // Nothing new: the page stays as it is, only "Updated" moves on.
-    if (!sameRows(state[config.masterKey], master) || !sameRows(state[config.stockKey], stock)) {
-      state[config.masterKey] = master; state[config.stockKey] = stock;
-      invalidateMergeCache();
-      renderStockPage(key);
-      renderHome();
-    }
-    updateFreshnessLabel(key);
-  } catch (err) {
-    // Quiet failure on purpose — this runs in the background on every tab
-    // switch, so an intrusive error toast every time the network hiccups
-    // would be worse than just leaving the "Updated Xm ago" label to age.
-    console.error('Background refresh failed (' + key + ')', err);
-  }
+  const last = state[key + 'LastUpdated'];
+  if (last && (Date.now() - last.getTime()) < STOCK_REFRESH_MIN_GAP_MS) return;
+  // Quiet on purpose: this runs on every tab switch, and a network hiccup
+  // only leaves the "Updated Xm ago" label to age.
+  try { await stockLive.sync({ quiet: 1, nudge: 1 }); } catch (err) { console.error('Background refresh failed (' + key + ')', err); }
 }
 
 function timeAgo(date) {
@@ -5594,13 +6159,10 @@ async function handleLogin(e) {
     setLoaderProgress(55, 'Signing you in…');
     // Signing back in to the same account opens at once on the figures this
     // device already holds; someone else's are wiped first.
-    const cached = readBootCache();
-    let held = null;
-    try { held = JSON.parse(localStorage.getItem(BOOT_CACHE_KEY) || 'null'); } catch (x) {}
-    if (!cached && (!held || held.user !== state.session.username)) wipeDeviceCopies();
-    if (cached) {
+    if (!(await stockLive.open())) wipeDeviceCopies();
+    else {
       try {
-        applyBootstrap(cached.data, cached.at);
+        applyBootstrap(stockParts(), stockLive.state.at);
         state.permissions = data.permissions || state.permissions;
         await boot({ cached: true });
         return;
@@ -5749,7 +6311,7 @@ function navigateTo(page, kind) {
   if (page === 'feedback') renderFeedbackPage();
   if (page === 'count') renderCountPage();
   if (page === 'reorder') renderReorderPage();
-  if (page === 'indents') { renderIndentsPage(); if (Date.now() - indentView.loadedAt > 60000) loadIndents(true); }
+  if (page === 'indents') { renderIndentsPage(); if (Date.now() - indentView.loadedAt > 20000) loadIndents(true); }
   if (page === 'costs') renderCostsPage();
   if (page === 'dropdowns') renderDropdownsPage();
   if (page === 'partcodes') renderPartCodesPage();
@@ -6852,7 +7414,7 @@ function noteLearned(learned) {
     const list = state.dropdowns[l.list] = state.dropdowns[l.list] || [];
     if (!list.some(function (v) { return String(v).toLowerCase() === String(l.value).toLowerCase(); })) list.push(l.value);
   });
-  if (learned && learned.length) { try { const c = JSON.parse(localStorage.getItem(BOOT_CACHE_KEY) || 'null'); if (c && c.data) { c.data.dropdowns = state.dropdowns; localStorage.setItem(BOOT_CACHE_KEY, JSON.stringify(c)); } } catch (e) {} }
+  if (learned && learned.length) { stockLive.parts().dropdowns = state.dropdowns; stockLive.persist(); }
 }
 
 function openTxnModal(key, code) {
@@ -12156,7 +12718,7 @@ function renderFgNewNow() {
   const volts = fgSeg('Voltage').map(function (x) { return x.name; }).sort(function (a, c) { return (parseFloat(a) - parseFloat(c)) || pcAz(a, c); });
   const custs = fgSeg('Customer').slice().sort(fgByName).map(function (x) { return x.name; });
   const sp = gstSplit(String(f.gst).trim());
-  document.getElementById('pcBody').innerHTML = '<div class="pc-new">' +
+  document.getElementById('pcBody').innerHTML = pcAskedHtml() + '<div class="pc-new">' +
     '<div class="db-card">' + pcFormTop('New ' + (f.list === 'Trade' ? 'Trade' : 'FG') + ' code', 'fg') + '<div class="pc-form">' +
       '<div class="field full"><label>Stock</label><div class="seg" id="fgfList">' +
         '<button type="button" data-l="FG"' + (f.list === 'FG' ? ' class="is-on"' : '') + (who.fg ? '' : ' disabled') + '>FG</button>' +
@@ -12287,6 +12849,8 @@ async function fgCreate() {
     f.rating = ''; f.canHt = ''; f.min = ''; f.note = ''; f.customerCode = ''; f.customerTag = ''; f.dev = false;
     if (!r.pending) pcView.lastFg = { code: r.code, name: r.name, id: r.idNo, kind: r.kind };
     pcRefresh('');
+    if (!r.pending) pcMade(pcView.lastFg);
+    else if (pcView.asked && pcView.asked.from) { toast('Once an Admin approves it, it shows in ' + PC_APPS[pcView.asked.from].name + ' by itself.'); pcView.asked = null; }
     if (!r.pending) refreshAllData().then(function () { renderStockPage(r.kind === 'Trade' ? 'trade' : 'fg'); }).catch(function () {});
   } catch (err) { toast(err.message, true); }
   finally { pcView.busy = false; renderPartCodesPage(); }
@@ -12528,11 +13092,105 @@ function pcActsHtml(kind, code, name, keep) {
       '<button type="button" class="pc-act is-del" data-pca="del" data-kind="' + kind + '" data-code="' + escapeHtml(code) + '"' + (keep ? ' disabled' : '') +
         ' title="' + escapeHtml(keep || 'Delete') + '" aria-label="' + escapeHtml(keep ? 'Can’t delete ' + code + ': ' + keep : 'Delete ' + code) + '">' + PC_ICON.del + '</button>' : '') + '</td>';
 }
+/* ---------- a part code asked for from another app (3.45.0) ----------
+   Batch Card Tracker and Orders & Dispatch open #newcode=fg&q=…&from=…&ret=…
+   when a part code isn't there: the new-code form opens with what could be
+   read from the text filled in. Once made, the code is in every app within
+   seconds, the form it was asked from has it filled in, and a new batch or
+   order can be opened from here. */
+const PC_APPS = { bct: { name: 'Batch Card Tracker', url: 'https://calgas.github.io/Batch-Card-Tracker/', form: 'new batch' }, od: { name: 'Orders & Dispatch', url: 'https://calgas.github.io/Orders-Dispatch/', form: 'order' } };
+function fgWordHit(text, x) {
+  // The entry whose name or tag stands in the text as whole words; the longest wins.
+  let best = 0;
+  [x.tag, x.name].forEach(function (w) { const k = fgKey(w); if (k && (' ' + text + ' ').indexOf(' ' + k + ' ') > -1) best = Math.max(best, k.length); });
+  return best;
+}
+function fgFind(seg, text) {
+  return fgSeg(seg).map(function (x) { return { x: x, n: fgWordHit(text, x) }; }).filter(function (y) { return y.n; }).sort(function (a, b) { return b.n - a.n; }).map(function (y) { return y.x; })[0] || null;
+}
+// A name ("25 kVAr cyl HD 440V 85x278 export") or a code (CMCHD25K440L278E).
+function fgReadText(q) {
+  const out = {}, d = fgData(); if (!d || !d.index.length || !q) return out;
+  const esc = function (v) { return String(v).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  const codes = function (seg) { return fgSeg(seg).map(function (x) { return String(x.code || '').toUpperCase(); }).filter(Boolean).sort(function (a, b) { return b.length - a.length; }).map(esc).join('|') || '$.'; };
+  const by = function (seg, code) { const x = fgSeg(seg).find(function (y) { return String(y.code || '').toUpperCase() === code; }); return x ? x.name : ''; };
+  const code = String(q).toUpperCase().replace(/[\s-]+/g, '').replace(/^CMPL/, 'CM');
+  const m = /^CM[A-Z]/.test(code) && code.match(new RegExp('^CM(' + codes('Construction') + ')?(' + codes('Type') + ')(\\d+(?:\\.\\d+)?(?:[X+]\\d+(?:\\.\\d+)?)*)(' + codes('Rating Unit') + ')(' + codes('Voltage') + ')(' + codes('Frequency') + ')?(?:(' + codes('Can Dia') + ')(\\d{2,4}))?(' + codes('Customer') + ')?$'));
+  if (m) {
+    return { construction: m[1] ? by('Construction', m[1]) : '', type: by('Type', m[2]), rating: m[3], ratingUnit: by('Rating Unit', m[4]), voltage: by('Voltage', m[5]), frequency: m[6] ? by('Frequency', m[6]) : '',
+             canDia: m[7] ? by('Can Dia', m[7]) : '', canHt: m[8] || '', customer: m[9] ? by('Customer', m[9]) : '' };
+  }
+  let t = ' ' + fgKey(String(q).replace(/[×*]/g, 'X')).replace(/[,;|/]+/g, ' ').replace(/(\d)\s*X\s*(\d)/g, '$1X$2') + ' ';
+  const take = function (re, fn) { const h = t.match(re); if (h) { fn(h); t = t.replace(h[0], ' '); } };
+  take(/\s(\d{2,4}(?:\.\d+)?)\s*V(AC|DC)?(?=\s)/, function (h) { const v = fgEntry('Voltage', h[1] + 'V' + (h[2] || '')) || fgEntry('Voltage', h[1] + 'V'); out.voltage = v ? v.name : h[1] + 'V' + (h[2] || ''); });
+  // A can: a dia the index knows, then a height.
+  take(/\s(\d{2,3}(?:\.\d+)?)X(\d{2,3})(?:\s*MM)?(?=\s)/, function (h) { const dia = fgEntry('Can Dia', '⌀' + h[1]); if (dia && Number(h[2]) >= 60) { out.canDia = dia.name; out.canHt = h[2]; } else t += ' ' + h[1] + 'X' + h[2] + ' '; });
+  const units = fgSeg('Rating Unit').reduce(function (a, x) { return a.concat([[fgKey(x.tag), x.name], [fgKey(x.name), x.name]]); }, []).filter(function (u) { return u[0]; }).sort(function (a, b) { return b[0].length - a[0].length; });
+  for (const u of units) { const h = t.match(new RegExp('\\s(\\d+(?:\\.\\d+)?(?:[X+]\\d+(?:\\.\\d+)?)*)\\s*' + esc(u[0]) + '(?=\\s)')); if (h) { out.rating = h[1]; out.ratingUnit = u[1]; t = t.replace(h[0], ' '); break; } }
+  if (!out.rating) take(/\s(\d+(?:\.\d+)?(?:[X+]\d+(?:\.\d+)?)+)(?=\s)/, function (h) { out.rating = h[1]; });
+  t = t.replace(/\s+/g, ' ').trim();
+  [['type', 'Type'], ['construction', 'Construction'], ['customer', 'Customer']].forEach(function (k) { const x = fgFind(k[1], t); if (x) out[k[0]] = x.name; });
+  return out;
+}
+async function handleNewCodeLink() {
+  const m = location.hash.match(/^#newcode=fg(?:&(.*))?$/);
+  if (!m || !state.session) return;
+  const p = new URLSearchParams(m[1] || '');
+  history.replaceState(null, '', location.pathname + location.search);
+  const from = PC_APPS[p.get('from')] ? p.get('from') : '', q = String(p.get('q') || '').slice(0, 80);
+  if (!can('stock.partcodes.fg') && !can('stock.partcodes.trade')) {
+    toast('Your account can’t make part codes. Ask an Admin' + (q ? ' for “' + q + '”' : '') + ', or ask them to allow it in Team & Access.', true); return;
+  }
+  pcView.kind = 'fg'; pcView.fgTab = 'new';
+  navigateTo('partcodes');
+  try { await pcRestoreFromDevice(); if (!pcView.data || pcView.partial) await loadPartCodes(); } catch (e) { toast(e.message, true); return; }
+  if (!fgData().index.length) { renderPartCodesPage(); return; }
+  const got = fgReadText(q), keep = pcView.fgf.list;
+  pcView.fgf = Object.assign({}, FG_F_EMPTY, { list: keep });
+  if (got.type) fgPickType(got.type);
+  Object.keys(got).forEach(function (k) { if (got[k]) pcView.fgf[k] = got[k]; });
+  pcView.fgTxn = null; pcView.asked = { from: from, ret: p.get('ret') || '', q: q, read: Object.keys(got).filter(function (k) { return got[k]; }).length };
+  renderPartCodesPage();
+}
+window.addEventListener('hashchange', handleNewCodeLink);
+function pcAskedHtml() {
+  const a = pcView.asked; if (!a || !a.q && !a.from) return '';
+  return '<div class="pc-asked"><div><b>' + (a.q ? '“' + escapeHtml(a.q) + '” isn’t a part code yet' : 'New part code') + '</b><span>' + (a.from ? 'Asked for from ' + escapeHtml(PC_APPS[a.from].name) + '. ' : '') +
+    (a.read ? 'What could be read from it is filled in: check it and pick the rest.' : 'Pick its parts below.') + '</span></div><button type="button" class="link-btn" id="pcAskedX">Dismiss</button></div>';
+}
+document.addEventListener('click', function (e) { if (e.target.id === 'pcAskedX') { pcView.asked = null; renderPartCodesPage(); } });
+// Where a new code can be used straight away.
+function pcNextHtml(m) {
+  if (!m || m.kind === 'RM') return '';
+  const c = encodeURIComponent(m.code);
+  return '<div class="pc-next">' + (m.kind === 'FG' ? '<a class="btn-primary btn-compact" target="_blank" rel="noopener" href="' + PC_APPS.bct.url + '#/new?code=' + c + '">Open new batch</a>' : '') +
+    '<a class="' + (m.kind === 'FG' ? 'btn-ghost' : 'btn-primary') + ' btn-compact" target="_blank" rel="noopener" href="' + PC_APPS.od.url + '#/new-order?code=' + c + '">Open new order</a></div>';
+}
+// After a code is made or approved: it is in every app; say so, and what next.
+function pcMade(m) {
+  const a = pcView.asked, back = a && a.from && a.ret;
+  CalgasSync.tell({ app: 'stock', topic: 'fg', newCode: { code: m.code, name: m.name, kind: m.kind, ret: back ? a.ret : '', state: 'made' } });
+  pcView.asked = null;
+  if (m.kind === 'RM') return;
+  const bg = document.createElement('div');
+  bg.className = 'modal-backdrop'; bg.id = 'pcMadeModal';
+  bg.innerHTML = '<div class="modal pc-made" style="max-width:480px"><div class="modal-drag-handle" aria-hidden="true"></div><div class="pc-made-tick" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>' +
+    '<h3>' + escapeHtml(m.code) + '</h3><p>' + escapeHtml(m.name) + '</p><p class="muted">' + (m.id ? escapeHtml(m.id) + ' in ' + escapeHtml(m.kind) + ' stock. ' : '') + 'Everyone has it now in Stock Management, Orders &amp; Dispatch and Batch Card Tracker.</p>' +
+    (back ? '<div class="pc-made-back">It is filled in on your ' + PC_APPS[a.from].form + ' in ' + escapeHtml(PC_APPS[a.from].name) + '. <button type="button" class="link-btn" data-made="back">Go back to it</button></div>' : '') +
+    pcNextHtml(m) + '<button type="button" class="link-btn" data-made="x">Make another code</button></div>';
+  bg.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-made]');
+    if (b && b.dataset.made === 'back') { window.close(); setTimeout(function () { toast('Switch back to the ' + PC_APPS[a.from].name + ' tab.'); }, 200); }
+    if (b || e.target === bg || e.target.closest('.pc-next a')) bg.remove();
+  });
+  document.body.appendChild(bg);
+  const first = bg.querySelector('.pc-next a, [data-made="back"]'); if (first) first.focus();
+}
 // The code made last on this form, to copy after the form has moved on.
 function pcLastHtml(kind) {
   const m = kind === 'RM' ? pcView.lastRm : pcView.lastFg;
   if (!m) return '';
-  return '<div class="pc-last"><div>Made just now' + (m.id ? ' as ' + escapeHtml(m.id) : '') + '<b>' + escapeHtml(m.code) + '</b><span>' + escapeHtml(m.name) + '</span></div>' + pcCopyBtn(m.code, m.name) + '</div>';
+  return '<div class="pc-last"><div>Made just now' + (m.id ? ' as ' + escapeHtml(m.id) : '') + '<b>' + escapeHtml(m.code) + '</b><span>' + escapeHtml(m.name) + '</span></div>' + pcCopyBtn(m.code, m.name) + '</div>' + pcNextHtml(m);
 }
 function pcRecord(kind, code) {
   const up = String(code).toUpperCase();
@@ -12665,6 +13323,7 @@ async function pcApprove(id, btn) {
     api('sendPendingPush', {}).catch(function () {});
     refreshAllData().catch(function () {});
     pcLocalRequestDecided(id, { status: 'Approved', itemId: r.idNo, code: r.code, name: r.name });
+    pcMade({ code: r.code, name: r.name, id: r.idNo, kind: r.kind });
     pcRefresh('');
   } catch (err) { toast(err.message, true); pcRefresh('req'); }
   finally { renderPartCodesPage(); }
@@ -13004,25 +13663,6 @@ function syncEarlierBtn() {
   btn.disabled = false;
   btn.textContent = 'Earlier years';
   btn.classList.toggle('hidden', !state.ledgerClosedThrough);
-}
-
-// ---- A quick start: the last figures this device saw, at once ----
-const BOOT_CACHE_KEY = 'stock_boot_cache';
-function readBootCache() {
-  try {
-    const c = JSON.parse(localStorage.getItem(BOOT_CACHE_KEY) || 'null');
-    if (!c || !c.data || !state.session || c.user !== state.session.username) return null;
-    if (Date.now() - c.at > 7 * DAY_MS) return null;
-    return c;
-  } catch (e) { return null; }
-}
-function writeBootCache(data) {
-  try {
-    const keep = Object.assign({}, data);
-    delete keep.users;
-    const text = JSON.stringify({ user: state.session && state.session.username, at: Date.now(), v: APP_VERSION, data: keep });
-    if (text.length < 3500000) localStorage.setItem(BOOT_CACHE_KEY, text);
-  } catch (e) {}
 }
 
 /* =========================================================================
@@ -13457,48 +14097,105 @@ const indentView = { filter: 'me', dept: '', data: null, loadedAt: 0, loading: n
 let indentFormRefill = null;   // set while the New indent form is open
 function canIndents() { return INDENT_PERMS.some(function (k) { return can(k); }); }
 function indentCan(k) { return !!(indentView.data && indentView.data.can && indentView.data.can[k]); }
+// The list comes with the check for changes (3.45.0); what this device is
+// still saving is laid over it, so it shows as done from the moment it is sent.
+function takeIndents(names) {
+  const P = stockLive.parts();
+  if (!P.indents || !canIndents()) return;
+  const d = { indents: P.indents.indents.slice(), lines: P.indents.lines.slice(), batches: P.indentBatches || [], can: P.indentCan || {}, stock: {} };
+  (P.rmStock || []).forEach(function (r) { d.stock[r.RM_Code] = Math.round(((Number(r.OpeningStock) || 0) + (Number(r.TotalReceipts) || 0) - (Number(r.TotalIssues) || 0)) * 1e6) / 1e6; });
+  indentOut.over(d);
+  const first = !indentView.data;
+  indentView.data = d; indentView.loadedAt = Date.now();
+  syncIndentBadge();
+  if (indentFormRefill && (first || !names || names.indexOf('indentBatches') > -1)) indentFormRefill();
+  if (!document.getElementById('page-indents').classList.contains('hidden')) renderIndentsPage();
+  // An open indent follows too, unless someone is filling it in.
+  const m = document.getElementById('indentModal');
+  if (m && m.dataset.ind && !m.dataset.touched && indentFind(m.dataset.ind) && m.dataset.sig !== indentSig(m.dataset.ind)) openIndentDetail(m.dataset.ind);
+}
+function indentSig(no) { return JSON.stringify([indentFind(no), indentLinesOf(no), indentLinesOf(no).map(function (l) { return indentBal(l.RM_Code); })]); }
 async function loadIndents(quiet) {
   if (!canIndents()) return;
-  // A load already under way is reused, unless it started before a save
-  // (its figures would undo what the save just showed).
-  if (indentView.loading && indentView.loadingFrom >= indentView.savedAt) return indentView.loading;
-  const from = Date.now();
-  indentView.loadingFrom = from;
-  const p = api('getIndents', indentView.savedAt ? { after: indentView.savedAt } : {}).then(function (d) {
-    if (from < indentView.savedAt) return;
-    indentView.data = d; indentView.loadedAt = Date.now();
-    syncIndentBadge();
-    if (indentFormRefill) indentFormRefill();
-    if (!document.getElementById('page-indents').classList.contains('hidden')) renderIndentsPage();
-  }).catch(function (e) { if (!quiet) toast(e.message, true); }).finally(function () { if (indentView.loading === p) indentView.loading = null; });
-  indentView.loading = p;
-  return p;
+  try { await stockLive.sync({ quiet: quiet ? 1 : 0, nudge: 1 }); takeIndents(); } catch (e) { if (!quiet) toast(e.message, true); }
 }
 // A save's reply carries the indent (and its lines): the list and the open
 // indent show it at once; the full list follows quietly behind (3.34.0).
 function mergeIndentReply(r) {
-  if (!r || !indentView.data) return;
-  const d = indentView.data;
-  indentView.savedAt = Date.now();
-  if (r.indent) {
-    const k = d.indents.findIndex(function (i) { return i.Indent_No === r.indent.Indent_No; });
-    if (k > -1) d.indents[k] = Object.assign({}, d.indents[k], r.indent); else d.indents.push(r.indent);
+  const P = stockLive.parts();
+  if (!r || !P.indents) return;
+  const put = function (list, row, key) { const k = list.findIndex(function (x) { return x[key] === row[key]; }); return k > -1 ? list.map(function (x, i) { return i === k ? Object.assign({}, x, row) : x; }) : list.concat([row]); };
+  let inds = P.indents.indents, lines = P.indents.lines;
+  if (r.indent) inds = put(inds, r.indent, 'Indent_No');
+  (r.lines || (r.line ? [r.line] : [])).forEach(function (l) { lines = put(lines, l, 'Line_ID'); });
+  P.indents = { indents: inds, lines: lines };
+  stockLive.persist();
+  takeIndents();
+}
+/* ---------- indents saved in the background (3.45.0) ----------
+   Raise, approve, issue, receive, close and return show as done at once and
+   go out one after another behind the page. */
+function indentStatusNow(i, ls) {
+  const live = ls.filter(function (l) { return l.Line_Status !== 'Rejected'; });
+  const left = live.some(function (l) { return l.Line_Status !== 'Closed short' && Number(l.Qty_Issued) + 1e-9 < Number(l.Qty_Approved); });
+  const any = live.some(function (l) { return Number(l.Qty_Issued) > 0; });
+  if (left) return any ? 'Part issued' : 'Approved';
+  if (Number(i.Issues) > 0 && Number(i.Confirmed_Issues) >= Number(i.Issues)) return 'Received';
+  return any ? (live.some(function (l) { return l.Line_Status === 'Closed short'; }) ? 'Closed short' : 'Issued') : 'Closed short';
+}
+const INDENT_DONE = { decideIndent: 'the decision on', issueIndent: 'the issue of', receiveIndent: 'the receipt of', closeIndent: 'closing', returnIndent: 'the return on' };
+let indentPushTimer = null;
+function indentPushSoon() { clearTimeout(indentPushTimer); indentPushTimer = setTimeout(function () { api('sendPendingPush', {}).catch(function () {}); }, 1500); }
+const indentRun = function (action) { return function (p) { return api(action, p).catch(function (e) { if (e.indeterminate) e.network = true; if (e.sessionRejected) e.code = 'SESSION'; throw e; }); }; };
+const indentOut = CalgasSync.outbox({
+  key: function () { return stockLive.state.key; },
+  changed: function (it, r) { if (!state.booted) return; if (!r) takeIndents(); updateConnBadge(); },
+  kinds: {
+    raise: {
+      label: function (it) { return 'indent for ' + it.params.department + (it.params.batchNo ? ', ' + it.params.batchNo : ''); },
+      run: indentRun('raiseIndent'),
+      done: function (r) { mergeIndentReply(r); toast(r.indent.Indent_No + ' is with Stores.'); indentPushSoon(); },
+      show: function (d, it) {
+        const p = it.params, no = 'new:' + it.id, b = d.batches.find(function (x) { return x.batchNo === p.batchNo; }) || {};
+        d.indents.push({ Indent_No: no, _saving: it.id, Department: p.department, Batch_No: p.batchNo || '', Part_Code: b.part || '', Product: b.product || '', Batch_Qty: b.qty || '', No_Batch_Reason: p.batchNo ? '' : p.noBatchReason,
+          Required_By: p.requiredBy ? new Date(p.requiredBy + 'T12:00:00').getTime() : '', Priority: p.priority || 'Normal', Remarks: p.remarks || '', Status: 'Pending', Raised_By: (state.session || {}).username, Raised_At: it.at, Issues: 0, Confirmed_Issues: 0 });
+        p.lines.forEach(function (l, i) { const m = rmByCode(l.code) || {}; d.lines.push({ Line_ID: no + ':' + i, Indent_No: no, Line_No: i + 1, RM_Code: l.code, RM_Name: m.name || '', Unit: m.unit || '', Qty_Requested: l.qty, Qty_Approved: '', Qty_Issued: 0, Qty_Returned: 0, Line_Status: 'Pending', Remarks: l.remarks || '' }); });
+      },
+      again: function (it) { try { if (it.draft) localStorage.setItem(indentDraftKey(), it.draft); } catch (e) {} navigateTo('indents'); openIndentForm(); }
+    },
+    act: {
+      label: function (it) { return (INDENT_DONE[it.action] || 'a change to') + ' ' + it.params.indentNo; },
+      run: function (p, it) { return indentRun(it.action)(p); },
+      done: function (r, it) {
+        mergeIndentReply(r); indentPushSoon();
+        if (r && r.already) toast(r.message || 'Already issued — nothing was posted twice.');
+      },
+      show: function (d, it) {
+        const p = it.params, k = d.indents.findIndex(function (i) { return i.Indent_No === p.indentNo; }); if (k < 0) return;
+        const i = d.indents[k] = Object.assign({}, d.indents[k], { _saving: it.id }), me = (state.session || {}).username, mine = [];
+        d.lines = d.lines.map(function (l) { if (l.Indent_No !== p.indentNo) return l; const c = Object.assign({}, l); mine.push(c); return c; });
+        const given = {}; (p.lines || []).forEach(function (x) { given[x.lineId] = x; });
+        if (it.action === 'decideIndent') {
+          let ok = 0;
+          mine.forEach(function (l) { const g = given[l.Line_ID] || {}; if (p.rejectAll || g.reject) { l.Line_Status = 'Rejected'; l.Qty_Approved = 0; l.Reason = g.reason || p.note || ''; } else { l.Line_Status = 'Approved'; l.Qty_Approved = Number(g.qty || l.Qty_Requested); ok++; } });
+          i.Status = ok ? 'Approved' : 'Rejected'; i.Decided_By = me; i.Decided_At = it.at; i.Decision_Note = p.note || '';
+        } else if (it.action === 'issueIndent') {
+          mine.forEach(function (l) { const g = given[l.Line_ID]; if (!g) return; l.Qty_Issued = Math.round((Number(l.Qty_Issued) + g.qty) * 1e6) / 1e6; l.Line_Status = l.Qty_Issued + 1e-9 >= Number(l.Qty_Approved) ? 'Issued' : 'Part issued'; if (l.RM_Code in d.stock) d.stock[l.RM_Code] -= g.qty; });
+          i.Issues = Number(i.Issues || 0) + 1; i.Status = indentStatusNow(i, mine);
+        } else if (it.action === 'receiveIndent') {
+          i.Confirmed_Issues = Number(i.Issues); i.Received_By = me; i.Received_At = it.at; i.Receipt_Mode = p.mode === 'slip' ? 'Signed slip' : 'App'; i.Status = indentStatusNow(i, mine);
+        } else if (it.action === 'closeIndent') {
+          if (p.mode === 'cancel') { i.Status = 'Cancelled'; mine.forEach(function (l) { l.Line_Status = 'Cancelled'; }); }
+          else { mine.forEach(function (l) { if (['Approved', 'Part issued'].indexOf(l.Line_Status) > -1) { l.Line_Status = 'Closed short'; l.Reason = p.reason; } }); i.Status = indentStatusNow(i, mine); }
+          i.Closed_Reason = p.reason;
+        } else if (it.action === 'returnIndent') {
+          mine.forEach(function (l) { if (l.Line_ID === p.lineId) { l.Qty_Returned = Number(l.Qty_Returned || 0) + p.qty; if (l.RM_Code in d.stock) d.stock[l.RM_Code] += p.qty; } });
+        }
+      },
+      again: function (it) { navigateTo('indents'); openIndentDetail(it.params.indentNo); }
+    }
   }
-  (r.lines || (r.line ? [r.line] : [])).forEach(function (l) {
-    const k = d.lines.findIndex(function (x) { return x.Line_ID === l.Line_ID; });
-    if (k > -1) d.lines[k] = Object.assign({}, d.lines[k], l); else d.lines.push(l);
-  });
-  syncIndentBadge();
-  if (!document.getElementById('page-indents').classList.contains('hidden')) renderIndentsPage();
-}
-// After any indent save: phone notifications go out, and the list catches up.
-function afterIndentSave(no) {
-  api('sendPendingPush', {}).catch(function () {});
-  loadIndents(true).then(function () {
-    const m = document.getElementById('indentModal');
-    if (no && m && m.dataset.ind === no && !m.dataset.touched && !m.dataset.busy && !indentBusy[no] && indentFind(no)) openIndentDetail(no);
-  });
-}
+});
 function indentLinesOf(no) { return ((indentView.data && indentView.data.lines) || []).filter(function (l) { return l.Indent_No === no; }).sort(function (a, b) { return a.Line_No - b.Line_No; }); }
 function indentFind(no) { return ((indentView.data && indentView.data.indents) || []).filter(function (i) { return i.Indent_No === no; })[0]; }
 // What this person has to do on an indent, if anything.
@@ -13574,6 +14271,9 @@ function syncIndentBadge() {
 }
 const INDENT_TONE = { 'Pending': 'warn', 'Approved': 'info', 'Part issued': 'info', 'Issued': 'ok', 'Received': 'ok', 'Rejected': 'bad', 'Cancelled': 'mute', 'Closed short': 'mute' };
 function indentBadge(s) { return '<span class="ind-st is-' + (INDENT_TONE[s] || 'mute') + '">' + escapeHtml(s) + '</span>'; }
+// An indent on its way has no number yet.
+function indentNoText(i) { return String(i.Indent_No).indexOf('new:') === 0 ? 'New' : i.Indent_No; }
+function indentSaving(i) { return i._saving ? ' <span class="ind-saving">Saving…</span>' : ''; }
 function indentDay(v) { return v ? dfmt(DF_DAY_SHORT, v) : ''; }
 function indentWhen(v) { return v ? dfmt(DF_DAY_TIME, v) : ''; }
 function indentWho(u) { const x = (state.users || []).filter(function (y) { return String(y.Username || y.username).toLowerCase() === String(u).toLowerCase(); })[0]; return x ? (x.Name || x.name || u) : u; }
@@ -13620,7 +14320,7 @@ function renderIndentsPage() {
         const ls = indentLinesOf(i.Indent_No), todo = indentTodo(i);
         const late = i.Required_By && open.indexOf(i.Status) > -1 && i.Required_By < new Date().setHours(0, 0, 0, 0);
         const items = ls.slice(0, 2).map(function (l) { return '<span class="mono">' + escapeHtml(l.RM_Code) + '</span> ' + qtyPlain(l.Qty_Requested) + ' ' + escapeHtml(l.Unit); }).join(', ') + (ls.length > 2 ? ' <span class="muted">+' + (ls.length - 2) + ' more</span>' : '');
-        return '<tr data-ind="' + escapeHtml(i.Indent_No) + '" tabindex="0"' + (todo ? ' class="is-todo"' : '') + '><td class="mono nowrap"><b>' + escapeHtml(i.Indent_No) + '</b></td>' +
+        return '<tr data-ind="' + escapeHtml(i.Indent_No) + '" tabindex="0"' + (todo ? ' class="is-todo"' : '') + '><td class="mono nowrap"><b>' + escapeHtml(indentNoText(i)) + '</b>' + indentSaving(i) + '</td>' +
           '<td>' + indentBadge(i.Status) + (i.Priority === 'Urgent' ? ' <span class="ind-st is-bad">Urgent</span>' : '') + '</td>' +
           '<td>' + escapeHtml(i.Department) + '</td>' +
           '<td>' + (i.Batch_No ? '<span class="mono">' + escapeHtml(i.Batch_No) + '</span> <span class="muted">' + escapeHtml(i.Product || i.Part_Code) + (i.Batch_Qty ? ' (' + formatNum(i.Batch_Qty) + ')' : '') + '</span>' : '<i class="muted">No batch:</i> ' + escapeHtml(i.No_Batch_Reason)) + '</td>' +
@@ -13634,7 +14334,7 @@ function renderIndentsPage() {
     const ls = indentLinesOf(i.Indent_No), todo = indentTodo(i);
     const late = i.Required_By && open.indexOf(i.Status) > -1 && i.Required_By < new Date().setHours(0, 0, 0, 0);
     return '<button type="button" class="db-card ind-card" data-ind="' + escapeHtml(i.Indent_No) + '">' +
-      '<div class="ind-top"><b class="mono">' + escapeHtml(i.Indent_No) + '</b>' + indentBadge(i.Status) + (i.Priority === 'Urgent' ? '<span class="ind-st is-bad">Urgent</span>' : '') +
+      '<div class="ind-top"><b class="mono">' + escapeHtml(indentNoText(i)) + '</b>' + indentSaving(i) + indentBadge(i.Status) + (i.Priority === 'Urgent' ? '<span class="ind-st is-bad">Urgent</span>' : '') +
         '<span class="tool-spacer"></span><span class="muted">' + indentWhen(i.Raised_At) + '</span></div>' +
       '<div class="ind-mid"><b>' + escapeHtml(i.Department) + '</b> · ' + (i.Batch_No ? '<span class="mono">' + escapeHtml(i.Batch_No) + '</span> ' + escapeHtml(i.Product || i.Part_Code) + (i.Batch_Qty ? ' (' + formatNum(i.Batch_Qty) + ')' : '') : '<i>No batch:</i> ' + escapeHtml(i.No_Batch_Reason)) + '</div>' +
       '<div class="ind-items">' + ls.slice(0, 3).map(function (l) { return '<span><span class="mono">' + escapeHtml(l.RM_Code) + '</span> ' + qtyPlain(l.Qty_Requested) + ' ' + escapeHtml(l.Unit) + '</span>'; }).join(' · ') + (ls.length > 3 ? ' · +' + (ls.length - 3) + ' more' : '') + '</div>' +
@@ -13643,7 +14343,7 @@ function renderIndentsPage() {
 }
 
 // Indents with a save in flight, and the issue id kept for each (3.38.0).
-const indentBusy = {}, indentIssueTxn = {};
+const indentIssueTxn = {};
 function indentModal(html, wide) {
   closeIndentModal();
   const bg = document.createElement('div');
@@ -13789,7 +14489,7 @@ function openIndentForm(pre) {
     code.addEventListener('change', function () {
       const it = showInfo();
       if (it && it.category && cat.value !== it.category && catCount[it.category]) cat.value = it.category;
-      if (it && !qty.value) qty.focus();
+      if (it && !qty.value && !m._refilling) qty.focus();
     });
     qty.addEventListener('input', showInfo);
     row.querySelector('[data-rm]').addEventListener('click', function () { if (lines.querySelectorAll('.ind-line').length > 1) row.remove(); else { code.value = ''; row.querySelector('[data-k="qty"]').value = ''; code.dispatchEvent(new Event('change')); } });
@@ -13854,7 +14554,9 @@ function openIndentForm(pre) {
     }).join('');
     sel.value = keep;
     syncBatch();
+    m._refilling = true;
     lines.querySelectorAll('.ind-line select[data-k="code"]').forEach(function (c) { if (c.value) c.dispatchEvent(new Event('change')); });
+    m._refilling = false;
   }
   sel.addEventListener('change', syncBatch);
   // 3.40.0: the batch's BOM from Product Library — what it still needs, less
@@ -13922,22 +14624,24 @@ function openIndentForm(pre) {
     const over = rows.filter(function (r) { return r.qty > indentBal(rmByCode(r.code).code) + 1e-9; })[0];
     if (over) { const it = rmByCode(over.code); err.textContent = it.code + ': only ' + qtyPlain(Math.max(0, indentBal(it.code))) + ' ' + it.unit + ' in stock, so you can’t ask for ' + qtyPlain(over.qty) + '.'; return; }
     if (!sel.value && m.querySelector('#indReason').value.trim().length < 3) { err.textContent = 'Pick the batch, or say why it isn’t for a batch.'; return; }
-    const btn = e.currentTarget; setBtnLoading(btn, 'Sending…');
-    try {
-      const r = await api('raiseIndent', { department: m.querySelector('#indDept').value, batchNo: sel.value, noBatchReason: m.querySelector('#indReason').value,
-        requiredBy: m.querySelector('#indDue').value, priority: (m.querySelector('#indPri .is-on') || {}).dataset.p, remarks: m.querySelector('#indRemarks').value,
-        lines: rows.map(function (r) { return { code: rmByCode(r.code).code, qty: r.qty, remarks: r.remarks }; }), clientTxnId: clientTxnId });
-      m.dataset.draft = ''; dropIndentDraft(); clearTimeout(indentDraftTimer);
-      rememberIndentDept(m.querySelector('#indDept').value);
-      closeIndentModal(); toast(r.indent.Indent_No + ' sent to Stores.');
-      indentView.filter = 'open'; mergeIndentReply(r); renderIndentsPage(); afterIndentSave();
-    } catch (x) { err.textContent = x.message; } finally { clearBtnLoading(btn, 'Send to Stores'); }
+    saveIndentDraftNow();
+    let draft = ''; try { draft = localStorage.getItem(indentDraftKey()) || ''; } catch (x) {}
+    const params = { department: m.querySelector('#indDept').value, batchNo: sel.value, noBatchReason: m.querySelector('#indReason').value,
+      requiredBy: m.querySelector('#indDue').value, priority: (m.querySelector('#indPri .is-on') || {}).dataset.p, remarks: m.querySelector('#indRemarks').value,
+      lines: rows.map(function (r) { return { code: rmByCode(r.code).code, qty: r.qty, remarks: r.remarks }; }), clientTxnId: clientTxnId };
+    m.dataset.draft = ''; dropIndentDraft(); clearTimeout(indentDraftTimer);
+    rememberIndentDept(params.department);
+    closeIndentModal();
+    indentView.filter = 'open';
+    indentOut.add('raise', { params: params, draft: draft });
+    toast('Sent to Stores.'); renderIndentsPage();
   });
 }
 
 function openIndentDetail(no) {
   const i = indentFind(no);
   if (!i) return;
+  if (String(no).indexOf('new:') === 0) { toast('Still being sent. It opens once it has its number.'); return; }
   const ls = indentLinesOf(no);
   const deciding = i.Status === 'Pending' && indentCan('approve');
   const issuing = (i.Status === 'Approved' || i.Status === 'Part issued') && indentCan('issue');
@@ -13979,7 +14683,7 @@ function openIndentDetail(no) {
   if (confirmable && (mineDept || indentCan('any'))) acts.push('<button type="button" class="btn-primary btn-compact" data-ia="received">Received</button>');
   if (confirmable && indentCan('issue')) acts.push('<button type="button" class="btn-ghost btn-compact" data-ia="slip">Signed slip filed</button>');
   if (indentCan('issue') && ls.some(function (l) { return Number(l.Qty_Issued) > Number(l.Qty_Returned || 0); })) acts.push('<button type="button" class="btn-ghost btn-compact" data-ia="return">Return unused…</button>');
-  const m = indentModal(indentHead('INDENT', i.Indent_No, indentBadge(i.Status) + ' · ' + escapeHtml(i.Department) + ' · ' + (i.Batch_No ? 'batch <span class="mono">' + escapeHtml(i.Batch_No) + '</span> ' + escapeHtml(i.Product || '') : 'no batch: ' + escapeHtml(i.No_Batch_Reason))) +
+  const m = indentModal(indentHead('INDENT', i.Indent_No, indentBadge(i.Status) + indentSaving(i) + ' · ' + escapeHtml(i.Department) + ' · ' + (i.Batch_No ? 'batch <span class="mono">' + escapeHtml(i.Batch_No) + '</span> ' + escapeHtml(i.Product || '') : 'no batch: ' + escapeHtml(i.No_Batch_Reason))) +
     '<div class="ind-meta muted">Raised by ' + escapeHtml(indentWho(i.Raised_By)) + ', ' + indentWhen(i.Raised_At) + (i.Required_By ? ' · needed by ' + indentDay(i.Required_By) : '') + (i.Priority === 'Urgent' ? ' · <b>Urgent</b>' : '') +
       (i.Decided_By ? '<br>' + (i.Status === 'Rejected' ? 'Rejected' : 'Approved') + ' by ' + escapeHtml(indentWho(i.Decided_By)) + ', ' + indentWhen(i.Decided_At) + (i.Decision_Note ? ' — ' + escapeHtml(i.Decision_Note) : '') : '') +
       (i.Received_By ? '<br>Received (' + escapeHtml(i.Receipt_Mode) + ') — ' + escapeHtml(indentWho(i.Received_By)) + ', ' + indentWhen(i.Received_At) : '') +
@@ -13987,7 +14691,7 @@ function openIndentDetail(no) {
     '<div class="ind-lis">' + rows + '</div>' +
     (deciding ? '<div class="field"><label for="indNote">Note (optional)</label><input id="indNote" maxlength="500"></div>' : '') +
     '<div class="ind-ask hidden" id="indAsk"></div><div class="modal-error" id="indDErr"></div><div class="modal-actions ind-actions">' + acts.join('') + '</div>', true);
-  m.dataset.ind = no;
+  m.dataset.ind = no; m.dataset.sig = indentSig(no);
   m.addEventListener('input', function () { m.dataset.touched = '1'; });
   m.querySelectorAll('[data-reject]').forEach(function (c) {
     const sync = function () { m.querySelector('[data-why="' + c.dataset.reject + '"]').classList.toggle('hidden', !c.checked); m.querySelector('[data-approve="' + c.dataset.reject + '"]').disabled = c.checked; };
@@ -13998,25 +14702,14 @@ function openIndentDetail(no) {
   // drawn again (fresh figures arriving) while an Issue is still saving; with
   // the same id a second tap is the same request, never a second issue.
   const issueTxn = indentIssueTxn[no] || (indentIssueTxn[no] = newClientTxnId());
-  if (indentBusy[no]) m.querySelectorAll('.ind-actions button').forEach(function (x) { x.disabled = true; });
-  async function run(btn, action, params, done) {
-    if (indentBusy[no]) return;
-    err.textContent = ''; setBtnLoading(btn, 'Saving…');
-    indentBusy[no] = action; m.dataset.busy = '1';
-    m.querySelectorAll('.ind-actions button').forEach(function (x) { if (x !== btn) x.disabled = true; });
-    try {
-      const r = await api(action, Object.assign({ indentNo: no }, params));
-      if (action === 'issueIndent') delete indentIssueTxn[no];
-      delete indentBusy[no];
-      mergeIndentReply(r); toast(r && r.already ? (r.message || 'Already issued — nothing was posted twice.') : done); openIndentDetail(no); afterIndentSave(no);
-      if ((action === 'issueIndent' || action === 'returnIndent') && typeof refreshStockData === 'function') refreshStockData('rm');
-      return r;
-    }
-    catch (x) { err.textContent = x.message; }
-    finally {
-      delete indentBusy[no]; delete m.dataset.busy; clearBtnLoading(btn);
-      m.querySelectorAll('.ind-actions button').forEach(function (x) { x.disabled = false; });
-    }
+  // Shown as done at once; the save goes out behind it (3.45.0).
+  function run(btn, action, params, done) {
+    if (btn) btn.disabled = true;
+    if (action === 'issueIndent') delete indentIssueTxn[no];
+    delete m.dataset.touched;
+    indentOut.add('act', { action: action, params: Object.assign({ indentNo: no, clientTxnId: newClientTxnId() }, params) });
+    toast(done);
+    openIndentDetail(no);
   }
   // A short question inside the dialog (a reason, or what came back).
   function ask(html, okLabel, onOk) {
@@ -14170,25 +14863,17 @@ function pushSupported() { return 'serviceWorker' in navigator && 'PushManager' 
 function isIos() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
 function isStandalone() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
 
+// The bell comes with the check for changes (3.45.0).
+function takeBell() {
+  const d = stockLive.parts().bell; if (!d || !state.session) return;
+  const f = notifFresh((d.items || []).map(function (n) { return Object.assign({}, n); }), d.unread || 0, notifView);
+  notifView.items = f.items; notifView.unread = f.unread; notifView.loadedAt = Date.now();
+  syncNotifBadge();
+  if (isNotifOpen()) renderNotifPanel();
+}
 async function loadNotifications(quiet) {
   if (!state.session) return;
-  if (notifView.loading) return notifView.loading;
-  const had = notifView.loadedAt ? (notifView.items[0] && notifView.items[0].ID) || '' : null;
-  notifView.loading = _apiRequest('getNotifications', { limit: 40 }).then(function (d) {
-    const f = notifFresh(d.items || [], d.unread || 0, notifView);
-    notifView.items = f.items; notifView.unread = f.unread; notifView.loadedAt = Date.now();
-    syncNotifBadge();
-    if (isNotifOpen()) renderNotifPanel();
-    const top = notifView.items[0];
-    // Something new about an indent: the indent list (and its count) follows.
-    if (had !== null && top && top.ID !== had && /^indent:/.test(top.Link || '')) loadIndents(true);
-    // Something new about a part code: the open Part codes page catches up.
-    if (had !== null && top && top.ID !== had && /^partcode:/.test(top.Link || '')) {
-      if (pcView.data && !document.getElementById('page-partcodes').classList.contains('hidden')) renderPartCodesPage(true);
-      else if (state.pcWaiting) api('getPartCodesWaiting', {}).then(function (d) { state.pcWaiting = d.waiting || []; syncPcWaiting(); }).catch(function () {});
-    }
-  }).catch(function (e) { if (!quiet) toast(e.message, true); }).finally(function () { notifView.loading = null; });
-  return notifView.loading;
+  try { await stockLive.sync({ quiet: quiet ? 1 : 0 }); takeBell(); } catch (e) { if (!quiet) toast(e.message, true); }
 }
 // A refresh already on its way when ✕, Clear all or Mark all read was pressed
 // would bring the old list back (Dec 2026): for two minutes, what was just
@@ -14291,7 +14976,7 @@ function openNotifLink(link) {
     if (!indentFind(no)) { if (!open) toast(no + ' isn’t in your indent list.', true); return; }
     // Show the fresh figures, unless someone has started typing in it or a
     // save from it is still on its way (3.38.0: that redraw let Issue go twice).
-    if (!open || (open.dataset.ind === no && !open.dataset.touched && !open.dataset.busy && !indentBusy[no])) openIndentDetail(no);
+    if (!open || (open.dataset.ind === no && !open.dataset.touched)) openIndentDetail(no);
   });
 }
 async function onNotifPanelClick(e) {
@@ -14418,16 +15103,10 @@ async function releasePushForSignOut() {
 
 function startNotifications() {
   if (!state.session) return;
-  syncNotifBadge();
-  loadNotifications(true);
+  takeBell();
   if (pushSupported()) checkPush();
-  clearInterval(notifView.timer);
-  notifView.timer = setInterval(function () {
-    if (state.session && document.visibilityState === 'visible') loadNotifications(true);
-  }, 60000);
 }
 function stopNotifications() {
-  clearInterval(notifView.timer); notifView.timer = null;
   notifView.items = []; notifView.unread = 0; notifView.loadedAt = 0;
   pushView.on = false; pushView.checked = false;
   syncNotifBadge();
@@ -14451,9 +15130,6 @@ document.addEventListener('DOMContentLoaded', function () {
   panel.addEventListener('click', function (e) { e.stopPropagation(); onNotifPanelClick(e); });
   document.addEventListener('click', function () { if (isNotifOpen()) toggleNotifPanel(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isNotifOpen()) toggleNotifPanel(false); });
-  document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible' && state.session && Date.now() - notifView.loadedAt > 20000) loadNotifications(true);
-  });
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('message', function (e) {
       const d = e.data || {};
