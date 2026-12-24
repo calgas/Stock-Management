@@ -350,7 +350,7 @@
   .nav-group-head.has-active > svg.nav-icon { color: var(--copper); opacity: 1; }
   .nav-group-head .nav-caret { margin-left: auto; opacity: 0.55; transition: transform 0.25s var(--spring); }
   .nav-group.is-closed .nav-caret { transform: rotate(-90deg); }
-  .nav-sub { overflow: hidden; max-height: 260px; opacity: 1; transition: max-height 0.25s ease, opacity 0.2s ease; padding: 0 0 2px; background: linear-gradient(90deg, transparent 23px, rgba(255,255,255,0.09) 23px, rgba(255,255,255,0.09) 24px, transparent 24px); }
+  .nav-sub { overflow: hidden; max-height: 560px; opacity: 1; transition: max-height 0.25s ease, opacity 0.2s ease; padding: 0 0 2px; background: linear-gradient(90deg, transparent 23px, rgba(255,255,255,0.09) 23px, rgba(255,255,255,0.09) 24px, transparent 24px); }
   .nav-group.is-closed .nav-sub { max-height: 0; opacity: 0; }
   /* Sub-items (3.37.0): brighter text, a roomy row that lights on hover,
      and the open page shown plainly — tinted row, copper bar, bold. A row
@@ -788,10 +788,10 @@
   .row-action:hover { background: var(--copper-soft); border-color: var(--copper-soft); color: var(--copper); transform: translateY(-2px); box-shadow: var(--shadow); }
   tr.row-inactive { opacity: 0.6; filter: grayscale(50%); }
 
-  #page-rm table, #page-fg table, #page-trade table { border-spacing: 0 4px; margin-top: -4px; }
-  #page-rm tbody td, #page-fg tbody td, #page-trade tbody td { padding: 10px 20px; }
-  #page-rm tbody tr, #page-fg tbody tr, #page-trade tbody tr { animation: none; }
-  #page-rm tbody tr[data-code]:hover, #page-fg tbody tr[data-code]:hover, #page-trade tbody tr[data-code]:hover { transform: none; box-shadow: var(--shadow); }
+  #page-rm table, #page-fg table, :is(#page-trade, .store-page) table { border-spacing: 0 4px; margin-top: -4px; }
+  #page-rm tbody td, #page-fg tbody td, :is(#page-trade, .store-page) tbody td { padding: 10px 20px; }
+  #page-rm tbody tr, #page-fg tbody tr, :is(#page-trade, .store-page) tbody tr { animation: none; }
+  #page-rm tbody tr[data-code]:hover, #page-fg tbody tr[data-code]:hover, :is(#page-trade, .store-page) tbody tr[data-code]:hover { transform: none; box-shadow: var(--shadow); }
 
   .skeleton-bar { height: 16px; border-radius: 6px; width: 100%; background: linear-gradient(90deg, var(--line-soft) 25%, var(--line) 37%, var(--line-soft) 63%); background-size: 400% 100%; animation: shimmer 1.5s ease infinite; }
 
@@ -931,8 +931,8 @@
   /* The bell (3.30) */
   .notif-wrap { position: relative; }
   .notif-btn { position: relative; }
-  .notif-count { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #c0392b; color: #fff;
-                 font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px var(--panel); pointer-events: none; }
+  .notif-count { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #e08a52; color: #1d1209;
+                 font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px var(--panel); pointer-events: none; }
   .notif-panel { position: absolute; top: calc(100% + 10px); right: 0; width: 380px; max-height: min(calc(72vh / var(--app-zoom, 1)), 580px); display: flex; flex-direction: column; text-align: left;
                  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 44px rgba(0,0,0,.2); z-index: 120; overflow: hidden; }
   .notif-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--line); }
@@ -1334,7 +1334,7 @@
     .main { height: auto; min-height: calc(100vh / var(--app-zoom, 1)); padding-bottom: calc(96px + env(safe-area-inset-bottom)); display: block; }
     .page { height: auto; overflow: visible; animation: none; padding: 20px 16px; }
 
-    #page-rm > div:last-child, #page-fg > div:last-child, #page-trade > div:last-child, #page-users > div:last-child {
+    #page-rm > div:last-child, #page-fg > div:last-child, :is(#page-trade, .store-page) > div:last-child, #page-users > div:last-child {
       overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -16px; padding: 0 16px 16px; width: calc(100vw / var(--app-zoom, 1));
     }
     table { min-width: 800px; }
@@ -1384,7 +1384,8 @@
       gap: 8px; padding: 10px; background: rgba(20, 23, 28, 0.97); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px;
       box-shadow: 0 -12px 32px rgba(0,0,0,0.35); z-index: 101;
     }
-    .rail .nav-group.is-open-mobile .nav-sub { display: flex; animation: navMenuIn 0.18s ease-out; }
+    .rail .nav-group.is-open-mobile .nav-sub { display: flex; flex-wrap: wrap; max-height: none; animation: navMenuIn 0.18s ease-out; }
+    .rail .nav-sub-head { flex: 0 0 100%; padding: 6px 6px 0; font-size: 10.5px; }
     .rail .nav-sub .nav-link.nav-sub-link { flex: 1; flex-direction: row; min-height: 48px; margin: 0; padding: 10px 8px; justify-content: center; gap: 8px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.06); border-radius: 12px; }
     .rail .nav-sub .nav-sub-link .label { font-size: 14px; transform: none; }
     .rail .nav-sub .nav-sub-link .nav-dot { position: static; margin: 0; }
@@ -1813,6 +1814,49 @@
   .pc-newbox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 12px; }
   .pc-newbox-grid .field { margin-bottom: 12px; }
   .pc-newbox-grid .field.full { grid-column: 1 / -1; }
+  /* ---- The stores, the slim approvals bar and who gets notifications (3.46.0) ---- */
+  :root { --series-rm: #2a78d6; --series-fg: #eb6834; --series-trade: #1baf7a; --series-rd: #7b5bd6; --series-elec: #b98500; --series-maint: #4f7a94; --series-hr: #c2527f; }
+  [data-theme="dark"] { --series-rm: #3987e5; --series-fg: #d95926; --series-trade: #199e70; --series-rd: #9a7ff0; --series-elec: #d3a12a; --series-maint: #6f9db8; --series-hr: #d9719b; }
+  .nav-sub-head { padding: 10px 16px 4px 42px; font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: rgba(255,255,255,.42); }
+  .rail.collapsed .nav-sub-head { padding: 6px 0 2px; text-align: center; font-size: 0; }
+  .rail.collapsed .nav-sub-head::after { content: ''; display: inline-block; width: 18px; height: 1px; background: rgba(255,255,255,.22); }
+  .ldg-to { display: block; font-size: 12px; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .db-wbar { margin-bottom: 14px; background: var(--panel); border: 1px solid var(--line-soft); border-radius: 12px; box-shadow: inset 3px 0 0 var(--copper); overflow: hidden; }
+  .db-wbar-line { display: flex; align-items: center; gap: 10px; padding: 7px 8px 7px 14px; }
+  .db-wbar-open { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; border: 0; background: transparent; padding: 4px 0; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink); text-align: left; cursor: pointer; }
+  .db-wbar-open svg { flex-shrink: 0; color: var(--ink-faint); transition: transform .18s; }
+  .db-wbar.is-open .db-wbar-open svg { transform: rotate(90deg); }
+  .db-wbar-n { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #e08a52; color: #1d1209; font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .db-wbar-codes { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; font-size: 12.5px; color: var(--ink-faint); }
+  .db-wbar .btn-compact { padding: 6px 12px !important; font-size: 12.5px !important; flex-shrink: 0; }
+  .db-wbar .db-waiting-list { margin: 0; padding: 2px 10px 10px; }
+  @media (max-width: 780px) { .db-wbar-codes { display: none; } }
+  .db-stores { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .db-store { display: flex; align-items: center; gap: 12px; text-align: left; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line-soft); border-radius: 12px; padding: 11px 14px; cursor: pointer; transition: border-color .15s, background .15s; }
+  .db-store:hover, .db-store:focus-visible { border-color: var(--copper); background: var(--hover-surface); }
+  .db-store > i { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+  .db-store span { min-width: 0; }
+  .db-store b { display: block; font-size: 13.5px; }
+  .db-store small { display: block; font-size: 12.5px; color: var(--ink-soft); margin-top: 1px; }
+  .db-store .is-low { color: var(--critical-ink); font-weight: 600; }
+  @media (max-width: 520px) { .db-stores { grid-template-columns: 1fr 1fr; gap: 8px; } .db-store { padding: 10px; gap: 8px; } }
+  .told-modal { max-width: 640px; }
+  .told-list { display: grid; gap: 8px; }
+  .told-group { margin: 10px 0 0; font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-faint); }
+  .told-group:first-child { margin-top: 0; }
+  .told-item { border: 1px solid var(--line-soft); border-radius: 12px; background: var(--paper); }
+  .told-item > summary { list-style: none; cursor: pointer; padding: 11px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; }
+  .told-item > summary::-webkit-details-marker { display: none; }
+  .told-item > summary b { font-size: 14px; }
+  .told-item > summary small { grid-column: 1 / -1; font-size: 12.5px; color: var(--ink-soft); }
+  .told-item > summary .told-n { font-size: 12.5px; font-weight: 700; color: var(--copper-ink); }
+  .told-item > summary .told-n.is-none { color: var(--critical-ink); }
+  .told-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px 14px; padding: 4px 14px 12px; border-top: 1px solid var(--line-soft); }
+  .told-people label { display: flex; align-items: center; gap: 9px; padding: 7px 0; font-size: 13.5px; cursor: pointer; min-width: 0; }
+  .told-people label span { min-width: 0; }
+  .told-people label small { display: block; font-size: 12px; color: var(--ink-faint); }
+  .told-people label.is-off { cursor: default; opacity: .6; }
+  .told-people input { width: 17px; height: 17px; accent-color: var(--copper); flex-shrink: 0; }
   .db-waiting { margin-bottom: 16px; box-shadow: inset 4px 0 0 var(--copper), var(--shadow-sm); }
   .db-waiting .db-card-head { align-items: center; }
   .db-waiting-n { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 7px; margin-left: 6px; border-radius: 11px; background: var(--copper); color: #fff; font-size: 12px; vertical-align: 2px; }
@@ -2008,8 +2052,8 @@
     .page-grid .filter-bar .toolbar > .btn-primary { grid-column: 1 / -1; }
     .page-grid .filter-bar .toolbar-hint { display: none; }
 
-    #page-rm > div:last-child, #page-fg > div:last-child, #page-trade > div:last-child { overflow-x: visible; margin: 0; padding: 0 0 16px; width: auto; }
-    #page-rm .table-scroll, #page-fg .table-scroll, #page-trade .table-scroll { max-height: none; overflow: visible; }
+    #page-rm > div:last-child, #page-fg > div:last-child, :is(#page-trade, .store-page) > div:last-child { overflow-x: visible; margin: 0; padding: 0 0 16px; width: auto; }
+    #page-rm .table-scroll, #page-fg .table-scroll, :is(#page-trade, .store-page) .table-scroll { max-height: none; overflow: visible; }
     .table-scroll table.stock-table, table.stock-table { min-width: 0; width: 100%; }
     .stock-table thead { display: none; }
     .stock-table tbody tr { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "name name name bal" "code code code status" "cat sub . act";
@@ -2492,7 +2536,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
       <div class="cap-plate cap-plate-right" aria-hidden="true"></div>
     </div>
     <h2 class="splash-title">Stock Management</h2>
-    <p class="splash-sub">RM, FG and trade stock</p>
+    <p class="splash-sub">RM, FG, trade and store stock</p>
     <div class="splash-pct" id="splashPct" aria-hidden="true">0%</div>
     <div class="splash-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="splashProgress">
       <div class="splash-progress-bar" id="splashProgressBar"></div>
@@ -2563,7 +2607,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
 </div>
 <div id="appShell" class="hidden">
   <nav class="rail">
-    <div class="rail-brand"><img class="js-app-icon app-icon" alt=""><div><div class="rail-brand-name">Stock Management</div><div class="rail-brand-sub">RM, FG and trade</div></div></div>
+    <div class="rail-brand"><img class="js-app-icon app-icon" alt=""><div><div class="rail-brand-name">Stock Management</div><div class="rail-brand-sub">All company stock</div></div></div>
 
     <div class="rail-scroll">
     <div class="nav-indicator" id="navIndicator"></div>
@@ -2578,6 +2622,11 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
       <a href="#" class="nav-link nav-sub-link" data-page="fg"><span class="nav-dot" aria-hidden="true"></span><span class="label">FG</span><span class="nav-abbr" aria-hidden="true">FG</span></a>
       <a href="#" class="nav-link nav-sub-link" data-page="indents" data-perm="indents"><span class="nav-dot" aria-hidden="true"></span><span class="label">Indents</span><span class="nav-abbr" aria-hidden="true">IND</span></a>
       <a href="#" class="nav-link nav-sub-link" data-page="trade"><span class="nav-dot" aria-hidden="true"></span><span class="label">Trade</span><span class="nav-abbr" aria-hidden="true">TR</span></a>
+      <div class="nav-sub-head hidden" data-perm="stores">Stores</div>
+      <a href="#" class="nav-link nav-sub-link hidden" data-page="rd" data-perm="store:rd"><span class="nav-dot" aria-hidden="true"></span><span class="label">R&amp;D</span><span class="nav-abbr" aria-hidden="true">RD</span></a>
+      <a href="#" class="nav-link nav-sub-link hidden" data-page="elec" data-perm="store:elec"><span class="nav-dot" aria-hidden="true"></span><span class="label">Electrical</span><span class="nav-abbr" aria-hidden="true">EL</span></a>
+      <a href="#" class="nav-link nav-sub-link hidden" data-page="maint" data-perm="store:maint"><span class="nav-dot" aria-hidden="true"></span><span class="label">Maintenance</span><span class="nav-abbr" aria-hidden="true">MT</span></a>
+      <a href="#" class="nav-link nav-sub-link hidden" data-page="hr" data-perm="store:hr"><span class="nav-dot" aria-hidden="true"></span><span class="label">HR &amp; Canteen</span><span class="nav-abbr" aria-hidden="true">HC</span></a>
       </div>
     </div>
     <div class="nav-group" data-group="ledger">
@@ -2586,6 +2635,11 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
       <a href="#" class="nav-link nav-sub-link" data-page="ledger" data-kind="rm"><span class="nav-dot" aria-hidden="true"></span><span class="label">RM</span><span class="nav-abbr" aria-hidden="true">RM</span></a>
       <a href="#" class="nav-link nav-sub-link" data-page="ledger" data-kind="fg"><span class="nav-dot" aria-hidden="true"></span><span class="label">FG</span><span class="nav-abbr" aria-hidden="true">FG</span></a>
       <a href="#" class="nav-link nav-sub-link" data-page="ledger" data-kind="trade"><span class="nav-dot" aria-hidden="true"></span><span class="label">Trade</span><span class="nav-abbr" aria-hidden="true">TR</span></a>
+      <div class="nav-sub-head hidden" data-perm="stores">Stores</div>
+      <a href="#" class="nav-link nav-sub-link hidden" data-page="ledger" data-kind="rd" data-perm="store:rd"><span class="nav-dot" aria-hidden="true"></span><span class="label">R&amp;D</span><span class="nav-abbr" aria-hidden="true">RD</span></a>
+      <a href="#" class="nav-link nav-sub-link hidden" data-page="ledger" data-kind="elec" data-perm="store:elec"><span class="nav-dot" aria-hidden="true"></span><span class="label">Electrical</span><span class="nav-abbr" aria-hidden="true">EL</span></a>
+      <a href="#" class="nav-link nav-sub-link hidden" data-page="ledger" data-kind="maint" data-perm="store:maint"><span class="nav-dot" aria-hidden="true"></span><span class="label">Maintenance</span><span class="nav-abbr" aria-hidden="true">MT</span></a>
+      <a href="#" class="nav-link nav-sub-link hidden" data-page="ledger" data-kind="hr" data-perm="store:hr"><span class="nav-dot" aria-hidden="true"></span><span class="label">HR &amp; Canteen</span><span class="nav-abbr" aria-hidden="true">HC</span></a>
       </div>
     </div>
     <div class="nav-group" data-group="tools">
@@ -2708,6 +2762,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
 
       <div id="dbWaiting"></div>
       <div class="db-kpis" id="dbKpis"></div>
+      <div id="dbStores"></div>
 
       <div class="db-grid">
         <div class="db-card span-8">
@@ -2886,6 +2941,172 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
       </div>
     </section>
 
+    <section class="page page-grid store-page hidden" id="page-rd">
+      <div class="page-head"><h2>R&amp;D Store</h2><p>Development material: raw material, finished goods or trade items kept for R&amp;D.</p></div>
+      <div class="filter-bar">
+        <div class="toolbar">
+          <input type="search" id="rdSearch" placeholder="Search ID, code or name…">
+          <button type="button" class="btn-ghost filter-toggle" data-ft="rd" aria-expanded="false" aria-controls="page-rd"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Filters<span class="ft-count"></span></button>
+          <select id="rdCategoryFilter" multiple></select>
+          <select id="rdSubCategoryFilter" data-sort="none" multiple></select>
+          <select id="rdStatusFilter" data-sort="none" multiple>
+            <option value="All">All statuses</option><option value="NeedsAttention">Needs attention</option>
+            <option value="OK">OK</option><option value="Low">Low</option><option value="Critical">Critical</option><option value="Out of Stock">Out of stock (no minimum)</option><option value="No Activity">No activity</option>
+          </select>
+          <label class="check-inline"><input type="checkbox" id="rdShowInactive"> Show inactive</label>
+          <button class="btn-ghost" id="rdExportBtn"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px;margin-right:6px"><path d="M8 2v8m0 0L5 7m3 3l3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12v1.5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5V12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Export</button>
+          <button class="btn-ghost" id="rdResetBtn" title="Clear search and filters" disabled>Reset</button>
+          <button class="btn-ghost" id="rdRefreshBtn">Refresh</button>
+          <span class="freshness-label" id="rdFreshness"></span>
+          <button class="btn-ghost hidden" id="rdImportBtn"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px;margin-right:6px"><path d="M8 10V2m0 0L5 5m3-3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12v1.5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5V12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Import</button>
+          <button class="btn-ghost hidden" id="rdCodeBtn" data-storecode="rd" title="Make a code from the part-code index and put it in this store">From Part codes</button>
+          <button class="btn-primary btn-compact hidden" id="rdAddItemBtn">+ Add item</button>
+        </div>
+        <p class="toolbar-hint">Click a row to receive or issue. Clock icon shows history, pencil edits the item.</p>
+      </div>
+      <div class="grid-panel">
+        <div class="table-scroll">
+          <table class="stock-table">
+            <thead><tr>
+              <th class="sortable" data-col="idNo">ID No.</th>
+              <th class="sortable" data-col="code">Code</th>
+              <th class="sortable" data-col="name">Name</th>
+              <th class="sortable" data-col="category">Category</th>
+              <th class="sortable" data-col="subCategory">Kind</th>
+              <th class="sortable" data-col="balance" style="text-align:right">Balance</th>
+              <th class="sortable" data-col="status">Health / Status</th>
+              <th class="actions-head" style="width: 120px; text-align: center; vertical-align: middle;">Actions</th>
+            </tr></thead>
+            <tbody id="rdTableBody"></tbody>
+          </table>
+        </div>
+          <div class="pagination"><span id="rdPageInfo"></span><div class="btns pager"><button class="btn-ghost pg-end" id="rdFirstBtn" title="First page" aria-label="First page">&laquo; First</button><button class="btn-ghost" id="rdPrevBtn" aria-label="Previous page">&lsaquo; Previous</button><label class="pg-jump">Page <input type="number" id="rdPageInput" min="1" step="1" inputmode="numeric" aria-label="Page number"> of <b id="rdPageCount">1</b></label><button class="btn-ghost" id="rdNextBtn" aria-label="Next page">Next &rsaquo;</button><button class="btn-ghost pg-end" id="rdLastBtn" title="Last page" aria-label="Last page">Last &raquo;</button></div></div>
+      </div>
+    </section>
+
+    <section class="page page-grid store-page hidden" id="page-elec">
+      <div class="page-head"><h2>Electrical Store</h2><p>Electrical items: received here and issued to a person in any department.</p></div>
+      <div class="filter-bar">
+        <div class="toolbar">
+          <input type="search" id="elecSearch" placeholder="Search ID, code or name…">
+          <button type="button" class="btn-ghost filter-toggle" data-ft="elec" aria-expanded="false" aria-controls="page-elec"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Filters<span class="ft-count"></span></button>
+          <select id="elecCategoryFilter" multiple></select>
+          <select id="elecStatusFilter" data-sort="none" multiple>
+            <option value="All">All statuses</option><option value="NeedsAttention">Needs attention</option>
+            <option value="OK">OK</option><option value="Low">Low</option><option value="Critical">Critical</option><option value="Out of Stock">Out of stock (no minimum)</option><option value="No Activity">No activity</option>
+          </select>
+          <label class="check-inline"><input type="checkbox" id="elecShowInactive"> Show inactive</label>
+          <button class="btn-ghost" id="elecExportBtn"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px;margin-right:6px"><path d="M8 2v8m0 0L5 7m3 3l3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12v1.5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5V12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Export</button>
+          <button class="btn-ghost" id="elecResetBtn" title="Clear search and filters" disabled>Reset</button>
+          <button class="btn-ghost" id="elecRefreshBtn">Refresh</button>
+          <span class="freshness-label" id="elecFreshness"></span>
+          <button class="btn-ghost hidden add-btn-spacer" id="elecImportBtn"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px;margin-right:6px"><path d="M8 10V2m0 0L5 5m3-3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12v1.5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5V12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Import</button>
+          <button class="btn-ghost hidden" id="elecCodeBtn" data-storecode="elec" title="Make a code from the part-code index and put it in this store">From Part codes</button>
+          <button class="btn-primary btn-compact hidden" id="elecAddItemBtn">+ Add item</button>
+        </div>
+        <p class="toolbar-hint">Click a row to receive or issue. Clock icon shows history, pencil edits the item.</p>
+      </div>
+      <div class="grid-panel">
+        <div class="table-scroll">
+          <table class="stock-table">
+            <thead><tr>
+              <th class="sortable" data-col="idNo">ID No.</th>
+              <th class="sortable" data-col="code">Code</th>
+              <th class="sortable" data-col="name">Name</th>
+              <th class="sortable" data-col="category">Category</th>
+              <th class="sortable" data-col="balance" style="text-align:right">Balance</th>
+              <th class="sortable" data-col="status">Health / Status</th>
+              <th class="actions-head" style="width: 120px; text-align: center; vertical-align: middle;">Actions</th>
+            </tr></thead>
+            <tbody id="elecTableBody"></tbody>
+          </table>
+        </div>
+          <div class="pagination"><span id="elecPageInfo"></span><div class="btns pager"><button class="btn-ghost pg-end" id="elecFirstBtn" title="First page" aria-label="First page">&laquo; First</button><button class="btn-ghost" id="elecPrevBtn" aria-label="Previous page">&lsaquo; Previous</button><label class="pg-jump">Page <input type="number" id="elecPageInput" min="1" step="1" inputmode="numeric" aria-label="Page number"> of <b id="elecPageCount">1</b></label><button class="btn-ghost" id="elecNextBtn" aria-label="Next page">Next &rsaquo;</button><button class="btn-ghost pg-end" id="elecLastBtn" title="Last page" aria-label="Last page">Last &raquo;</button></div></div>
+      </div>
+    </section>
+
+    <section class="page page-grid store-page hidden" id="page-maint">
+      <div class="page-head"><h2>Maintenance Store</h2><p>Spares and maintenance items: received here and issued to a person in any department.</p></div>
+      <div class="filter-bar">
+        <div class="toolbar">
+          <input type="search" id="maintSearch" placeholder="Search ID, code or name…">
+          <button type="button" class="btn-ghost filter-toggle" data-ft="maint" aria-expanded="false" aria-controls="page-maint"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Filters<span class="ft-count"></span></button>
+          <select id="maintCategoryFilter" multiple></select>
+          <select id="maintStatusFilter" data-sort="none" multiple>
+            <option value="All">All statuses</option><option value="NeedsAttention">Needs attention</option>
+            <option value="OK">OK</option><option value="Low">Low</option><option value="Critical">Critical</option><option value="Out of Stock">Out of stock (no minimum)</option><option value="No Activity">No activity</option>
+          </select>
+          <label class="check-inline"><input type="checkbox" id="maintShowInactive"> Show inactive</label>
+          <button class="btn-ghost" id="maintExportBtn"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px;margin-right:6px"><path d="M8 2v8m0 0L5 7m3 3l3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12v1.5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5V12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Export</button>
+          <button class="btn-ghost" id="maintResetBtn" title="Clear search and filters" disabled>Reset</button>
+          <button class="btn-ghost" id="maintRefreshBtn">Refresh</button>
+          <span class="freshness-label" id="maintFreshness"></span>
+          <button class="btn-ghost hidden add-btn-spacer" id="maintImportBtn"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px;margin-right:6px"><path d="M8 10V2m0 0L5 5m3-3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12v1.5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5V12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Import</button>
+          <button class="btn-ghost hidden" id="maintCodeBtn" data-storecode="maint" title="Make a code from the part-code index and put it in this store">From Part codes</button>
+          <button class="btn-primary btn-compact hidden" id="maintAddItemBtn">+ Add item</button>
+        </div>
+        <p class="toolbar-hint">Click a row to receive or issue. Clock icon shows history, pencil edits the item.</p>
+      </div>
+      <div class="grid-panel">
+        <div class="table-scroll">
+          <table class="stock-table">
+            <thead><tr>
+              <th class="sortable" data-col="idNo">ID No.</th>
+              <th class="sortable" data-col="code">Code</th>
+              <th class="sortable" data-col="name">Name</th>
+              <th class="sortable" data-col="category">Category</th>
+              <th class="sortable" data-col="balance" style="text-align:right">Balance</th>
+              <th class="sortable" data-col="status">Health / Status</th>
+              <th class="actions-head" style="width: 120px; text-align: center; vertical-align: middle;">Actions</th>
+            </tr></thead>
+            <tbody id="maintTableBody"></tbody>
+          </table>
+        </div>
+          <div class="pagination"><span id="maintPageInfo"></span><div class="btns pager"><button class="btn-ghost pg-end" id="maintFirstBtn" title="First page" aria-label="First page">&laquo; First</button><button class="btn-ghost" id="maintPrevBtn" aria-label="Previous page">&lsaquo; Previous</button><label class="pg-jump">Page <input type="number" id="maintPageInput" min="1" step="1" inputmode="numeric" aria-label="Page number"> of <b id="maintPageCount">1</b></label><button class="btn-ghost" id="maintNextBtn" aria-label="Next page">Next &rsaquo;</button><button class="btn-ghost pg-end" id="maintLastBtn" title="Last page" aria-label="Last page">Last &raquo;</button></div></div>
+      </div>
+    </section>
+
+    <section class="page page-grid store-page hidden" id="page-hr">
+      <div class="page-head"><h2>HR &amp; Canteen Store</h2><p>Stationery and canteen items: received here and issued to a person in any department.</p></div>
+      <div class="filter-bar">
+        <div class="toolbar">
+          <input type="search" id="hrSearch" placeholder="Search ID, code or name…">
+          <button type="button" class="btn-ghost filter-toggle" data-ft="hr" aria-expanded="false" aria-controls="page-hr"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Filters<span class="ft-count"></span></button>
+          <select id="hrCategoryFilter" multiple></select>
+          <select id="hrStatusFilter" data-sort="none" multiple>
+            <option value="All">All statuses</option><option value="NeedsAttention">Needs attention</option>
+            <option value="OK">OK</option><option value="Low">Low</option><option value="Critical">Critical</option><option value="Out of Stock">Out of stock (no minimum)</option><option value="No Activity">No activity</option>
+          </select>
+          <label class="check-inline"><input type="checkbox" id="hrShowInactive"> Show inactive</label>
+          <button class="btn-ghost" id="hrExportBtn"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px;margin-right:6px"><path d="M8 2v8m0 0L5 7m3 3l3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12v1.5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5V12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Export</button>
+          <button class="btn-ghost" id="hrResetBtn" title="Clear search and filters" disabled>Reset</button>
+          <button class="btn-ghost" id="hrRefreshBtn">Refresh</button>
+          <span class="freshness-label" id="hrFreshness"></span>
+          <button class="btn-ghost hidden add-btn-spacer" id="hrImportBtn"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px;margin-right:6px"><path d="M8 10V2m0 0L5 5m3-3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12v1.5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5V12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Import</button>
+          <button class="btn-ghost hidden" id="hrCodeBtn" data-storecode="hr" title="Make a code from the part-code index and put it in this store">From Part codes</button>
+          <button class="btn-primary btn-compact hidden" id="hrAddItemBtn">+ Add item</button>
+        </div>
+        <p class="toolbar-hint">Click a row to receive or issue. Clock icon shows history, pencil edits the item.</p>
+      </div>
+      <div class="grid-panel">
+        <div class="table-scroll">
+          <table class="stock-table">
+            <thead><tr>
+              <th class="sortable" data-col="idNo">ID No.</th>
+              <th class="sortable" data-col="code">Code</th>
+              <th class="sortable" data-col="name">Name</th>
+              <th class="sortable" data-col="category">Category</th>
+              <th class="sortable" data-col="balance" style="text-align:right">Balance</th>
+              <th class="sortable" data-col="status">Health / Status</th>
+              <th class="actions-head" style="width: 120px; text-align: center; vertical-align: middle;">Actions</th>
+            </tr></thead>
+            <tbody id="hrTableBody"></tbody>
+          </table>
+        </div>
+          <div class="pagination"><span id="hrPageInfo"></span><div class="btns pager"><button class="btn-ghost pg-end" id="hrFirstBtn" title="First page" aria-label="First page">&laquo; First</button><button class="btn-ghost" id="hrPrevBtn" aria-label="Previous page">&lsaquo; Previous</button><label class="pg-jump">Page <input type="number" id="hrPageInput" min="1" step="1" inputmode="numeric" aria-label="Page number"> of <b id="hrPageCount">1</b></label><button class="btn-ghost" id="hrNextBtn" aria-label="Next page">Next &rsaquo;</button><button class="btn-ghost pg-end" id="hrLastBtn" title="Last page" aria-label="Last page">Last &raquo;</button></div></div>
+      </div>
+    </section>
+
     <section class="page page-grid hidden" id="page-ledger">
       <div class="page-head"><h2 id="ldgHeading">RM Ledger</h2><p id="ldgSub">Every raw-material transaction, newest first.</p></div>
       <div class="filter-bar">
@@ -2894,6 +3115,10 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
             <option value="rm">Raw Material</option>
             <option value="fg">Finished Goods</option>
             <option value="trade">Trade</option>
+            <option value="rd">R&amp;D</option>
+            <option value="elec">Electrical</option>
+            <option value="maint">Maintenance</option>
+            <option value="hr">HR &amp; Canteen</option>
           </select>
           <input type="search" id="ldgSearch" placeholder="Search code, name, reference, remarks…">
           <select id="ldgTypeFilter" data-sort="none" multiple></select>
@@ -2939,6 +3164,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
         <div class="toolbar">
           <input type="search" id="userSearch" placeholder="Search name or username…">
           <button class="btn-ghost btn-compact" id="tierDefaultsBtn">Tier defaults</button>
+          <button class="btn-ghost btn-compact" id="whoToldBtn">Who gets notifications</button>
           <button class="btn-primary btn-compact add-btn-spacer" id="addUserBtn">+ Add person</button>
         </div>
       </div>
@@ -3108,6 +3334,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
             <div class="db-card-head"><div><h3 class="db-card-title">What it does</h3></div></div>
             <ul>
               <li>Keeps raw material (RM), finished goods (FG) and Trade stock, item by item, with live balances and Low / Critical alerts.</li>
+              <li>The R&amp;D, Electrical, Maintenance and HR &amp; Canteen stores work the same way, for the people an Admin gives them to.</li>
               <li>Records every receipt, issue, production, dispatch, purchase, return, scrap and adjustment in a ledger that is never edited away: mistakes are reversed, not deleted.</li>
               <li>Shows each item’s full history, with invoices and photos attached to entries.</li>
               <li>Sends a daily stock workbook by email, and closes the books each financial year into an archive.</li>
@@ -3204,7 +3431,8 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
       <div class="form-grid">
         <div class="field"><label for="txnType">Transaction type</label><select id="txnType" data-sort="none" class="no-combo" required></select><div class="hint lot-hint hidden" id="txnLotHint"></div></div>
         <div class="field"><label for="txnQty">Quantity</label><div class="input-with-unit"><input type="number" id="txnQty" step="any" required><span class="input-unit hidden" id="txnQtyUnit"></span></div><div class="hint" id="txnQtyHint"></div><div class="modal-warn field-warn" id="txnWarn"></div></div>
-        <div class="field"><label for="txnDept">Department</label><select id="txnDept" required></select></div>
+        <div class="field"><label for="txnDept" id="txnDeptLabel">Department</label><select id="txnDept" required></select></div>
+        <div class="field hidden" id="txnToField"><label for="txnTo">Issued to (person)</label><input type="text" id="txnTo" maxlength="80" autocomplete="off" list="txnToList" placeholder="Name of the person"><datalist id="txnToList"></datalist></div>
         <div id="txnOrderBox" class="txn-order span-2 hidden" aria-live="polite"></div>
         <div class="field hidden" id="txnDateField"><label for="txnDate">Entry date</label><input type="date" id="txnDate"><div class="hint" id="txnDateHint">Today. Pick an earlier day only when the paperwork is late.</div></div>
         <div class="field" id="txnRateField"><label for="txnRate">Rate (optional)</label><input type="number" id="txnRate" step="any" min="0"><div class="hint" id="txnRateHint"></div></div>
@@ -3282,7 +3510,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
     </div>
     <form id="itemForm">
       <div class="form-grid">
-        <div class="field"><label for="itemCode">Code</label><input type="text" id="itemCode" data-caps required></div>
+        <div class="field"><label for="itemCode">Code</label><input type="text" id="itemCode" data-caps required><div class="hint hidden" id="itemCodeHint"></div></div>
         <div id="itemFieldsMain" class="grid-passthrough"></div>
       </div>
       <details id="itemFieldsMoreWrap" class="hidden"><summary>More details</summary><div id="itemFieldsMore" class="form-grid"></div></details>
@@ -3426,6 +3654,19 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
   </div>
 </div>
 
+<div class="modal-backdrop hidden" id="toldModal" data-form="1">
+  <div class="modal told-modal">
+    <div class="modal-drag-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <div><div class="modal-eyebrow">NOTIFICATIONS</div><h3>Who gets what</h3><div class="muted">Open one and tick the people. In the bell and on the phone, or by mail where it says so.</div></div>
+      <button class="icon-btn" id="toldCloseBtn" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="told-list" id="toldList"></div>
+    <div class="modal-error" id="toldError"></div>
+    <div class="modal-actions"><button type="button" class="btn-ghost" id="toldCancelBtn">Cancel</button><button type="button" class="btn-primary" id="toldSaveBtn" disabled>Save</button></div>
+  </div>
+</div>
+
 <div class="modal-backdrop hidden" id="fixModal" data-form="1">
   <div class="modal">
     <div class="modal-head">
@@ -3502,7 +3743,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
 /* =========================================================================
    CONFIG & PWA SETUP
    ========================================================================= */
-const APP_VERSION = '3.45.1';
+const APP_VERSION = '3.46.0';
 const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbzs_aW0G-NvVvs-_Yk41d4esq1lkKVBTzQEQTrbbIKe7kQfoYdXD3cuhd6Wt2UQ6MU0/exec';
 const COMPANY_NAME = 'CALGAS CAPACITORS';
 const COMPANY_LOGO_ICON_URL = './logo/icon-192.png';
@@ -4663,8 +4904,9 @@ const CalgasNav = (function () {
         (P.customers || []).map((c) => rec('od', 'people', c.Name, [c.Bill_City, c.GSTIN].filter(Boolean).join(' · '), 'Customer', '#/customers'))
         // A product: every order that has it.
         , products(P)),
-    stock: (P) => [['fgMaster', 'FG', 'fg'], ['rmMaster', 'RM', 'rm'], ['tradeMaster', 'Trade', 'trade']].reduce((a, k) => a.concat((P[k[0]] || []).filter((r) => !/^(false|no|0)$/i.test(String(r.Active))).map((r) => {
-      const code = r[k[1] + '_Code'] || r.Trade_Code || r.Code; return code ? rec('stock', 'box', code, r[k[1] + '_Name'] || r.Trade_Name || '', k[1] + ' item', '#item=' + k[2] + ':' + encodeURIComponent(code)) : null; }).filter(Boolean)), [])
+    stock: (P) => [['fgMaster', 'FG', 'fg'], ['rmMaster', 'RM', 'rm'], ['tradeMaster', 'Trade', 'trade'],
+        ['rdMaster', 'R&D', 'rd'], ['elecMaster', 'Electrical', 'elec'], ['maintMaster', 'Maintenance', 'maint'], ['hrMaster', 'HR & Canteen', 'hr']].reduce((a, k) => a.concat((P[k[0]] || []).filter((r) => !/^(false|no|0)$/i.test(String(r.Active))).map((r) => {
+      const code = r[k[1] + '_Code'] || r.Trade_Code || r.Item_Code || r.Code; return code ? rec('stock', 'box', code, r[k[1] + '_Name'] || r.Trade_Name || r.Item_Name || '', k[1] + ' item', '#item=' + k[2] + ':' + encodeURIComponent(code)) : null; }).filter(Boolean)), [])
       .concat(((P.indents && P.indents.indents) || []).map((i) => rec('stock', 'slip', i.Indent_No, [i.Department, i.Batch_No, i.Status].filter(Boolean).join(' · '), 'Indent', '#notif=' + encodeURIComponent('indent:' + i.Indent_No))).reverse())
   };
   function prep(l) { l.forEach((x) => { if (x.k === undefined) { x.t = norm(x.title); x.k = x.t + ' ' + norm(x.sub) + ' ' + norm(x.more); } }); return l; }
@@ -4779,8 +5021,8 @@ CalgasShell.init({
 // The app switcher and search (shared/calgas-nav.js), once the page is there.
 document.addEventListener('DOMContentLoaded', function () {
   CalgasNav.init({ app: 'stock', appId: 'stock', brand: '.rail-brand', searchHost: '#searchHost', placeholder: 'Search or jump to',
-    user: function () { return state.session && state.session.username; }, parts: function () { return state.booted ? { fgMaster: state.fgMaster, rmMaster: state.rmMaster, tradeMaster: state.tradeMaster, indents: indentView.data } : {}; },
-    go: function (h) { if (/^#item=/.test(h)) { const p = decodeURIComponent(h.slice(6)).match(/^(rm|fg|trade):(.+)$/); openItemCard(p[1], p[2]); } else openNotifLink(decodeURIComponent(h.replace(/^#notif=/, ''))); },
+    user: function () { return state.session && state.session.username; }, parts: function () { return state.booted ? { fgMaster: state.fgMaster, rmMaster: state.rmMaster, tradeMaster: state.tradeMaster, rdMaster: state.rdMaster, elecMaster: state.elecMaster, maintMaster: state.maintMaster, hrMaster: state.hrMaster, indents: indentView.data } : {}; },
+    go: function (h) { if (/^#item=/.test(h)) { const p = decodeURIComponent(h.slice(6)).match(/^(rm|fg|trade|rd|elec|maint|hr):(.+)$/); openItemCard(p[1], p[2]); } else openNotifLink(decodeURIComponent(h.replace(/^#notif=/, ''))); },
     blocked: function () { return !state.booted || !!document.querySelector('.modal-backdrop:not(.hidden)'); },
     // Whatever this person's menu shows, by its own names.
     pages: function () {
@@ -4905,8 +5147,55 @@ const TRADE_CONFIG_UI = {
     { key: 'Supplier', label: 'Usual supplier', type: 'select', dropdownSource: 'Supplier', allowNew: true, newList: 'Suppliers', options: [], section: 'more' }
   ]
 };
-const STOCK_KINDS = ['rm', 'fg', 'trade'];
-function uiConfig(key) { return key === 'fg' ? FG_CONFIG_UI : key === 'trade' ? TRADE_CONFIG_UI : RM_CONFIG_UI; }
+/* ---- The stores (3.46.0) ----
+   R&D, Electrical, Maintenance and HR & Canteen: each a stock of its own on
+   the same engine, open to Admins and to whoever is given it in Team &
+   Access. Items get the store's own codes here, or an indexed one from Part
+   codes; what goes out is issued to a named person. */
+function storeConfigUi(key, tab, label, prefix, noun) {
+  const fields = [
+    { key: 'Item_Name', label: 'Name', type: 'text', required: true },
+    { key: 'Category', label: 'Category', type: 'select', dropdownSource: tab + '_Category', allowNew: true, newList: label + ' categories', options: [], required: true },
+    { key: 'Unit', label: 'Unit', type: 'select', dropdownSource: 'Unit', options: [], required: true },
+    { key: 'ReorderLevel', label: 'Minimum quantity', type: 'number' },
+    { key: 'StandardCost', label: 'Purchase cost', type: 'number' },
+    { key: 'HSN_Code', label: 'HSN code', type: 'text' },
+    { key: 'GST_Percent', label: 'GST %', type: 'number' },
+    { key: 'Supplier', label: 'Usual supplier', type: 'select', dropdownSource: 'Supplier', allowNew: true, newList: 'Suppliers', options: [], section: 'more' }
+  ];
+  const c = {
+    store: true, key: key, tab: tab, codeField: 'Item_Code', idField: 'ID_No.', nameField: 'Item_Name', categoryField: 'Category', idPrefix: prefix,
+    label: label, longName: label + ' Store', longLabel: (label + ' store').toUpperCase(), itemNoun: noun, catLabel: 'Category', catDropdown: tab + '_Category', catAll: 'All categories',
+    firstInType: 'Receipt', supplierTypes: ['Receipt', 'Return to supplier'],
+    viewPerm: 'stock.' + key + '.view', postPerm: 'stock.' + key + '.post', itemsPerm: 'stock.' + key + '.items', retirePerm: 'stock.' + key + '.items',
+    masterAction: 'get' + tab + 'Master', stockAction: 'get' + tab + 'CurrentStock', updateTxnAction: 'update' + tab + 'Transaction',
+    reverseTxnAction: 'reverse' + tab + 'Transaction', recalcAction: 'recalculate' + tab + 'Stock', bulkAction: 'bulkAdd' + tab + 'Items',
+    ledgerTitle: label + ' Ledger', ledgerSub: 'Every entry in the ' + label + ' Store, newest first.',
+    unitField: 'Unit', reorderField: 'ReorderLevel',
+    txnTypes: ['Receipt', 'Issue', 'Adjustment', 'Return', 'Return to supplier', 'Scrap'], outTypes: ['Issue', 'Return to supplier', 'Scrap'], inTypes: ['Receipt', 'Return'],
+    addAction: 'add' + tab + 'Transaction', ledgerAction: 'get' + tab + 'Ledger', masterKey: key + 'Master', stockKey: key + 'Stock',
+    addItemAction: 'add' + tab + 'Item', updateItemAction: 'update' + tab + 'Item', deleteItemAction: 'delete' + tab + 'Item', reactivateItemAction: 'reactivate' + tab + 'Item',
+    itemFields: fields
+  };
+  // R&D holds development RM, FG and Trade: which one is on the item.
+  if (key === 'rd') {
+    c.subCategoryField = 'Item_Type'; c.subCategoryLabel = 'Kind';
+    fields.splice(1, 0, { key: 'Item_Type', label: 'Kind of item', type: 'select', fixed: ['RM', 'FG', 'Trade'], options: [], required: true });
+  }
+  return c;
+}
+const STORE_UI = {
+  rd: storeConfigUi('rd', 'RD', 'R&D', 'RD', 'R&D'), elec: storeConfigUi('elec', 'Elec', 'Electrical', 'EL', 'electrical'),
+  maint: storeConfigUi('maint', 'Maint', 'Maintenance', 'MT', 'maintenance'), hr: storeConfigUi('hr', 'HR', 'HR & Canteen', 'HC', 'HR & Canteen')
+};
+const MAIN_KINDS = ['rm', 'fg', 'trade'], STORE_KINDS = Object.keys(STORE_UI), STOCK_KINDS = MAIN_KINDS.concat(STORE_KINDS);
+function uiConfig(key) { return STORE_UI[key] || (key === 'fg' ? FG_CONFIG_UI : key === 'trade' ? TRADE_CONFIG_UI : RM_CONFIG_UI); }
+// RM, FG and Trade are everyone's to see; a store only to who has it.
+function canOpenKind(k) { const c = STORE_UI[k]; return !c || can(c.viewPerm) || can(c.postPerm) || can(c.itemsPerm); }
+function openKinds() { return STOCK_KINDS.filter(canOpenKind); }
+function openStores() { return STORE_KINDS.filter(canOpenKind); }
+// The stores this person may add items to.
+function itemStores() { return STORE_KINDS.filter(function (k) { return can(STORE_UI[k].itemsPerm); }); }
 function renderStockPage(key) { renderStockTable(uiConfig(key)); }
 // Per ledger: someone may look after FG items and not Trade ones.
 function canEditItems(config) { return can(config.itemsPerm); }
@@ -4937,8 +5226,12 @@ const state = {
   rmLastUpdated: null, fgLastUpdated: null, tradeLastUpdated: null,
   userSearch: '', canEditMaster: false, isDarkMode: false
 };
+STORE_KINDS.forEach(function (k) {
+  Object.assign(state, { [k + 'Master']: [], [k + 'Stock']: [], [k + 'Search']: '', [k + 'Category']: [], [k + 'SubCategory']: [], [k + 'Status']: [], [k + 'Page']: 1,
+    [k + 'ShowInactive']: false, [k + 'Sort']: { col: 'idNo', dir: 'asc' }, [k + 'LastUpdated']: null });
+});
 let activeTxnConfig = null, activeTxnClientId = null, txnQtyMinSync = null;
-let activeItemConfig = null, activeItemMode = null, activeItemCode = null;
+let activeItemConfig = null, activeItemMode = null, activeItemCode = null, activeItemTxn = null;
 let activeLedgerConfig = null, activeLedgerCode = null, activeLedgerUnit = '';
 let activeUserMode = null;
 let otpCooldownTimer = null;
@@ -5005,6 +5298,7 @@ const MUTATING_ACTIONS = {
   importPartCodes: true, createPartCode: true, savePartCodeType: true, savePartCodeDetail: true,
   importFgCodes: true, createFgCode: true, saveFgIndexEntry: true, approvePartCode: true, rejectPartCode: true, withdrawPartCode: true
 };
+STORE_KINDS.forEach(function (k) { const c = STORE_UI[k]; [c.addAction, c.updateTxnAction, c.reverseTxnAction, c.recalcAction, c.addItemAction, c.updateItemAction, c.deleteItemAction, c.reactivateItemAction, c.bulkAction].forEach(function (a) { MUTATING_ACTIONS[a] = true; }); });
 
 // Writes that are safe to send again when a reply is lost, because a second
 // copy can't do the work twice: a correction's values are absolute, so a
@@ -5280,7 +5574,7 @@ function loadSession() {
 }
 // The copies kept on this device for instant opening.
 function wipeDeviceCopies() {
-  ['stock_ldg_cache_rm', 'stock_ldg_cache_fg', 'stock_ldg_cache_trade', 'stock_hist_cache', 'stock_boot_cache'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+  STOCK_KINDS.map(ledgerCacheKey).concat(['stock_hist_cache', 'stock_boot_cache']).forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
   forgetLedgersOnDevice();
   if (typeof forgetThumbsOnDevice === 'function') forgetThumbsOnDevice();
 }
@@ -5296,9 +5590,7 @@ function clearSession(opts) {
   if (mine && !(opts && opts.keepDeviceCopy)) CalgasSync.del('data:' + mine);
   try { stopNotifications(); indentView.data = null; indentView.loadedAt = 0; } catch (e) {}
   if (!(opts && opts.keepDeviceCopy)) wipeDeviceCopies();
-  ledgerComplete.rm = ledgerComplete.fg = ledgerComplete.trade = null;
-  ledgerWarming.rm = ledgerWarming.fg = ledgerWarming.trade = null;
-  ledgerViews.rm = ledgerViews.fg = ledgerViews.trade = null;
+  STOCK_KINDS.forEach(function (k) { ledgerComplete[k] = ledgerWarming[k] = ledgerViews[k] = null; });
   ledgerSeq++;  // a load still on its way belongs to the last person
 }
 
@@ -5354,15 +5646,15 @@ let _inFlightCount = 0;
    it runs, in plain words, with how long it has taken; the last few finished
    ones stay below with a tick or the reason they failed. Tap the badge. */
 const syncLog = { seq: 0, running: [], done: [], timer: null };
-const SYNC_KIND = { RM: 'RM', FG: 'FG', Trade: 'Trade' };
+const SYNC_KIND = { RM: 'RM', FG: 'FG', Trade: 'Trade', RD: 'R&D', Elec: 'Electrical', Maint: 'Maintenance', HR: 'HR & Canteen' };
 function syncLabel(action, p) {
   p = p || {};
-  const m = action.match(/^(add|update|reverse|delete)(RM|FG|Trade)Transaction$/);
+  const m = action.match(/^(add|update|reverse|delete)(RM|FG|Trade|RD|Elec|Maint|HR)Transaction$/);
   if (m) {
     const what = [p.txnType, p.code, p.qty !== undefined && p.qty !== '' ? qtyPlain(p.qty) : ''].filter(Boolean).join(' ');
-    return { add: 'Saving ', update: 'Saving a correction to ', reverse: 'Reversing ', 'delete': 'Removing ' }[m[1]] + 'an ' + SYNC_KIND[m[2]] + ' entry' + (what ? ' · ' + what : '');
+    return { add: 'Saving ', update: 'Saving a correction to ', reverse: 'Reversing ', 'delete': 'Removing ' }[m[1]] + (/^(Trade|Maint)$/.test(m[2]) ? 'a ' : 'an ') + SYNC_KIND[m[2]] + ' entry' + (what ? ' · ' + what : '');
   }
-  const ledger = action.match(/^get(RM|FG|Trade)Ledger$/);
+  const ledger = action.match(/^get(RM|FG|Trade|RD|Elec|Maint|HR)Ledger$/);
   if (ledger) return 'Loading the ' + SYNC_KIND[ledger[1]] + ' ledger' + (p.beforeRow ? ' (older entries)' : '');
   const no = p.indentNo ? ' ' + p.indentNo : '';
   const words = {
@@ -5915,6 +6207,7 @@ async function boot(opts) {
   renderTableSkeleton('rmTableBody', 7, 6);
   renderTableSkeleton('fgTableBody', 8, 6);
   renderTableSkeleton('tradeTableBody', 7, 6);
+  STORE_KINDS.forEach(function (k) { renderTableSkeleton(k + 'TableBody', k === 'rd' ? 8 : 7, 6); });
   setStatsLoading();
 
   if (opts.cached) {
@@ -6007,6 +6300,13 @@ function syncItemButtons() {
       return;
     }
     document.getElementById(k + 'AddItemBtn').classList.toggle('hidden', !canEditItems(config));
+    // A store: many at once is an Admin's (it skips the approval), and a code
+    // from the index is offered to whoever may make one.
+    if (config.store) {
+      document.getElementById(k + 'ImportBtn').classList.toggle('hidden', !(state.session && state.session.role === 'Admin'));
+      document.getElementById(k + 'CodeBtn').classList.toggle('hidden', !(canEditItems(config) && (can('stock.partcodes') || (k === 'rd' && (can('stock.partcodes.fg') || can('stock.partcodes.trade'))))));
+      return;
+    }
     document.getElementById(k + 'ImportBtn').classList.toggle('hidden', !(canEditItems(config) && can('stock.import')));
   });
 }
@@ -6031,7 +6331,9 @@ const stockLive = CalgasSync.create({
 });
 function stockParts() {
   const P = stockLive.parts();
-  return Object.assign({}, P.base, { departments: P.departments || [], dropdowns: P.dropdowns || {}, rmMaster: P.rmMaster, fgMaster: P.fgMaster, tradeMaster: P.tradeMaster,
+  const stores = {};
+  STORE_KINDS.forEach(function (k) { stores[k + 'Master'] = P[k + 'Master']; stores[k + 'Stock'] = P[k + 'Stock']; });
+  return Object.assign({}, P.base, stores, { notify: P.notify, departments: P.departments || [], dropdowns: P.dropdowns || {}, rmMaster: P.rmMaster, fgMaster: P.fgMaster, tradeMaster: P.tradeMaster,
     rmStock: P.rmStock, fgStock: P.fgStock, tradeStock: P.tradeStock, rmDev: P.rmDev, fgDev: P.fgDev, itemInfo: P.itemInfo, users: P.users, partCodesWaiting: P.partCodesWaiting });
 }
 // Only what changed is drawn again, and never a page someone is typing on.
@@ -6072,6 +6374,10 @@ function applyBootstrap(data, at) {
   take('rmStock', data.rmStock || []); take('fgStock', data.fgStock || []);
   // An older backend sends no Trade lists; the Trade pages are then simply empty.
   take('tradeMaster', data.tradeMaster || []); take('tradeStock', data.tradeStock || []);
+  // Only sent to people who may open them.
+  STORE_KINDS.forEach(function (k) { take(k + 'Master', data[k + 'Master'] || []); take(k + 'Stock', data[k + 'Stock'] || []); });
+  // Which notifications this person has on; the menu counts follow them.
+  state.notify = data.notify || null;
   state.departments = data.departments;
   if (JSON.stringify(state.dropdowns || {}) !== JSON.stringify(data.dropdowns || {})) changed.dropdowns = true;
   state.dropdowns = data.dropdowns || {};
@@ -6094,9 +6400,9 @@ function applyBootstrap(data, at) {
     if (infoChanged) changed.itemInfo = true;
   } else if (!state.itemInfo) state.itemInfo = {};
   if (state.session && typeof loadItemThumbs === 'function') setTimeout(function () { loadItemThumbs(); if (changed.itemInfo) refreshItemViews(); }, 0);
-  syncPcWaiting();
+  syncPcWaiting(); syncIndentBadge();
   const when = at ? new Date(at) : new Date();
-  state.rmLastUpdated = when; state.fgLastUpdated = when; state.tradeLastUpdated = when;
+  STOCK_KINDS.forEach(function (k) { state[k + 'LastUpdated'] = when; });
   if (Object.keys(changed).length) invalidateMergeCache();
   syncPermLinks();
   return changed;
@@ -6141,6 +6447,7 @@ function timeAgo(date) {
   const mins = Math.floor(secs / 60);
   if (mins < 60) return mins + (mins === 1 ? ' min ago' : ' mins ago');
   const hrs = Math.floor(mins / 60);
+  if (hrs >= 48) return Math.floor(hrs / 24) + ' days ago';
   return hrs + (hrs === 1 ? ' hr ago' : ' hrs ago');
 }
 function updateFreshnessLabel(key) {
@@ -6629,6 +6936,12 @@ function populateCategoryFilters() {
 
   const fgSubCats = buildFilterOptions_(FG_CONFIG_UI.subCategoryDropdown, state.fgMaster, FG_CONFIG_UI.subCategoryField);
   document.getElementById('fgSubCategoryFilter').innerHTML = '<option value="All">All categories</option>' + fgSubCats.map(function (c) { return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>'; }).join('');
+  STORE_KINDS.forEach(function (k) {
+    const c = STORE_UI[k], opt = function (v) { return '<option value="' + escapeHtml(v) + '">' + escapeHtml(v) + '</option>'; }, el = document.getElementById(k + 'CategoryFilter');
+    el.innerHTML = '<option value="All">All categories</option>' + buildFilterOptions_(c.catDropdown, state[c.masterKey], c.categoryField).map(opt).join('');
+    setSelectedValues(el, state[k + 'Category']);
+    if (k === 'rd') { const sub = document.getElementById('rdSubCategoryFilter'); sub.innerHTML = '<option value="All">All kinds</option>' + ['RM', 'FG', 'Trade'].map(opt).join(''); setSelectedValues(sub, state.rdSubCategory); }
+  });
   const tradeCats = buildFilterOptions_('Trade_Category', state.tradeMaster, TRADE_CONFIG_UI.categoryField);
   document.getElementById('tradeCategoryFilter').innerHTML = '<option value="All">All categories</option>' + tradeCats.map(function (c) { return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>'; }).join('');
   // Rebuilding the options clears the ticks; put back what's still ticked.
@@ -6647,7 +6960,7 @@ function emptyStateMessage(config, showInactive) {
   if (stockFiltersOn(config.key)) return 'No items match your filters.';
   const masterHasItems = state[config.masterKey].length > 0;
   if (masterHasItems && !showInactive) return 'All ' + itemLabel + ' items are inactive — turn on "Show inactive" to see them.';
-  if (canEditItems(config)) return 'No ' + itemLabel + ' items yet — use "+ Add ' + config.label + ' item" above to add the first one.';
+  if (canEditItems(config)) return 'No ' + itemLabel + ' items yet — use "+ Add ' + (config.store ? '' : config.label + ' ') + 'item" above to add the first one.';
   return 'No ' + itemLabel + ' items yet.';
 }
 
@@ -6775,11 +7088,11 @@ const dash = readDashPrefs();
 function readDashPrefs() {
   try {
     const v = JSON.parse(localStorage.getItem(DASH_KEY) || '{}') || {};
-    return { scope: STOCK_KINDS.indexOf(v.scope) > -1 ? v.scope : 'all', days: [7, 30, 90].indexOf(v.days) > -1 ? v.days : 30 };
+    return { scope: MAIN_KINDS.indexOf(v.scope) > -1 ? v.scope : 'all', days: [7, 30, 90].indexOf(v.days) > -1 ? v.days : 30 };
   } catch (e) { return { scope: 'all', days: 30 }; }
 }
 function saveDashPrefs() { try { localStorage.setItem(DASH_KEY, JSON.stringify(dash)); } catch (e) {} }
-function dashKinds() { return dash.scope === 'all' ? STOCK_KINDS.slice() : [dash.scope]; }
+function dashKinds() { return dash.scope === 'all' ? MAIN_KINDS.slice() : [dash.scope]; }
 function seriesColor(kind) { return 'var(--series-' + kind + ')'; }
 function ledgerChip(kind) { return '<span class="db-chip"><i style="background:' + seriesColor(kind) + '"></i>' + escapeHtml(uiConfig(kind).label) + '</span>'; }
 function dayStart(t) { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
@@ -6924,6 +7237,7 @@ function renderHome() {
   renderDashIdle(all, ready);
   renderDashShelf();
   renderDashWaiting();
+  renderDashStores();
 }
 
 function syncDashControls() {
@@ -7444,17 +7758,18 @@ function openTxnModal(key, code) {
   // that would be refused on submit. Decided by permission, so it holds for
   // HOD, Management or any role, not only one that happens to be named
   // Supervisor.
-  if (!can('stock.post.any')) { deptSelect.innerHTML = '<option value="' + escapeHtml(state.session.department) + '">' + escapeHtml(state.session.department) + '</option>'; deptSelect.disabled = true; } 
+  if (!can('stock.post.any') && !activeTxnConfig.store) { deptSelect.innerHTML = '<option value="' + escapeHtml(state.session.department) + '">' + escapeHtml(state.session.department) + '</option>'; deptSelect.disabled = true; } 
   else {
     deptSelect.disabled = false;
     // Only departments stock is booked to — not Admin, Management or
     // Manager, which are tiers of people rather than places material goes.
-    const places = stockDepartments();
+    // One of the stores issues to every department.
+    const places = activeTxnConfig.store ? (state.departments || []) : stockDepartments();
     deptSelect.innerHTML = places.map(function (d) { return '<option value="' + escapeHtml(d.name) + '">' + escapeHtml(d.name) + '</option>'; }).join('');
     deptSelect.value = defaultStockDepartment(places);
   }
 
-  ['txnQty', 'txnRate', 'txnReference', 'txnRemarks', 'txnSupplier', 'txnInvoiceNo', 'txnInvoiceDate', 'txnLotNo', 'txnExpiry', 'txnError', 'txnWarn'].forEach(id => { document.getElementById(id).value = ''; document.getElementById(id).textContent = ''; });
+  ['txnQty', 'txnTo', 'txnRate', 'txnReference', 'txnRemarks', 'txnSupplier', 'txnInvoiceNo', 'txnInvoiceDate', 'txnLotNo', 'txnExpiry', 'txnError', 'txnWarn'].forEach(id => { document.getElementById(id).value = ''; document.getElementById(id).textContent = ''; });
 
   // Pick a supplier or type a new one (3.33): the Dropdowns tab's list in its
   // own order, then any other name already on this ledger's receipts, with
@@ -7543,12 +7858,27 @@ function updateTxnFormVisibility() {
   document.getElementById('txnInvoiceNoLabel').textContent = supplierReturn ? 'Original invoice no (optional)' : 'Invoice No';
   document.getElementById('txnReferenceLabel').textContent = supplierReturn ? 'Debit note / return challan no.' : 'Reference (optional)';
   document.getElementById('txnReference').placeholder = supplierReturn ? 'e.g. DN-0123' : 'PO / work order / invoice #';
-  document.getElementById('txnRemarksLabel').textContent = type === 'Scrap' ? 'Reason for scrapping'
+  // A store gives things out to a named person.
+  const toStore = !!(activeTxnConfig && activeTxnConfig.store && type === 'Issue');
+  document.getElementById('txnToField').classList.toggle('hidden', !toStore);
+  document.getElementById('txnTo').required = toStore;
+  if (toStore) document.getElementById('txnToList').innerHTML = issuedToNames(activeTxnConfig.key).map(function (n) { return '<option value="' + escapeHtml(n) + '"></option>'; }).join('');
+  document.getElementById('txnDeptLabel').textContent = toStore ? 'Issued to (department)' : 'Department';
+  document.getElementById('txnRemarksLabel').textContent = toStore ? 'Purpose (optional)' : type === 'Scrap' ? 'Reason for scrapping'
     : activeTxnConfig && activeTxnConfig.key === 'rm' && type === 'Issue' ? 'Reason for issuing without an indent' : 'Remarks (optional)';
   if (typeof txnQtyMinSync === 'function') txnQtyMinSync();
   if (activeTxnConfig) renderTxnPrice(priceCache[activeTxnConfig.key + ':' + document.getElementById('txnCode').value]);
   validateTxnQty();
   syncTxnOrderBox();
+}
+
+// People things were issued to from this store before, newest first.
+function issuedToNames(kind) {
+  const seen = {}, out = [];
+  ((ledgerComplete[kind] && ledgerComplete[kind].rows) || []).slice().sort(function (a, b) { return b.ts - a.ts; }).forEach(function (r) {
+    const n = r.issuedTo, k = lc(n); if (n && !seen[k]) { seen[k] = 1; out.push(n); }
+  });
+  return out.slice(0, 200);
 }
 
 // Lot and expiry on RM receipts; on taking RM out, the oldest lot on hand (3.27).
@@ -7896,7 +8226,8 @@ async function handleTxnSubmit(e) {
   const entryDate = txnEntryDate();
   if (entryDate === false) { document.getElementById('txnError').textContent = 'The entry date can\u2019t be in the future.'; return; }
   const typeNow = document.getElementById('txnType').value;
-  const missing = typeNow === 'Scrap' && document.getElementById('txnRemarks').value.trim().length < 3 ? 'Say why it is being scrapped.'
+  const missing = activeTxnConfig && activeTxnConfig.store && typeNow === 'Issue' && document.getElementById('txnTo').value.trim().length < 2 ? 'Enter the person it is issued to.'
+    : typeNow === 'Scrap' && document.getElementById('txnRemarks').value.trim().length < 3 ? 'Say why it is being scrapped.'
     : activeTxnConfig && activeTxnConfig.key === 'rm' && typeNow === 'Issue' && document.getElementById('txnRemarks').value.trim().length < 3 ? 'Raw material goes out against an indent (Stock → Indents). To issue without one, give the reason.'
     : typeNow === 'Return to supplier' && !document.getElementById('txnSupplier').value ? 'Pick the supplier it is going back to.'
     : typeNow === 'Return to supplier' && !document.getElementById('txnReference').value.trim() ? 'Put the debit note or return challan number in Reference.'
@@ -7920,6 +8251,7 @@ async function handleTxnSubmit(e) {
   errEl.textContent = ''; setBtnLoading(btn, 'Posting…');
   const config = activeTxnConfig; const code = document.getElementById('txnCode').value; const txnType = document.getElementById('txnType').value;
   const payload = { code: code, txnType: txnType, qty: Number(document.getElementById('txnQty').value), department: document.getElementById('txnDept').value, reference: document.getElementById('txnReference').value, remarks: document.getElementById('txnRemarks').value };
+  if (config.store && txnType === 'Issue') payload.issuedTo = document.getElementById('txnTo').value.trim();
   if (config.key === 'rm' && txnType === 'Issue') { payload.noIndentReason = payload.remarks; payload.remarks = ''; }
   const rateRaw = document.getElementById('txnRate').value; if (rateRaw !== '' && canSeeCosts()) payload.rate = Number(rateRaw);
   if (entryDate) payload.date = entryDate;
@@ -8272,7 +8604,7 @@ function myDepartment() { return (state.session && state.session.department) || 
 // What the buttons offer. The backend checks again for itself.
 function canAttachTo(ledger, department) {
   return can(uiConfig(ledger).postPerm) &&
-         (can('stock.post.any') || String(department || '') === myDepartment());
+         (!!STORE_UI[ledger] || can('stock.post.any') || String(department || '') === myDepartment());
 }
 function canRemoveFrom(department) {
   return can('stock.ledger.edit') && (can('stock.post.any') || String(department || '') === myDepartment());
@@ -8638,7 +8970,7 @@ function renderLedgerRow(r, archived) {
   }
 
   const revOf = asText(r.ReversalOf), revBy = asText(r.ReversedBy);
-  return '<tr class="' + (revBy ? 'is-reversed' : '') + (archived ? ' is-archived' : '') + '"><td class="mono col-date" style="color:var(--ink-soft); font-size:13.5px;">' + dateStr + '</td><td><span class="type-cell">' + '<span class="txn-pill txn-type-' + escapeHtml(txnTypeLower) + '">' + escapeHtml(pillLabel(r.TxnType)) + '</span>' + revTag(revOf, revBy) + (archived ? '' : attachChip(activeLedgerConfig && activeLedgerConfig.key, r.TxnID, Number(r.AttachmentCount) || 0, r.Department)) + '</span>' + lotTag + '</td><td class="col-qty ' + qtyClass + '">' + qtyWithUnit(r.Qty, r.Unit || activeLedgerUnit) + '</td><td class="col-dept">' + escapeHtml(r.Department || '—') + '</td><td class="col-ref">' + refSuppHtml + '</td><td class="col-user" style="color:var(--ink-soft); font-weight:500;">' + escapeHtml(r.EnteredBy || '—') + '</td>' +
+  return '<tr class="' + (revBy ? 'is-reversed' : '') + (archived ? ' is-archived' : '') + '"><td class="mono col-date" style="color:var(--ink-soft); font-size:13.5px;">' + dateStr + '</td><td><span class="type-cell">' + '<span class="txn-pill txn-type-' + escapeHtml(txnTypeLower) + '">' + escapeHtml(pillLabel(r.TxnType)) + '</span>' + revTag(revOf, revBy) + (archived ? '' : attachChip(activeLedgerConfig && activeLedgerConfig.key, r.TxnID, Number(r.AttachmentCount) || 0, r.Department)) + '</span>' + lotTag + '</td><td class="col-qty ' + qtyClass + '">' + qtyWithUnit(r.Qty, r.Unit || activeLedgerUnit) + '</td><td class="col-dept">' + escapeHtml(r.Department || '—') + (r.IssuedTo ? '<small class="ldg-to">' + escapeHtml(r.IssuedTo) + '</small>' : '') + '</td><td class="col-ref">' + refSuppHtml + '</td><td class="col-user" style="color:var(--ink-soft); font-weight:500;">' + escapeHtml(r.EnteredBy || '—') + '</td>' +
     ledgerActionsCell(r.TxnID, activeLedgerConfig && activeLedgerConfig.key, archived || !!(revOf || revBy)) + '</tr>';
 }
 
@@ -8691,7 +9023,7 @@ function rawFromMapped(config, m) {
   const r = { TxnID: m.txnId, Date: when, Timestamp: m.late && m.enteredISO ? m.enteredISO : when, TxnType: m.type, Qty: m.qty,
               Unit: m.unit, Department: m.department, Reference: m.reference, Supplier: m.supplier, InvoiceNo: m.invoiceNo,
               InvoiceDate: m.invoiceDate, Remarks: m.remarks, EnteredBy: m.enteredBy, ReversalOf: m.reversalOf,
-              ReversedBy: m.reversedBy, AttachmentCount: m.attachCount, LotNo: m.lotNo || '', ExpiryDate: m.expiry || '', _row: m.row };
+              ReversedBy: m.reversedBy, AttachmentCount: m.attachCount, LotNo: m.lotNo || '', ExpiryDate: m.expiry || '', IssuedTo: m.issuedTo || '', _row: m.row };
   r[config.codeField] = m.code;
   return r;
 }
@@ -9031,6 +9363,7 @@ function openItemModal(key, code) {
   // older item can't silently rewrite its data.)
   config.itemFields.forEach(function (f) {
     if (f.type !== 'select') return;
+    if (f.fixed) { f.options = f.fixed.slice(); return; }
     f.options = ((state.dropdowns && state.dropdowns[f.dropdownSource]) || []).slice();
     // A list that takes new values also offers the ones already in use.
     if (f.allowNew) master.forEach(function (m) { const v = String(m[f.key] || '').trim(); if (v && f.options.indexOf(v) === -1) f.options.push(v); });
@@ -9042,6 +9375,13 @@ function openItemModal(key, code) {
   document.getElementById('itemModalEyebrow').textContent = config.longLabel + (isEdit && item[config.idField] ? ' · ' + item[config.idField] : '') + ' · ' + (isEdit ? 'EDIT ITEM' : 'NEW ITEM');
   document.getElementById('itemModalTitle').textContent = isEdit ? (item[config.nameField] || code) : 'New item';
   document.getElementById('itemCode').value = isEdit ? code : ''; document.getElementById('itemCode').disabled = isEdit;
+  // A store's own code: anything goes, or none and the store numbers it.
+  const ownCode = !!config.store && !isEdit, asks = ownCode && state.session.role !== 'Admin';
+  document.getElementById('itemCode').required = !ownCode;
+  const codeHint = document.getElementById('itemCodeHint');
+  codeHint.classList.toggle('hidden', !ownCode);
+  codeHint.textContent = ownCode ? 'Any code you use for it, no spaces. Leave it blank and the store gives one, like ' + config.idPrefix + '-00001.' : '';
+  activeItemTxn = ownCode ? newClientTxnId() : null;
 
   let mainHtml = '', moreHtml = '';
   config.itemFields.filter(visibleItemField).forEach(function (f) {
@@ -9050,13 +9390,14 @@ function openItemModal(key, code) {
     if (!isEdit && f.key === 'HSN_Code' && (key === 'fg' || key === 'trade')) val = FG_DEFAULT_HSN;
     const html = renderField_(f, val); if (f.section === 'more') moreHtml += html; else mainHtml += html;
   });
+  if (asks) mainHtml += '<div class="field full"><label for="itemField_note">Note for the Admin</label><input type="text" id="itemField_note" data-key="note" maxlength="300" placeholder="Optional: what it is for"><div class="hint">An Admin approves a new item before it is in the store. You’ll get a notification either way.</div></div>';
   document.getElementById('itemFieldsMain').innerHTML = mainHtml; document.getElementById('itemFieldsMore').innerHTML = moreHtml; document.getElementById('itemFieldsMoreWrap').classList.toggle('hidden', !moreHtml);
   fillItemGstSplit();
   if (key === 'fg') itemBomTools();
 
   const deleteBtn = document.getElementById('itemDeleteBtn');
   if (isEdit && can(config.retirePerm)) { const active = isActiveValue(item.Active); deleteBtn.classList.remove('hidden'); deleteBtn.textContent = active ? 'Deactivate' : 'Reactivate'; deleteBtn.classList.toggle('positive', !active); deleteBtn.dataset.mode = active ? 'deactivate' : 'reactivate'; } else { deleteBtn.classList.add('hidden'); }
-  document.getElementById('itemSubmit').textContent = isEdit ? 'Save changes' : 'Create item'; document.getElementById('itemError').textContent = '';
+  document.getElementById('itemSubmit').textContent = isEdit ? 'Save changes' : asks ? 'Send for approval' : 'Create item'; document.getElementById('itemError').textContent = '';
   document.getElementById('itemModal').classList.remove('hidden'); document.getElementById('itemCode').focus();
 }
 document.addEventListener('input', function (e) { if (e.target && (e.target.id === 'itemField_GST_Percent' || e.target.id === 'itemField_IGST')) fillItemGstSplit(); });
@@ -9097,16 +9438,29 @@ function itemBomTools() {
 function closeItemModal() { document.getElementById('itemModal').classList.add('hidden'); activeItemConfig = null; activeItemMode = null; activeItemCode = null; }
 async function handleItemSubmit(e) {
   e.preventDefault(); const config = activeItemConfig; const errEl = document.getElementById('itemError'); const btn = document.getElementById('itemSubmit');
-  errEl.textContent = ''; setBtnLoading(btn, activeItemMode === 'add' ? 'Creating…' : 'Saving…');
-  const code = document.getElementById('itemCode').value.trim(); const params = {}; params[config.codeField] = code;
+  errEl.textContent = ''; const submitLabel = btn.textContent; setBtnLoading(btn, activeItemMode === 'add' ? 'Creating…' : 'Saving…');
+  let code = document.getElementById('itemCode').value.trim(); const params = {}; params[config.codeField] = code;
   document.querySelectorAll('#itemFieldsMain [data-key], #itemFieldsMore [data-key]').forEach(function (el) { params[el.dataset.key] = el.value; });
   try {
     const addedNote = function (r) { return r && r.learned && r.learned.length ? ' · ' + r.learned.map(function (l) { return l.value; }).join(', ') + ' added to the list' : ''; };
-    if (activeItemMode === 'add') { const r = await api(config.addItemAction, params); Object.assign(params, (r && r.item) || {}); noteLearned(r && r.learned); const row = Object.assign({}, params); row.Active = true; if (r && r.idNo) row[config.idField] = r.idNo; state[config.masterKey].push(row); toast('Added ' + code + addedNote(r)); } 
+    if (activeItemMode === 'add' && config.store) {
+      params.clientTxnId = activeItemTxn;
+      const r = await api(config.addItemAction, params);
+      noteLearned(r.learned);
+      if (r.pending) {
+        toast(r.code + ' sent for approval (' + r.requestId + '). The Admins have been told.');
+        api('sendPendingPush', {}).catch(function () {});
+      } else {
+        delete params.clientTxnId; delete params.note;
+        code = r.code; params[config.codeField] = code; params[config.nameField] = r.name;
+        if (!state[config.masterKey].some(function (m) { return m[config.codeField] === code; })) state[config.masterKey].push(Object.assign({}, params, r.item || {}, { Active: true, [config.idField]: r.idNo }));
+        toast('Added ' + code + ' to the ' + config.longName + addedNote(r));
+      }
+    } else if (activeItemMode === 'add') { const r = await api(config.addItemAction, params); Object.assign(params, (r && r.item) || {}); noteLearned(r && r.learned); const row = Object.assign({}, params); row.Active = true; if (r && r.idNo) row[config.idField] = r.idNo; state[config.masterKey].push(row); toast('Added ' + code + addedNote(r)); } 
     else { const r = await api(config.updateItemAction, params); Object.assign(params, (r && r.item) || {}); noteLearned(r && r.learned); const list = state[config.masterKey]; const idx = list.findIndex(function (m) { return m[config.codeField] === code; }); if (idx > -1) Object.assign(list[idx], params); toast('Saved ' + code + addedNote(r)); }
     invalidateMergeCache();
     closeItemModal(); populateCategoryFilters(); renderStockPage(config.key); renderHome();
-  } catch (err) { errEl.textContent = err.message; } finally { clearBtnLoading(btn, activeItemMode === 'add' ? 'Create item' : 'Save changes'); }
+  } catch (err) { errEl.textContent = err.message; } finally { clearBtnLoading(btn, submitLabel); }
 }
 async function handleItemDelete() {
   const config = activeItemConfig; const code = activeItemCode; const mode = document.getElementById('itemDeleteBtn').dataset.mode; if (!code) return;
@@ -9290,7 +9644,8 @@ let activeFixTxn = null;
 function canFixLedger() { return can('stock.ledger.edit') || can('stock.ledger.delete'); }
 
 function ledgerActionsCell(txnId, key, locked) {
-  if (!canFixLedger() || !txnId || locked) return canFixLedger() ? '<td class="ledger-actions-col"></td>' : '';
+  const store = STORE_UI[key];
+  if (!canFixLedger() || !txnId || locked || (store && !can(store.postPerm))) return canFixLedger() ? '<td class="ledger-actions-col"></td>' : '';
   return '<td class="ledger-actions-col" style="text-align:center;white-space:nowrap">' +
     (can('stock.ledger.edit')
       ? '<button class="pc-act" data-fix-edit="' + escapeHtml(txnId) + '" data-key="' + escapeHtml(key || 'rm') + '" title="Correct this entry" aria-label="Correct this entry">' + PC_ICON.edit + '</button>'
@@ -9629,7 +9984,7 @@ function saveLedgerToDevice(kind, rows) {
 function restoreLedgersFromDevice() {
   if (!state.session) return Promise.resolve();
   const user = state.session.username;
-  const read = Promise.all(STOCK_KINDS.map(function (kind) {
+  const read = Promise.all(openKinds().map(function (kind) {
     if (ledgerComplete[kind]) return null;
     return ldbDo('readonly', function (st) { return st.get(ldbKey(kind)); }).then(function (c) {
       if (!c || c.user !== user || !Array.isArray(c.rows) || Date.now() - c.at > LDB_MAX_AGE || ledgerComplete[kind]) return;
@@ -9693,7 +10048,7 @@ function mapLedgerRows(config, rows) {
       category: catByCode[r[config.codeField]] || '',
       txnId: r.TxnID || '', attachCount: Number(r.AttachmentCount) || 0, row: Number(r._row) || 0,
       type: r.TxnType || '', qty: Number(r.Qty) || 0, unit: r.Unit || unitByCode[r[config.codeField]] || '',
-      department: asText(r.Department), reference: asText(r.Reference),
+      department: asText(r.Department), issuedTo: asText(r.IssuedTo), reference: asText(r.Reference),
       supplier: asText(r.Supplier), invoiceNo: asText(r.InvoiceNo),
       invoiceDate: r.InvoiceDate ? String(r.InvoiceDate).substring(0, 10) : '',
       remarks: asText(r.Remarks), enteredBy: asText(r.EnteredBy),
@@ -9766,7 +10121,7 @@ function restoreLedgerView(kind) {
 }
 
 function switchLedgerKind(kind) {
-  kind = STOCK_KINDS.indexOf(kind) > -1 ? kind : 'rm';
+  kind = STOCK_KINDS.indexOf(kind) > -1 && canOpenKind(kind) ? kind : 'rm';
   if (kind !== state.ledgerKind) {
     saveLedgerView();
     state.ledgerKind = kind;
@@ -10003,7 +10358,9 @@ let ledgerWarmTimer = null;
 function warmLedgers() {
   clearTimeout(ledgerWarmTimer);
   ledgerWarmTimer = setTimeout(function () {
-    STOCK_KINDS.forEach(function (kind) {
+    openKinds().forEach(function (kind) {
+      // A store with nothing in it yet has no history to fetch.
+      if (STORE_UI[kind] && !state[kind + 'Stock'].length) return;
       const full = ledgerComplete[kind];
       if (ledgerWarming[kind] || (full && Date.now() - full.at < LEDGER_STALE_MS)) return;
       // The Ledger page is already loading this one in full.
@@ -10088,7 +10445,7 @@ function renderLedgerPage() {
       '<td class="ldg-name" data-label="Name"><span class="cell-clip" title="' + escapeHtml(r.name || '') + '">' + escapeHtml(r.name || '—') + '</span></td>' +
       '<td class="ldg-type" data-label="Type"><span class="type-cell"><span class="txn-pill ' + cls + '">' + escapeHtml(pillLabel(r.type)) + '</span>' + revTag(r.reversalOf, r.reversedBy) + attachChip(state.ledgerKind, r.txnId, r.attachCount, r.department) + '</span></td>' +
       '<td class="mono num ldg-qty" data-label="Qty">' + qtyWithUnit(r.qty, r.unit) + '</td>' +
-      '<td class="ldg-dept" data-label="Department"><span class="cell-clip" title="' + escapeHtml(r.department || '') + '">' + escapeHtml(r.department || '—') + '</span></td>' +
+      '<td class="ldg-dept" data-label="Department"><span class="cell-clip" title="' + escapeHtml(r.department || '') + '">' + escapeHtml(r.department || '—') + '</span>' + (r.issuedTo ? '<small class="ldg-to" title="Issued to ' + escapeHtml(r.issuedTo) + '">' + escapeHtml(r.issuedTo) + '</small>' : '') + '</td>' +
       '<td class="ldg-ref" data-label="Reference"><span class="cell-clip" title="' + escapeHtml(r.reference || '') + '">' + escapeHtml(r.reference || '—') + '</span></td>' +
       '<td class="ldg-user" data-label="Entered by"><span class="cell-clip" title="' + escapeHtml(r.enteredBy || '') + '">' + escapeHtml(r.enteredBy || '—') + '</span></td>' +
       ledgerActionsCell(r.txnId, state.ledgerKind, !!(r.reversalOf || r.reversedBy)) +
@@ -10120,6 +10477,7 @@ async function exportLedgerPageToExcel() {
       { key: 'type', label: 'Type', width: 90 },
       { key: 'qty', label: 'Qty', width: 80, numFmt: '#,##0', align: 'right' },
       { key: 'department', label: 'Department', width: 110 },
+      ...(config.store ? [{ key: 'issuedTo', label: 'Issued to', width: 140 }] : []),
       { key: 'reference', label: 'Reference', width: 150 },
       { key: 'supplier', label: 'Supplier', width: 150 },
       { key: 'invoiceNo', label: 'Invoice No', width: 100 },
@@ -10596,7 +10954,8 @@ function readPermGrid(container) {
 // these are the only switches shown.
 // (3.43.0) The Batch Card Tracker mails too, so an Admin can tick them for
 // themselves on that app's view; the same list as the server's.
-const SUBSCRIPTION_KEYS = ['stock.mail.rm', 'stock.mail.fg', 'stock.mail.trade', 'bct.pqa.alerts', 'bct.daily.summary', 'bct.evening.summary'];
+const SUBSCRIPTION_KEYS = ['stock.mail.rm', 'stock.mail.fg', 'stock.mail.trade', 'bct.pqa.alerts', 'bct.daily.summary', 'bct.evening.summary', 'bct.stuck.alerts',
+                           'stock.notify.partcodes', 'stock.notify.indents', 'stock.notify.stores', 'stock.notify.mine'];
 // Team & Access opened from another app (#access=bct) starts on that app's switches.
 let accessAppStart = 'stock';
 
@@ -10866,12 +11225,12 @@ async function handleSendTestMail() {
    ADMIN — recalculate & EXPORT
    ========================================================================= */
 async function handleRecalc() {
-  const ok = await confirmDialog('This rebuilds current stock from the full ledger for RM, FG and Trade. It can take a moment on a large ledger.', { title: 'Recalculate stock?', confirmText: 'Recalculate', danger: false });
+  const ok = await confirmDialog('This rebuilds current stock from the full ledger for RM, FG, Trade and the stores. It can take a moment on a large ledger.', { title: 'Recalculate stock?', confirmText: 'Recalculate', danger: false });
   if (!ok) return;
   const btn = document.getElementById('adminRecalcBtn'); setBtnLoading(btn, 'Recalculating...');
   try {
     const results = [];
-    for (const k of STOCK_KINDS) results.push(await api(uiConfig(k).recalcAction));
+    for (const k of openKinds()) results.push(await api(uiConfig(k).recalcAction));
     await refreshAllData(); renderHome();
     STOCK_KINDS.forEach(function (k) { if (!document.getElementById('page-' + k).classList.contains('hidden')) renderStockPage(k); });
     const idle = results.reduce(function (n, r) { return n + ((r && r.itemsWithNoActivity) || 0); }, 0);
@@ -10927,6 +11286,8 @@ function permOk(spec) {
   return spec.split(',').every(function (p) {
     p = p.trim();
     if (p === 'admin') return !!(state.session && state.session.role === 'Admin');
+    if (p === 'stores') return openStores().length > 0;
+    if (p.indexOf('store:') === 0) return canOpenKind(p.slice(6));
     if (p === 'items') return STOCK_KINDS.some(function (k) { return can(uiConfig(k).itemsPerm); });
     if (p === 'indents') return canIndents();
     // Part codes (3.36.0): any of the three ticks opens the page.
@@ -10943,7 +11304,7 @@ function syncPermLinks() {
     if (links.length) g.classList.toggle('hidden', links.every(function (a) { return a.classList.contains('hidden'); }));
   });
 }
-const PAGE_PERMS = { count: 'stock.count', reorder: 'stock.tool.reorder', costs: 'stock.tool.costs,stock.cost.view,items', dropdowns: 'stock.dropdowns', indents: 'indents', partcodes: 'partcodes', minimums: 'stock.tool.minimums,items' };
+const PAGE_PERMS = { rd: 'store:rd', elec: 'store:elec', maint: 'store:maint', hr: 'store:hr', count: 'stock.count', reorder: 'stock.tool.reorder', costs: 'stock.tool.costs,stock.cost.view,items', dropdowns: 'stock.dropdowns', indents: 'indents', partcodes: 'partcodes', minimums: 'stock.tool.minimums,items' };
 
 function kindSeg(kinds, current, withAll) {
   return (withAll ? ['all'] : []).concat(kinds).map(function (k) {
@@ -10957,7 +11318,7 @@ function qtyPlain(n) { return formatNum(Math.round((Number(n) || 0) * 1000) / 10
 // Out per day over the last `days`, per item, from the ledger loaded after sign-in.
 function dailyUse(kind, days) {
   const rows = dashMoves(kind);
-  if (!rows) return null;
+  if (!rows) return STORE_UI[kind] && !state[kind + 'Stock'].length ? {} : null;
   const config = uiConfig(kind);
   const since = Date.now() - days * DAY_MS;
   const out = {};
@@ -11233,7 +11594,8 @@ function fgDevSet() {
 function readReorderTo() { try { return localStorage.getItem('stock_reorder_to') || ''; } catch (e) { return ''; } }
 
 function reorderRows() {
-  const kinds = reorderView.scope === 'all' ? STOCK_KINDS.slice() : [reorderView.scope];
+  if (reorderView.scope !== 'all' && !canOpenKind(reorderView.scope)) reorderView.scope = 'all';
+  const kinds = reorderView.scope === 'all' ? openKinds() : [reorderView.scope];
   const rows = [];
   let usageReady = true;
   kinds.forEach(function (k) {
@@ -11263,7 +11625,7 @@ function reorderRows() {
           key: key, kind: k, code: i.code, name: i.name || '', unit: i.unit, status: i.status === 'Low' || i.status === 'Critical' ? i.status : 'Needed', onHand: i.balance, minimum: i.reorder,
           perDay: perDay, suggest: suggest, order: hasOwn(reorderView.qty, key) ? reorderView.qty[key] : suggest, forBoms: d ? d.demand : 0,
           forWhat: d ? d.batches.map(function (b) { return b.no; }).concat(d.orderRefs.map(function (o) { return o.no; })).filter(function (v, n, a) { return a.indexOf(v) === n; }).join(', ') : '',
-          supplier: String((k === 'trade' && m.Supplier) || (p && p.supplier) || (sup[i.code] && sup[i.code].name) || ''),
+          supplier: String(((k === 'trade' || config.store) && m.Supplier) || (p && p.supplier) || (sup[i.code] && sup[i.code].name) || ''),
           rate: p && p.rate ? Number(p.rate) : (std > 0 ? std : 0)
         });
       });
@@ -11284,7 +11646,7 @@ function renderReorderPage() {
     : 'Everything at or below its minimum quantity, or short for the open batches and orders, grouped by supplier, with how much to order.';
   if ((reorderView.scope === 'all' || reorderView.scope === 'rm' || plan) && !bomDemand.loading && !bomDemand.err && (!bomDemand.data || Date.now() - bomDemand.at > 120000)) loadBomDemand(false);
   if (plan) { document.getElementById('reorderExportBtn').classList.toggle('hidden', !can('stock.export')); renderReorderPlan(); return; }
-  document.getElementById('reorderKind').innerHTML = kindSeg(STOCK_KINDS, reorderView.scope, true);
+  document.getElementById('reorderKind').innerHTML = kindSeg(openKinds(), reorderView.scope, true);
   document.querySelectorAll('#reorderCover [data-cover]').forEach(function (b) { b.classList.toggle('is-on', Number(b.dataset.cover) === reorderView.cover); });
   document.getElementById('reorderExportBtn').classList.toggle('hidden', !can('stock.export'));
   document.getElementById('reorderEmailBtn').classList.toggle('hidden', !can('stock.export'));
@@ -11944,7 +12306,8 @@ function renderPcNewNow() {
   if (t && t.isNew && rule === 'Required' && !f.detail) f.detail = '__new';
   const nc = f.cat === '__new', ntNew = f.type === '__new';
   document.getElementById('pcBody').innerHTML = '<div class="pc-new">' +
-    '<div class="db-card">' + pcFormTop('New RM code', 'rm') + '<div class="pc-form">' +
+    '<div class="db-card">' + pcFormTop(f.store ? 'New code for the ' + escapeHtml(STORE_UI[f.store].longName) : 'New RM code', 'rm') + '<div class="pc-form">' +
+      (itemStores().length ? '<div class="field full"><label for="pcfStore">Goes to</label><select id="pcfStore" data-sort="none"><option value="">RM stock</option>' + itemStores().map(function (k) { return '<option value="' + k + '"' + (f.store === k ? ' selected' : '') + '>' + escapeHtml(STORE_UI[k].longName) + '</option>'; }).join('') + '</select><div class="hint">' + (f.store ? 'The code follows the index; the item is kept in the ' + escapeHtml(STORE_UI[f.store].longName) + ', not in RM.' : 'Pick a store to keep the item there instead of in RM.') + '</div></div>' : '') +
       '<div class="field"><label for="pcfCat">Category <span class="req">*</span></label><select id="pcfCat" data-add-new="category" data-add-caps="1" data-add-hint="Its code is asked for next. It joins the index when the code is made.">' +
         pcCatOptions(nc ? '' : f.cat) + (nc ? '<option value="__new" selected>' + escapeHtml(pcUp((f.newCat || {}).name) || 'New category') + ' · new</option>' : '') + '</select></div>' +
       '<div class="field"><label for="pcfType">Type <span class="req">*</span></label><select id="pcfType" data-add-new="type" data-add-caps="1" data-add-hint="Its code, size format and detail code are asked for next."' + (f.cat ? '' : ' disabled') + '>' +
@@ -11970,17 +12333,17 @@ function renderPcNewNow() {
       '<div class="field"><label for="pcfGst">GST %</label><input id="pcfGst" type="number" inputmode="decimal" min="0" max="28" step="any" value="' + escapeHtml(f.gst) + '"></div>' +
       (function () { const sp = gstSplit(String(f.gst).trim()); return '<div class="field full"><label>IGST · CGST · SGST %</label><div class="pc-gst3">' + ['IGST', 'CGST', 'SGST'].map(function (k) { return '<label>' + k + '<input id="pcf' + k + '" type="number" readonly tabindex="-1" class="is-derived" title="Worked out from GST %" value="' + escapeHtml(sp[k]) + '"></label>'; }).join('') + '</div><div class="hint">From GST %: IGST is the full rate, CGST and SGST half each.</div></div>'; })() +
       (pcWho().admin ? '' : '<div class="field full"><label for="pcfNote">Note for the Admin</label><input id="pcfNote" maxlength="300" value="' + escapeHtml(f.note) + '" placeholder="Optional: what it is for"></div>') +
-      '<div class="field full"><label class="pc-devcheck"><input type="checkbox" id="pcfDev"' + (f.dev ? ' checked' : '') + '> For a product in development</label><div class="hint">Not part of our standard range yet: the code is kept apart (marked Dev here and in Product Library) until the product goes into production.</div></div>' +
+      (f.store ? '' : '<div class="field full"><label class="pc-devcheck"><input type="checkbox" id="pcfDev"' + (f.dev ? ' checked' : '') + '> For a product in development</label><div class="hint">Not part of our standard range yet: the code is kept apart (marked Dev here and in Product Library) until the product goes into production.</div></div>') +
     '</div></div>' +
     '<div class="db-card pc-prev" id="pcPrev"></div></div>';
-  ['pcfCat', 'pcfType', 'pcfDetail', 'pcfUnit'].forEach(function (id) { const el = document.getElementById(id); if (el) enhanceSelect_(el); });
+  ['pcfCat', 'pcfType', 'pcfDetail', 'pcfUnit', 'pcfStore'].forEach(function (id) { const el = document.getElementById(id); if (el) enhanceSelect_(el); });
   renderPcPreview();
 }
 // Reset (3.37.0): everything entered or picked on the form is cleared, to
 // start a new code afresh. FG & Trade keep the FG / Trade choice.
-const PC_F_EMPTY = { cat: '', type: '', size: '', detail: '', newDetail: '', newMeaning: '', unit: '', min: '', hsn: '', gst: '18', note: '', dev: false, newCat: null, newType: null };
+const PC_F_EMPTY = { cat: '', type: '', size: '', detail: '', newDetail: '', newMeaning: '', unit: '', min: '', hsn: '', gst: '18', note: '', dev: false, store: '', newCat: null, newType: null };
 const FG_F_EMPTY = { type: '', construction: '', ratingUnit: '', rating: '', detuning: '', voltage: '', frequency: '', canDia: '', canHt: '', customer: '', customerCode: '', customerTag: '',
-  unit: 'NOS', min: '', hsn: FG_DEFAULT_HSN, gst: '18', note: '', newType: null, newConstruction: null, newRatingUnit: null };
+  unit: 'NOS', min: '', hsn: FG_DEFAULT_HSN, gst: '18', note: '', newType: null, newConstruction: null, newRatingUnit: null, store: '' };
 function pcFormTop(title, kind) {
   return '<div class="pc-form-top"><span class="pc-eyebrow">' + escapeHtml(title) + '</span>' +
     '<button type="button" class="btn-ghost btn-compact pc-reset" data-pcreset="' + kind + '" title="Clear everything on this form and start again">' +
@@ -12046,15 +12409,15 @@ function renderPcPreview() {
       (ready && !probs.length ? pcCopyBtn(b.code, b.name) : '') + '</div>' +
     '<div class="pc-readable">' + escapeHtml(t ? b.readable : 'CC-category-type-size-detail') + '</div>' +
     '<div class="pc-name">' + escapeHtml(b.name || (t ? 'The name builds itself from ' + (t.Name_Prefix || t.Type_Name) : 'Pick the category and type')) + '</div>' +
-    (t ? '<div class="pc-facts"><span>' + (pcWho().admin ? 'Becomes <b>' + escapeHtml(pcNextId()) + '</b>' : 'Goes to an Admin for approval') + '</span><span>Category <b>' + escapeHtml(t.Category_Name) + '</b></span>' + (f.unit ? '<span>Unit <b>' + escapeHtml(f.unit) + '</b></span>' : '') +
+    (t ? '<div class="pc-facts"><span>' + (pcWho().admin ? (f.store ? 'Goes into the <b>' + escapeHtml(STORE_UI[f.store].longName) + '</b>' : 'Becomes <b>' + escapeHtml(pcNextId()) + '</b>') : 'Goes to an Admin for approval') + '</span><span>Category <b>' + escapeHtml(t.Category_Name) + '</b></span>' + (f.unit ? '<span>Unit <b>' + escapeHtml(f.unit) + '</b></span>' : '') +
       (String(f.gst).trim() !== '' ? '<span>GST <b>' + escapeHtml(String(f.gst).trim()) + '%</b> (CGST ' + escapeHtml(String(gstSplit(f.gst.trim()).CGST)) + ' + SGST ' + escapeHtml(String(gstSplit(f.gst.trim()).SGST)) + ')</span>' : '') +
       (b.newDetail ? '<span>New ' + escapeHtml((t.Detail_Label || 'detail').toLowerCase()) + ' <b>' + escapeHtml(b.detail) + '</b></span>' : '') + '</div>' : '') +
     check +
     (adds.length ? '<ul class="pc-adds">' + adds.map(function (a) { return '<li>' + escapeHtml(a) + '</li>'; }).join('') + '</ul>' : '') +
     ((ready || b.typeProblem) && (probs.length || b.warnings.length) ? '<ul class="pc-msgs">' + probs.map(function (p) { return '<li class="is-bad">' + escapeHtml(p) + '</li>'; }).join('') + b.warnings.map(function (w) { return '<li>' + escapeHtml(w) + '</li>'; }).join('') + '</ul>' : ''),
-    pcView.busy ? (pcWho().admin ? 'Making the code…' : 'Sending…') : pcWho().admin ? 'Make the code and the RM item' : 'Send for approval',
+    pcView.busy ? (pcWho().admin ? 'Making the code…' : 'Sending…') : pcWho().admin ? (f.store ? 'Make the code and the store item' : 'Make the code and the RM item') : 'Send for approval',
     !(ready && !probs.length && !pcView.busy),
-    (pcWho().admin ? '' : '<div class="pc-approve-note">An Admin approves it before the code and the RM item are made. You’ll get a notification either way.</div>') + pcLastHtml('RM'));
+    (pcWho().admin ? '' : '<div class="pc-approve-note">An Admin approves it before the code and the ' + (f.store ? 'store' : 'RM') + ' item are made. You’ll get a notification either way.</div>') + pcLastHtml('RM'));
 }
 function pcReadForm() {
   const v = function (id) { const el = document.getElementById(id); return el ? el.value : undefined; };
@@ -12072,6 +12435,8 @@ function pcReadForm() {
   });
   const dev = document.getElementById('pcfDev');
   if (dev) f.dev = dev.checked;
+  const store = document.getElementById('pcfStore');
+  if (store) f.store = store.value;
 }
 function pcPickType(cat, type) {
   const f = pcView.f;
@@ -12112,19 +12477,19 @@ async function pcCreate() {
   try {
     const newCat = f.cat === '__new', newType = f.type === '__new';
     const r = await api('createPartCode', { catCode: newCat ? '' : f.cat, typeCode: newType ? '' : f.type, size: f.size, detail: f.detail === '__new' ? f.newDetail : f.detail,
-      detailMeaning: f.detail === '__new' ? f.newMeaning : '', unit: f.unit, minQty: f.min, hsn: f.hsn, gst: f.gst, note: f.note, clientTxnId: pcView.txn,
+      detailMeaning: f.detail === '__new' ? f.newMeaning : '', unit: f.unit, minQty: f.min, hsn: f.hsn, gst: f.gst, note: f.note, clientTxnId: pcView.txn, store: f.store || '',
       development: !!f.dev, devNote: f.dev ? (f.note || 'Made for a product in development') : '',
       newCategory: newCat ? { name: (f.newCat || {}).name, code: (f.newCat || {}).code } : null,
       newType: newType ? Object.assign({}, f.newType) : null });
     if (r.pending) { toast(r.code + ' sent for approval (' + r.requestId + '). The Admins have been told.'); api('sendPendingPush', {}).catch(function () {}); pcLocalRequest(r, f.note); }
     else {
-      toast(r.code + ' made as ' + r.idNo + ' — ' + r.name + '. It is in RM stock now.');
+      toast(r.code + ' made as ' + r.idNo + ' — ' + r.name + '. It is in ' + (r.store ? 'the ' + STORE_UI[r.store].longName : 'RM stock') + ' now.');
       pcView.lastRm = { code: r.code, name: r.name, id: r.idNo, kind: 'RM' };
       // In the page at once: the item, and a new category or type to make
       // the next code with.
       const t0 = b.type, nt = newType ? Object.assign({}, t0) : null;
       if (nt) { delete nt.isNew; pcView.data.types.push(nt); f.cat = nt.Category_Code; f.type = nt.Type_Code; f.newCat = null; f.newType = null; }
-      pcView.data.items.push({ id: r.idNo, code: r.code, name: r.name, category: t0.Category_Name, unit: f.unit, active: true, createdBy: (state.session || {}).username, createdAt: Date.now(),
+      if (!r.store) pcView.data.items.push({ id: r.idNo, code: r.code, name: r.name, category: t0.Category_Name, unit: f.unit, active: true, createdBy: (state.session || {}).username, createdAt: Date.now(),
         parts: { cat: t0.Category_Code, type: t0.Type_Code, size: b.size, detail: b.detail } });
       if (b.newDetail) pcView.data.details.push({ Category_Code: t0.Category_Code, Type_Code: t0.Type_Code, Detail_Code: b.detail, Detail_Meaning: f.newMeaning });
     }
@@ -12134,7 +12499,7 @@ async function pcCreate() {
     const t = pcType(f.cat, f.type);
     if (t && pcIsSerial(t)) f.size = pcNextSerial(f.cat, f.type);
     pcRefresh('');
-    if (!r.pending) refreshAllData().then(function () { renderStockPage('rm'); }).catch(function () {});
+    if (!r.pending) refreshAllData().then(function () { renderStockPage(r.store || 'rm'); }).catch(function () {});
   } catch (err) { toast(err.message, true); }
   finally { pcView.busy = false; renderPartCodesPage(); }
 }
@@ -12730,6 +13095,7 @@ function renderFgNewNow() {
         '<button type="button" data-l="FG"' + (f.list === 'FG' ? ' class="is-on"' : '') + (who.fg ? '' : ' disabled') + '>FG</button>' +
         '<button type="button" data-l="Trade"' + (f.list === 'Trade' ? ' class="is-on"' : '') + (who.trade ? '' : ' disabled') + '>Trade</button></div>' +
         '<div class="hint">' + (f.list === 'Trade' ? 'Bought in and sold on: the code becomes a Trade item, numbered in the Trade list (TR-…).' : 'Made here: the code becomes an FG item, numbered in the FG list (FG-…).') + '</div></div>' +
+      (can(STORE_UI.rd.itemsPerm) ? '<div class="field full"><label class="pc-devcheck"><input type="checkbox" id="fgfStore"' + (f.store ? ' checked' : '') + '> Keep it in the R&amp;D Store</label><div class="hint">The code follows the index and joins the code list; the item is kept in the R&amp;D Store until you add it to ' + escapeHtml(f.list) + ' stock from the list.</div></div>' : '') +
       fgSelectHtml('fgfType', 'Type', f.type, fgSeg('Type').slice().sort(fgByName).map(function (x) { return [x.name, x.name + ' · ' + x.code]; }).concat(fgNewOpt('Type', f.type)), { req: true, empty: 'Pick the type', addNew: 'type' }) +
       (b.conUsed ? fgSelectHtml('fgfCon', 'Construction', f.construction, fgSeg('Construction').slice().sort(fgByName).map(function (x) { return [x.name, x.name + ' · ' + x.code]; }).concat(fgNewOpt('Construction', f.construction)), { req: true, empty: 'Pick the construction', disabled: !t, addNew: 'construction' })
         : '<div class="field"><label>Construction</label><input value="Not used for ' + escapeHtml(t ? t.name : '') + '" disabled></div>') +
@@ -12790,13 +13156,13 @@ function renderFgPreview(b) {
       (b.complete && !b.dup && !b.problems.length ? pcCopyBtn(b.code, b.name) : '') + '</div>' +
     '<div class="pc-readable">' + escapeHtml(started ? b.readable : 'CMPL-construction-type-rating-voltage-can-customer') + '</div>' +
     '<div class="pc-name">' + escapeHtml(b.name || 'The name builds itself from the choices') + '</div>' +
-    (started ? '<div class="pc-facts"><span>' + (who.admin ? 'Becomes a new <b>' + escapeHtml(f.list) + '</b> item' : 'Goes to an Admin for approval') + '</span>' +
+    (started ? '<div class="pc-facts"><span>' + (who.admin ? (f.store ? 'Goes into the <b>R&amp;D Store</b>' : 'Becomes a new <b>' + escapeHtml(f.list) + '</b> item') : 'Goes to an Admin for approval') + '</span>' +
       (b.family ? '<span>Family <b>' + escapeHtml(b.family) + '</b></span>' : '') + (b.category ? '<span>Category <b>' + escapeHtml(b.category) + '</b></span>' : '') +
       '<span>Unit <b>' + escapeHtml(f.unit || 'NOS') + '</b></span>' + (gst !== '' ? '<span>GST <b>' + escapeHtml(gst) + '%</b></span>' : '') + (f.dev ? '<span><span class="pc-dev-chip">Dev</span> for a product in development</span>' : '') + '</div>' : '') +
     check +
     (b.adds.length && started ? '<ul class="pc-adds">' + b.adds.map(function (a) { return '<li>' + escapeHtml(a) + '</li>'; }).join('') + '</ul>' : '') +
     (started && (b.problems.length || b.warnings.length) ? '<ul class="pc-msgs">' + b.problems.map(function (p) { return '<li class="is-bad">' + escapeHtml(p) + '</li>'; }).join('') + b.warnings.map(function (w) { return '<li>' + escapeHtml(w) + '</li>'; }).join('') + '</ul>' : ''),
-    pcView.busy ? (who.admin ? 'Making the code…' : 'Sending…') : who.admin ? 'Make the code and the ' + f.list + ' item' : 'Send for approval',
+    pcView.busy ? (who.admin ? 'Making the code…' : 'Sending…') : who.admin ? 'Make the code and the ' + (f.store ? 'R&D' : f.list) + ' item' : 'Send for approval',
     !(b.complete && !pcView.busy),
     (who.admin ? '' : '<div class="pc-approve-note">An Admin approves it before the code and the ' + escapeHtml(f.list) + ' item are made. You’ll get a notification either way.</div>') + pcLastHtml('FG'));
 }
@@ -12812,6 +13178,7 @@ function fgReadForm() {
   const map = { rating: 'fgfRating', detuning: 'fgfDet', voltage: 'fgfVolt', canDia: 'fgfDia', canHt: 'fgfHt', customer: 'fgfCust', customerCode: 'fgfCustCode', customerTag: 'fgfCustTag', min: 'fgfMin', hsn: 'fgfHsn', gst: 'fgfGst', note: 'fgfNote' };
   Object.keys(map).forEach(function (k) { const val = v(map[k]); if (val !== undefined) f[k] = val; });
   const dev = document.getElementById('fgfDev'); if (dev) f.dev = dev.checked;
+  const store = document.getElementById('fgfStore'); if (store) f.store = store.checked ? 'rd' : '';
 }
 function fgPickType(name) {
   const f = pcView.fgf, t = fgEntry('Type', name);
@@ -12833,17 +13200,17 @@ async function fgCreate() {
   try {
     const r = await api('createFgCode', { list: f.list, type: f.type, construction: b.conUsed ? f.construction : '', ratingUnit: f.ratingUnit, rating: f.rating, detuning: f.detuning,
       voltage: f.voltage, frequency: f.frequency, canDia: b.cyl ? f.canDia : '', canHt: b.cyl ? f.canHt : '', customer: f.customer, customerCode: b.newCustomer ? f.customerCode : '',
-      customerTag: b.newCustomer ? f.customerTag : '', unit: f.unit, minQty: f.min, hsn: f.hsn, gst: f.gst, note: f.note, clientTxnId: pcView.fgTxn,
+      customerTag: b.newCustomer ? f.customerTag : '', unit: f.unit, minQty: f.min, hsn: f.hsn, gst: f.gst, note: f.note, clientTxnId: pcView.fgTxn, store: f.store || '',
       development: !!f.dev, devNote: f.dev ? (f.note || 'Made for a product in development') : '',
       newType: b.type && b.type.isNew ? { code: b.type.code, tag: b.type.tag, rule: b.type.rule } : null,
       newConstruction: b.con && b.con.isNew ? { code: b.con.code, tag: b.con.tag, canSize: b.con.rule === 'Can size' } : null,
       newRatingUnit: b.unit && b.unit.isNew ? { code: b.unit.code, tag: b.unit.tag } : null });
     if (r.pending) { toast(r.code + ' sent for approval (' + r.requestId + '). The Admins have been told.'); api('sendPendingPush', {}).catch(function () {}); pcLocalRequest(r, f.note); }
     else {
-      toast(r.code + ' made as ' + r.idNo + ' — ' + r.name + '. It is in ' + r.kind + ' stock now.');
+      toast(r.code + ' made as ' + r.idNo + ' — ' + r.name + '. It is in ' + (r.store ? 'the ' + STORE_UI[r.store].longName : r.kind + ' stock') + ' now.');
       const d = fgData();
-      d.register.push({ no: '', list: r.kind, code: r.code, name: r.name, readable: r.readable, parts: b.partsLower || {}, unit: f.unit, family: b.family, category: b.category, old: [],
-        stock: { kind: r.kind, id: r.idNo, code: r.code, old: false } });
+      d.register.push({ no: '', list: r.store ? f.list : r.kind, code: r.code, name: r.name, readable: r.readable, parts: b.partsLower || {}, unit: f.unit, family: b.family, category: b.category, old: [],
+        stock: r.store ? null : { kind: r.kind, id: r.idNo, code: r.code, old: false } });
       // A new type, construction or rating unit is in the index now.
       [b.type, b.con, b.unit].forEach(function (x) { if (x && x.isNew) { const y = Object.assign({}, x); delete y.isNew; d.index.push(y); } });
       if (b.newRating) d.ratings.push({ unit: b.unit.name, rating: fgRating(f.rating) });
@@ -12853,11 +13220,11 @@ async function fgCreate() {
     }
     pcView.fgTxn = null;
     f.rating = ''; f.canHt = ''; f.min = ''; f.note = ''; f.customerCode = ''; f.customerTag = ''; f.dev = false;
-    if (!r.pending) pcView.lastFg = { code: r.code, name: r.name, id: r.idNo, kind: r.kind };
+    if (!r.pending) pcView.lastFg = { code: r.code, name: r.name, id: r.idNo, kind: r.kind, store: r.store || '' };
     pcRefresh('');
     if (!r.pending) pcMade(pcView.lastFg);
     else if (pcView.asked && pcView.asked.from) { toast('Once an Admin approves it, it shows in ' + PC_APPS[pcView.asked.from].name + ' by itself.'); pcView.asked = null; }
-    if (!r.pending) refreshAllData().then(function () { renderStockPage(r.kind === 'Trade' ? 'trade' : 'fg'); }).catch(function () {});
+    if (!r.pending) refreshAllData().then(function () { renderStockPage(r.store || (r.kind === 'Trade' ? 'trade' : 'fg')); }).catch(function () {});
   } catch (err) { toast(err.message, true); }
   finally { pcView.busy = false; renderPartCodesPage(); }
 }
@@ -13167,13 +13534,15 @@ function pcAskedHtml() {
 document.addEventListener('click', function (e) { if (e.target.id === 'pcAskedX') { pcView.asked = null; renderPartCodesPage(); } });
 // Where a new code can be used straight away.
 function pcNextHtml(m) {
-  if (!m || m.kind === 'RM') return '';
+  if (!m || m.kind === 'RM' || m.store) return '';
   const c = encodeURIComponent(m.code);
   return '<div class="pc-next">' + (m.kind === 'FG' ? '<a class="btn-primary btn-compact" target="_blank" rel="noopener" href="' + PC_APPS.bct.url + '#/new?code=' + c + '">Open new batch</a>' : '') +
     '<a class="' + (m.kind === 'FG' ? 'btn-ghost' : 'btn-primary') + ' btn-compact" target="_blank" rel="noopener" href="' + PC_APPS.od.url + '#/new-order?code=' + c + '">Open new order</a></div>';
 }
 // After a code is made or approved: it is in every app; say so, and what next.
 function pcMade(m) {
+  // Kept in one of the stores: nothing for the other apps to pick up yet.
+  if (m.store) { pcView.asked = null; return; }
   const a = pcView.asked, back = a && a.from && a.ret;
   CalgasSync.tell({ app: 'stock', topic: 'fg', newCode: { code: m.code, name: m.name, kind: m.kind, ret: back ? a.ret : '', state: 'made' } });
   pcView.asked = null;
@@ -13325,11 +13694,11 @@ async function pcApprove(id, btn) {
   setBtnLoading(btn, 'Approving…');
   try {
     const r = await api('approvePartCode', { requestId: id });
-    toast(r.code + ' approved — made as ' + r.idNo + ' in ' + r.kind + ' stock.');
+    toast(r.code + ' approved — made as ' + r.idNo + ' in ' + (r.store ? 'the ' + STORE_UI[r.store].longName : r.kind + ' stock') + '.');
     api('sendPendingPush', {}).catch(function () {});
     refreshAllData().catch(function () {});
     pcLocalRequestDecided(id, { status: 'Approved', itemId: r.idNo, code: r.code, name: r.name });
-    pcMade({ code: r.code, name: r.name, id: r.idNo, kind: r.kind });
+    pcMade({ code: r.code, name: r.name, id: r.idNo, kind: r.kind, store: r.store || '' });
     pcRefresh('');
   } catch (err) { toast(err.message, true); pcRefresh('req'); }
   finally { renderPartCodesPage(); }
@@ -13453,17 +13822,17 @@ function wireFgPage() {
 }
 
 // ---- Dropdown lists (Admin) ----
-const DD_NAMES = { RM_Category: 'RM categories', FG_Family: 'FG families', FG_Category: 'FG categories', Trade_Category: 'Trade categories',
+const DD_NAMES = { RM_Category: 'RM categories', FG_Family: 'FG families', FG_Category: 'FG categories', Trade_Category: 'Trade categories', RD_Category: 'R&D categories', Elec_Category: 'Electrical categories', Maint_Category: 'Maintenance categories', HR_Category: 'HR & Canteen categories',
                    Unit: 'Units', Supplier: 'Suppliers', OLCustomer: 'OL customers', Holidays: 'Holidays', 'Weekly Off': 'Weekly off days' };
 const DD_HINTS = { Holidays: 'No automatic mail goes out on these days.', 'Weekly Off': 'Day names, like Sunday. No automatic mail goes out on them.',
-                   Unit: 'Used by RM, FG and Trade items.',
+                   Unit: 'Used by RM, FG, Trade and store items.',
                    Supplier: 'A new supplier typed on an entry or an item is added here when it is saved.',
                    OLCustomer: 'A new OL customer typed on an FG item is added here when it is saved.',
                    Trade_Category: 'A new category typed on a Trade item is added here when it is saved.' };
 const ddView = { data: null, list: null, renaming: null, loading: null };
 function ddLabel(name) { return DD_NAMES[name] || name.replace(/_/g, ' '); }
 // The lists in groups down the side (3.41.0).
-const DD_GROUPS = [['Items', ['RM_Category', 'FG_Category', 'FG_Family', 'Trade_Category', 'Unit']], ['People', ['Supplier', 'OLCustomer']], ['Calendar', ['Holidays', 'Weekly Off']]];
+const DD_GROUPS = [['Items', ['RM_Category', 'FG_Category', 'FG_Family', 'Trade_Category', 'RD_Category', 'Elec_Category', 'Maint_Category', 'HR_Category', 'Unit']], ['People', ['Supplier', 'OLCustomer']], ['Calendar', ['Holidays', 'Weekly Off']]];
 const DD_ICON = {
   up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
   down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>'
@@ -13990,6 +14359,7 @@ function wireStaticEvents() {
 
   document.getElementById('addUserBtn').addEventListener('click', function () { openUserModal(null); });
   document.getElementById('tierDefaultsBtn').addEventListener('click', openTierModal);
+  wireTold();
   STOCK_KINDS.forEach(function (k) { document.getElementById(k + 'ResetBtn').addEventListener('click', function () { resetStockFilters(k); }); });
   document.getElementById('userRole').addEventListener('change', function () {
     const isNew = this.value === '__new__';
@@ -14073,6 +14443,7 @@ function wireStockPageEvents(kind) {
     openItemModal(kind, null);
   });
   id('ImportBtn').addEventListener('click', function () { openImportModal(kind); });
+  if (config.store) id('CodeBtn').addEventListener('click', function () { startStoreCode(kind); });
 }
 
 function makeTablesResizable() {
@@ -14218,6 +14589,7 @@ function syncPcWaiting() {
   const list = state.pcWaiting || [], n = list.length;
   setNavCount('partcodes', n, n === 1 ? '1 part code waiting for approval' : n + ' part codes waiting for approval');
   renderDashWaiting();
+  renderDashStores();
 }
 // A count on a menu item (3.37.0): a copper pill beside its name that
 // lights the row, and the total on its group's heading while the group is
@@ -14248,17 +14620,130 @@ function syncNavGroupCounts() {
     c.textContent = total ? (total > 99 ? '99+' : String(total)) : '';
   });
 }
+// One slim line (3.46.0); the codes open under it, and it stays as it was left.
+let waitingOpen = false;
 function renderDashWaiting() {
   const box = document.getElementById('dbWaiting'); if (!box) return;
   const list = state.pcWaiting || [];
   if (!list.length) { box.innerHTML = ''; return; }
-  box.innerHTML = '<div class="db-card db-waiting"><div class="db-card-head"><div><h3 class="db-card-title">Part codes waiting for your approval <span class="db-waiting-n">' + formatNum(list.length) + '</span></h3>' +
-    '<p class="db-card-sub">Nothing is made until an Admin approves it.</p></div><button type="button" class="btn-primary btn-compact" id="dbWaitingGo">Review</button></div>' +
-    '<div class="db-waiting-list">' + list.slice(0, 4).map(function (r) {
+  box.innerHTML = '<div class="db-wbar' + (waitingOpen ? ' is-open' : '') + '"><div class="db-wbar-line">' +
+    '<button type="button" class="db-wbar-open" id="dbWaitingToggle" aria-expanded="' + waitingOpen + '"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+    '<span class="db-wbar-n">' + formatNum(list.length) + '</span><span>' + (list.length === 1 ? 'part code' : 'part codes') + ' to approve</span>' +
+    '<span class="db-wbar-codes mono">' + escapeHtml(list.slice(0, 3).map(function (r) { return r.code; }).join(', ') + (list.length > 3 ? ' …' : '')) + '</span></button>' +
+    '<button type="button" class="btn-primary btn-compact" id="dbWaitingGo">Review</button></div>' +
+    (waitingOpen ? '<div class="db-waiting-list">' + list.slice(0, 6).map(function (r) {
       return '<button type="button" class="db-waiting-row" data-pcreq="' + escapeHtml(r.id) + '"><span class="tag">' + escapeHtml(r.kind) + '</span>' +
         '<span class="mono db-waiting-code">' + escapeHtml(r.code) + '</span><span class="db-waiting-name">' + escapeHtml(r.name) + '</span>' +
         '<span class="db-waiting-by">' + escapeHtml(r.byName) + (r.at ? ' · ' + escapeHtml(timeAgo(new Date(r.at))) : '') + '</span></button>';
-    }).join('') + (list.length > 4 ? '<div class="db-waiting-more">and ' + formatNum(list.length - 4) + ' more</div>' : '') + '</div></div>';
+    }).join('') + (list.length > 6 ? '<div class="db-waiting-more">and ' + formatNum(list.length - 6) + ' more</div>' : '') + '</div>' : '') + '</div>';
+}
+// The stores this person has, each with what needs a look.
+function renderDashStores() {
+  const box = document.getElementById('dbStores'); if (!box) return;
+  box.innerHTML = openStores().length ? '<div class="db-stores">' + openStores().map(function (k) {
+    const c = STORE_UI[k], rows = mergeStock(state[c.masterKey] || [], state[c.stockKey] || [], c, false);
+    const low = rows.filter(function (r) { return r.status === 'Low' || r.status === 'Critical'; }).length;
+    return '<button type="button" class="db-store" data-gostore="' + k + '"><i style="background:' + seriesColor(k) + '"></i><span><b>' + escapeHtml(c.longName) + '</b><small>' +
+      (rows.length ? plural(rows.length, 'item') + (low ? ' · <span class="is-low">' + formatNum(low) + ' low</span>' : '') : 'No items yet') + '</small></span></button>';
+  }).join('') + '</div>' : '';
+}
+document.addEventListener('click', function (e) {
+  const go = e.target.closest('[data-gostore]'); if (go) { navigateTo(go.dataset.gostore); return; }
+  if (e.target.closest('#dbWaitingToggle')) { waitingOpen = !waitingOpen; renderDashWaiting(); const b = document.getElementById('dbWaitingToggle'); if (b) b.focus(); }
+});
+document.addEventListener('change', function (e) {
+  if (e.target.id === 'pcfStore') { pcReadForm(); pcView.txn = null; renderPcNew(); }
+  if (e.target.id === 'fgfStore') { fgReadForm(); pcView.fgTxn = null; renderFgNew(); }
+});
+// Part codes, opened to put an indexed code in this store.
+function startStoreCode(kind) {
+  const rm = can('stock.partcodes');
+  if (rm) { pcView.kind = 'rm'; pcView.tab = 'new'; pcView.f.store = kind; }
+  else { pcView.kind = 'fg'; pcView.fgTab = 'new'; pcView.fgf.store = 'rd'; }
+  navigateTo('partcodes');
+}
+
+/* ---- Who gets notifications (3.46.0) ----
+   One card per notification: who gets it, and ticks to change that. Saved as
+   each person's own access, so Team & Access shows the same thing. */
+const TOLD = [
+  { group: 'Stock Management' },
+  { key: 'stock.notify.partcodes', title: 'Part code to approve', sub: 'Someone asks for a new RM, FG, Trade or store code. Only Admins can approve.' },
+  { key: 'stock.notify.indents', title: 'New or cancelled indent', sub: 'For the people who approve indents.', need: 'stock.indent.approve', lack: 'can’t approve indents' },
+  { key: 'stock.notify.stores', title: 'Indent ready to issue, or received', sub: 'For the people who issue material.', need: 'stock.indent.issue', lack: 'can’t issue indents' },
+  { key: 'stock.notify.mine', title: 'Progress of their own indents', sub: 'Approved, issued or rejected: told to whoever raised it.' },
+  { group: 'Batch Card Tracker' },
+  { key: 'bct.pqa.alerts', title: 'PQA sign-off alerts', sub: 'App notification and mail.' },
+  { key: 'bct.evening.summary', title: 'End-of-day production summary', sub: 'App notification and mail.' },
+  { key: 'bct.stuck.alerts', title: 'Batches not moving', sub: 'Every morning’s list, as an app notification.' },
+  { group: 'Mails' },
+  { key: 'stock.mail.rm', title: 'Daily RM stock mail', sub: 'The workbook, every morning.' },
+  { key: 'stock.mail.fg', title: 'Daily FG stock mail', sub: 'The workbook, every morning.' },
+  { key: 'stock.mail.trade', title: 'Daily Trade stock mail', sub: 'The workbook, every morning.' },
+  { key: 'bct.daily.summary', title: 'Daily summary and batch PDFs', sub: 'From Batch Card Tracker.' }
+];
+const told = { draft: {}, open: {} };
+function toldPeople() { return ((state.access && state.access.users) || []).filter(function (u) { return u.active; }).sort(function (a, b) { return String(a.name || a.username).localeCompare(String(b.name || b.username)); }); }
+function toldOn(u, key) { const d = told.draft[u.username]; return d && key in d ? d[key] : !!u.effective[key]; }
+function toldMay(u, t) { return !t.need || !!u.effective[t.need]; }
+function renderTold() {
+  const people = toldPeople();
+  document.getElementById('toldList').innerHTML = TOLD.map(function (t) {
+    if (t.group) return '<div class="told-group">' + escapeHtml(t.group) + '</div>';
+    const on = people.filter(function (u) { return toldMay(u, t) && toldOn(u, t.key); });
+    const names = on.map(function (u) { return u.name || u.username; });
+    return '<details class="told-item" data-told="' + t.key + '"' + (told.open[t.key] ? ' open' : '') + '><summary><b>' + escapeHtml(t.title) + '</b><span class="told-n' + (on.length ? '' : ' is-none') + '">' + (on.length ? plural(on.length, 'person', 'people') : 'Nobody') + '</span>' +
+      '<small>' + escapeHtml(names.length ? names.slice(0, 4).join(', ') + (names.length > 4 ? ' and ' + (names.length - 4) + ' more' : '') : t.sub) + '</small></summary><div class="told-people">' +
+      people.map(function (u) {
+        const may = toldMay(u, t);
+        return '<label class="' + (may ? '' : 'is-off') + '"><input type="checkbox" data-u="' + escapeHtml(u.username) + '"' + (may && toldOn(u, t.key) ? ' checked' : '') + (may ? '' : ' disabled') + '><span>' + escapeHtml(u.name || u.username) +
+          '<small>' + escapeHtml([u.role, u.department].filter(Boolean).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(' · ') + (may ? '' : ' · ' + t.lack)) + '</small></span></label>';
+      }).join('') + '</div></details>';
+  }).join('');
+  document.getElementById('toldSaveBtn').disabled = !Object.keys(told.draft).length;
+}
+async function openToldModal() {
+  const btn = document.getElementById('whoToldBtn');
+  setBtnLoading(btn, 'Loading…', true);
+  try {
+    await loadAccessControl();
+    told.draft = {}; told.open = {};
+    document.getElementById('toldError').textContent = '';
+    renderTold();
+    document.getElementById('toldModal').classList.remove('hidden');
+  } catch (err) { toast(err.message, true); } finally { clearBtnLoading(btn); }
+}
+function closeToldModal() { document.getElementById('toldModal').classList.add('hidden'); }
+async function saveTold() {
+  const btn = document.getElementById('toldSaveBtn'), err = document.getElementById('toldError');
+  err.textContent = ''; setBtnLoading(btn, 'Saving…');
+  try {
+    // One person at a time; what is saved leaves the draft, so trying again
+    // after a dropped connection sends only the rest.
+    const names = Object.keys(told.draft);
+    for (const u of names) { await api('setUserAccess', { username: u, permissions: told.draft[u] }); delete told.draft[u]; }
+    await loadAccessControl();
+    closeToldModal();
+    toast('Saved who gets notifications.');
+    refreshAllData().catch(function () {});
+  } catch (x) { err.textContent = x.message; } finally { clearBtnLoading(btn, 'Save'); btn.disabled = !Object.keys(told.draft).length; }
+}
+function wireTold() {
+  document.getElementById('whoToldBtn').addEventListener('click', openToldModal);
+  document.getElementById('toldCloseBtn').addEventListener('click', closeToldModal);
+  document.getElementById('toldCancelBtn').addEventListener('click', closeToldModal);
+  document.getElementById('toldSaveBtn').addEventListener('click', saveTold);
+  const list = document.getElementById('toldList');
+  list.addEventListener('toggle', function (e) { if (e.target.dataset && e.target.dataset.told) told.open[e.target.dataset.told] = e.target.open; }, true);
+  list.addEventListener('change', function (e) {
+    const box = e.target.closest('input[data-u]'); if (!box) return;
+    const key = box.closest('[data-told]').dataset.told, u = toldPeople().find(function (x) { return x.username === box.dataset.u; });
+    const d = told.draft[u.username] = told.draft[u.username] || {};
+    if (box.checked === !!u.effective[key]) delete d[key]; else d[key] = box.checked;
+    if (!Object.keys(d).length) delete told.draft[u.username];
+    renderTold();
+    const again = list.querySelector('[data-told="' + key + '"] input[data-u="' + CSS.escape(u.username) + '"]'); if (again) again.focus();
+  });
 }
 document.addEventListener('click', function (e) {
   const row = e.target.closest('[data-pcreq]'); if (row) { openPartCodeRequest(row.dataset.pcreq); return; }
@@ -14272,7 +14757,9 @@ function pcWaitingFromPage() {
   syncPcWaiting();
 }
 function syncIndentBadge() {
-  const n = ((indentView.data && indentView.data.indents) || []).filter(function (i) { return indentTodo(i); }).length;
+  // Someone who has every indent notification off isn't shown the count either (3.46.0).
+  const p = state.notify, quiet = p && !p.indents && !p.stores && !p.mine;
+  const n = quiet ? 0 : ((indentView.data && indentView.data.indents) || []).filter(function (i) { return indentTodo(i); }).length;
   setNavCount('indents', n, n === 1 ? '1 indent for you to act on' : n + ' indents for you to act on');
 }
 const INDENT_TONE = { 'Pending': 'warn', 'Approved': 'info', 'Part issued': 'info', 'Issued': 'ok', 'Received': 'ok', 'Rejected': 'bad', 'Cancelled': 'mute', 'Closed short': 'mute' };
@@ -15168,7 +15655,8 @@ function findItem(kind, code) {
 }
 // An item by code, in whichever list has it (a scanned or typed code).
 function findItemAnyKind(code) {
-  for (let i = 0; i < STOCK_KINDS.length; i++) { const it = findItem(STOCK_KINDS[i], code); if (it) return { kind: STOCK_KINDS[i], item: it }; }
+  const kinds = openKinds();
+  for (let i = 0; i < kinds.length; i++) { const it = findItem(kinds[i], code); if (it) return { kind: kinds[i], item: it }; }
   return null;
 }
 
@@ -15574,7 +16062,8 @@ function labelRows() {
   }).sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); });
 }
 function renderLabelsPage() {
-  document.getElementById('lbKind').innerHTML = kindSeg(STOCK_KINDS, labelView.kind);
+  if (!canOpenKind(labelView.kind)) labelView.kind = 'rm';
+  document.getElementById('lbKind').innerHTML = kindSeg(openKinds(), labelView.kind);
   document.getElementById('lbKind').classList.toggle('hidden', labelView.mode !== 'items');
   document.querySelectorAll('#lbMode [data-mode]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.mode === labelView.mode); });
   const bins = allBins();
@@ -15706,7 +16195,7 @@ async function scanTick() {
 // What a label (or a typed code) opens. True when it was ours.
 function handleScanText(text, typed) {
   const t = String(text || '').trim();
-  let m = t.match(/#item=(rm|fg|trade):(.+)$/i);
+  let m = t.match(/#item=(rm|fg|trade|rd|elec|maint|hr):(.+)$/i);
   if (m) { closeScanner(); openItemCard(m[1].toLowerCase(), decodeURIComponent(m[2])); return true; }
   m = t.match(/#bin=(.+)$/i);
   if (m) { closeScanner(); openBinView(decodeURIComponent(m[1])); return true; }
@@ -15726,7 +16215,7 @@ function handleItemLink() {
   history.replaceState(null, '', location.pathname + location.search);
   const v = decodeURIComponent(m[2]);
   if (m[1] === 'bin') { openBinView(v); return; }
-  const p = v.match(/^(rm|fg|trade):(.+)$/i);
+  const p = v.match(/^(rm|fg|trade|rd|elec|maint|hr):(.+)$/i);
   if (p) openItemCard(p[1].toLowerCase(), p[2]);
   else { const hit = findItemAnyKind(v); if (hit) openItemCard(hit.kind, hit.item.code); else toast('No item ' + v + ' here.', true); }
 }
