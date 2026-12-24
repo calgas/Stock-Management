@@ -1820,6 +1820,13 @@
   .nav-sub-head { padding: 10px 16px 4px 42px; font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: rgba(255,255,255,.42); }
   .rail.collapsed .nav-sub-head { padding: 6px 0 2px; text-align: center; font-size: 0; }
   .rail.collapsed .nav-sub-head::after { content: ''; display: inline-block; width: 18px; height: 1px; background: rgba(255,255,255,.22); }
+  .ind-froms { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+  .ind-froms button { border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); border-radius: 999px; padding: 8px 14px; min-height: 38px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .ind-froms button.is-on { background: var(--copper); border-color: var(--copper); color: #fff; }
+  .ind-froms button:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+  .ind-from { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: var(--ink); border: 1px solid var(--line); box-shadow: inset 3px 0 0 var(--series-rd); }
+  .ind-from.is-elec { box-shadow: inset 3px 0 0 var(--series-elec); } .ind-from.is-maint { box-shadow: inset 3px 0 0 var(--series-maint); } .ind-from.is-hr { box-shadow: inset 3px 0 0 var(--series-hr); }
+  .rmv-qty { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-soft); } .rmv-qty b { color: var(--ink); }
   .ldg-to { display: block; font-size: 12px; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .db-wbar { margin-bottom: 14px; background: var(--panel); border: 1px solid var(--line-soft); border-radius: 12px; box-shadow: inset 3px 0 0 var(--copper); overflow: hidden; }
   .db-wbar-line { display: flex; align-items: center; gap: 10px; padding: 7px 8px 7px 14px; }
@@ -3196,7 +3203,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
     </section>
 
     <section class="page page-doc hidden" id="page-indents">
-      <div class="page-head"><h2>Indents</h2><p>Raw material asked for by production, against a batch: approved, issued and received.</p></div>
+      <div class="page-head"><h2>Indents</h2><p>Material asked for from Stores or one of the other stores: approved, issued and received.</p></div>
       <div class="page-doc-body tool-page">
         <div class="tool-bar">
           <div class="seg" id="indentFilter" role="group" aria-label="Show"><button type="button" data-f="me">Needs me <span class="seg-n"></span></button><button type="button" data-f="open">Open <span class="seg-n"></span></button><button type="button" data-f="all">All <span class="seg-n"></span></button></div>
@@ -3516,7 +3523,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
       <details id="itemFieldsMoreWrap" class="hidden"><summary>More details</summary><div id="itemFieldsMore" class="form-grid"></div></details>
       <div class="modal-error" id="itemError"></div>
       <div class="modal-actions-split">
-        <button type="button" class="btn-danger hidden" id="itemDeleteBtn">Deactivate</button>
+        <button type="button" class="btn-danger hidden" id="itemDeleteBtn">Deactivate</button><button type="button" class="btn-ghost btn-compact hidden" id="itemMoveBtn">Development finished…</button>
         <div class="modal-actions-right"><button type="button" class="btn-ghost" id="itemCancelBtn">Cancel</button><button type="submit" class="btn-primary btn-compact" id="itemSubmit">Create item</button></div>
       </div>
     </form>
@@ -3743,7 +3750,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
 /* =========================================================================
    CONFIG & PWA SETUP
    ========================================================================= */
-const APP_VERSION = '3.46.0';
+const APP_VERSION = '3.47.0';
 const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbzs_aW0G-NvVvs-_Yk41d4esq1lkKVBTzQEQTrbbIKe7kQfoYdXD3cuhd6Wt2UQ6MU0/exec';
 const COMPANY_NAME = 'CALGAS CAPACITORS';
 const COMPANY_LOGO_ICON_URL = './logo/icon-192.png';
@@ -5036,7 +5043,7 @@ document.addEventListener('DOMContentLoaded', function () {
       return out;
     },
     actions: function () {
-      return [(can('stock.indent.raise') || can('stock.indent.any')) && { title: 'New indent', sub: 'Ask Stores for material', run: function () { navigateTo('indents'); openIndentForm(); } },
+      return [indentAsks().length && { title: 'New indent', sub: 'Ask Stores or another store for material', run: function () { navigateTo('indents'); openIndentForm(); } },
         can('stock.partcodes.fg') && { title: 'New FG code', run: function () { pcView.kind = 'fg'; pcView.fgTab = 'new'; navigateTo('partcodes'); } },
         can('stock.partcodes') && { title: 'New RM code', run: function () { pcView.kind = 'rm'; pcView.tab = 'new'; navigateTo('partcodes'); } },
         { title: 'Scan a label', icon: 'trace', run: function () { document.getElementById('scanBtn').click(); } }, { title: 'Refresh', icon: 'clock', run: function () { refreshAllData().then(function () { toast('Up to date.'); }).catch(function (e) { toast(e.message, true); }); } }].filter(Boolean);
@@ -5290,7 +5297,7 @@ const MUTATING_ACTIONS = {
   recalculateTradeStock: true, addTradeItem: true, updateTradeItem: true, deleteTradeItem: true, reactivateTradeItem: true, bulkAddTradeItems: true,
   sendFeedback: true, postStockCount: true, setStandardCosts: true, sendReorderList: true, saveDropdownList: true,
   // 3.29-3.30: indents and notifications
-  raiseIndent: true, decideIndent: true, issueIndent: true, closeIndent: true, receiveIndent: true, returnIndent: true,
+  moveRdItem: true, raiseIndent: true, decideIndent: true, issueIndent: true, closeIndent: true, receiveIndent: true, returnIndent: true,
   markNotificationsRead: true, savePushSubscription: true, removePushSubscription: true, testPush: true,
   // 3.34: removing notifications, and the pushes sent after a save
   dismissNotifications: true, sendPendingPush: true,
@@ -5658,8 +5665,8 @@ function syncLabel(action, p) {
   if (ledger) return 'Loading the ' + SYNC_KIND[ledger[1]] + ' ledger' + (p.beforeRow ? ' (older entries)' : '');
   const no = p.indentNo ? ' ' + p.indentNo : '';
   const words = {
-    getBootstrap: 'Loading items, stock and lists', getIndents: 'Loading indents', getMyPhoto: 'Loading your photo', setMyPhoto: 'Saving your photo', raiseIndent: 'Sending the indent to Stores',
-    decideIndent: 'Saving the decision on' + no, issueIndent: 'Issuing' + no + ' — posting to the RM ledger',
+    getBootstrap: 'Loading items, stock and lists', getIndents: 'Loading indents', getMyPhoto: 'Loading your photo', setMyPhoto: 'Saving your photo', raiseIndent: 'Sending the indent', moveRdItem: 'Moving ' + (p.code || 'the item') + ' out of the R&D Store',
+    decideIndent: 'Saving the decision on' + no, issueIndent: 'Issuing' + no + ' — posting to the ledger',
     receiveIndent: 'Confirming' + no + ' was received', closeIndent: (p.mode === 'cancel' ? 'Cancelling' : 'Closing the rest of') + no,
     returnIndent: 'Posting a return against' + no, getNotifications: 'Checking notifications', markNotificationsRead: 'Marking notifications read',
     dismissNotifications: p.all ? 'Clearing notifications' : 'Removing a notification', sendPendingPush: 'Sending phone notifications',
@@ -6325,7 +6332,7 @@ const stockLive = CalgasSync.create({
     if (names.length) lastBootstrapChanges = applyBootstrap(stockParts());
     else STOCK_KINDS.forEach(function (k) { state[k + 'LastUpdated'] = new Date(); });
     if (names.indexOf('bell') > -1) takeBell();
-    if (names.some(function (n) { return /^indent/.test(n) || n === 'rmStock'; })) takeIndents(names);
+    if (names.some(function (n) { return /^indent/.test(n) || n === 'rmStock' || n === 'storeItems'; })) takeIndents(names);
     if (state.booted) stockRepaint(lastBootstrapChanges, names);
   }
 });
@@ -9394,6 +9401,7 @@ function openItemModal(key, code) {
   document.getElementById('itemFieldsMain').innerHTML = mainHtml; document.getElementById('itemFieldsMore').innerHTML = moreHtml; document.getElementById('itemFieldsMoreWrap').classList.toggle('hidden', !moreHtml);
   fillItemGstSplit();
   if (key === 'fg') itemBomTools();
+  document.getElementById('itemMoveBtn').classList.toggle('hidden', !(key === 'rd' && isEdit && isActiveValue(item.Active) && state.session.role === 'Admin'));
 
   const deleteBtn = document.getElementById('itemDeleteBtn');
   if (isEdit && can(config.retirePerm)) { const active = isActiveValue(item.Active); deleteBtn.classList.remove('hidden'); deleteBtn.textContent = active ? 'Deactivate' : 'Reactivate'; deleteBtn.classList.toggle('positive', !active); deleteBtn.dataset.mode = active ? 'deactivate' : 'reactivate'; } else { deleteBtn.classList.add('hidden'); }
@@ -9435,6 +9443,46 @@ function itemBomTools() {
     finally { clearBtnLoading(btn); }
   });
 }
+// Development is finished (3.47.0): the item and its stock go to RM, FG or Trade.
+function openRdMove(code) {
+  const src = mergeStock(state.rdMaster || [], state.rdStock || [], uiConfig('rd'), false).find(function (x) { return x.code === code; }); if (!src) return;
+  const txn = newClientTxnId(); let to = { RM: 'rm', FG: 'fg', Trade: 'trade' }[src.subCategory] || 'rm';
+  const m = indentModal(indentHead('R&D STORE', 'Development finished', '<span class="mono">' + escapeHtml(src.code) + '</span> ' + escapeHtml(src.name)) +
+    '<div class="ind-froms" id="rmvTo" role="group" aria-label="Move it to">' + MAIN_KINDS.map(function (k) { return '<button type="button" data-to="' + k + '">' + escapeHtml(uiConfig(k).label) + '</button>'; }).join('') + '</div>' +
+    '<p class="rmv-qty">' + (src.balance > 0 ? '<b>' + qtyPlain(src.balance) + ' ' + escapeHtml(src.unit) + '</b> goes over with it.' : 'No stock to move.') + ' The R&amp;D item is retired; its history stays.</p>' +
+    '<div class="form-grid"><div class="field"><label for="rmvCode">Code there <span class="req">*</span></label><input id="rmvCode" data-caps maxlength="40" autocomplete="off" value="' + (/^RD-\d+$/.test(src.code) ? '' : escapeHtml(src.code)) + '"><div class="hint" id="rmvHint"></div></div>' +
+    '<div class="field" id="rmvCatWrap"></div><div class="field" style="grid-column:1/-1" id="rmvNameWrap"><label for="rmvName">Name</label><input id="rmvName" maxlength="150" value="' + escapeHtml(src.name) + '"></div></div>' +
+    '<div class="modal-error" id="rmvErr"></div><div class="modal-actions"><button type="button" class="btn-ghost" data-x="cancel">Cancel</button><button type="button" class="btn-primary" id="rmvGo"></button></div>');
+  const el = function (id) { return m.querySelector('#' + id); }, codeBox = el('rmvCode');
+  const there = function () { const c = uiConfig(to), v = codeBox.value.trim().toUpperCase(); return v && (state[c.masterKey] || []).find(function (x) { return String(x[c.codeField]).toUpperCase() === v; }); };
+  function look() {
+    const c = uiConfig(to), h = there();
+    el('rmvHint').textContent = h ? 'Already in ' + c.label + ': ' + h[c.nameField] + '. The stock is added to it.' : codeBox.value.trim() ? 'A new ' + c.label + ' item is made with this code.' : 'Type its ' + c.label + ' code. For one from the index, make it in Part codes first.';
+    el('rmvCatWrap').classList.toggle('hidden', !!h); el('rmvNameWrap').classList.toggle('hidden', !!h);
+    el('rmvGo').textContent = 'Move to ' + c.label;
+  }
+  function pick(k) {
+    to = k; const c = uiConfig(k), list = ((state.dropdowns || {})[c.catDropdown] || []).slice();
+    m.querySelectorAll('#rmvTo button').forEach(function (b) { const on = b.dataset.to === k; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+    (state[c.masterKey] || []).forEach(function (x) { const v = String(x[c.categoryField] || '').trim(); if (v && list.indexOf(v) < 0) list.push(v); });
+    el('rmvCatWrap').innerHTML = '<label for="rmvCat">' + escapeHtml(c.catLabel) + ' <span class="req">*</span></label><select id="rmvCat"><option value="">Pick one</option>' + list.map(function (v) { return '<option' + (v === src.category ? ' selected' : '') + '>' + escapeHtml(v) + '</option>'; }).join('') + '</select>';
+    enhanceSelect_(el('rmvCat')); look();
+  }
+  m.querySelector('#rmvTo').addEventListener('click', function (e) { const b = e.target.closest('[data-to]'); if (b) pick(b.dataset.to); });
+  codeBox.addEventListener('input', function () { el('rmvErr').textContent = ''; look(); }); pick(to);
+  el('rmvGo').addEventListener('click', async function (e) {
+    const err = el('rmvErr'), h = there(), btn = e.currentTarget; err.textContent = '';
+    if (!codeBox.value.trim()) { err.textContent = 'Type the code it gets.'; return; }
+    if (!h && !el('rmvCat').value) { err.textContent = 'Pick the ' + uiConfig(to).catLabel.toLowerCase() + ' it goes under.'; return; }
+    setBtnLoading(btn, 'Moving…');
+    try {
+      const r = await api('moveRdItem', { code: src.code, to: to, newCode: codeBox.value.trim(), category: h ? '' : el('rmvCat').value, name: el('rmvName').value, useExisting: !!h, clientTxnId: txn });
+      closeIndentModal(); toast(src.code + ' is now ' + r.toLabel + ' ' + r.newCode + (r.qty ? ', with ' + qtyPlain(r.qty) + ' ' + r.unit : '') + '.');
+      await refreshAllData(); renderStockPage('rd');
+    } catch (x) { err.textContent = x.message; } finally { if (btn.isConnected) clearBtnLoading(btn, 'Move to ' + uiConfig(to).label); }
+  });
+}
+document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#itemMoveBtn')) { const code = activeItemCode; closeItemModal(); openRdMove(code); } });
 function closeItemModal() { document.getElementById('itemModal').classList.add('hidden'); activeItemConfig = null; activeItemMode = null; activeItemCode = null; }
 async function handleItemSubmit(e) {
   e.preventDefault(); const config = activeItemConfig; const errEl = document.getElementById('itemError'); const btn = document.getElementById('itemSubmit');
@@ -10954,7 +11002,7 @@ function readPermGrid(container) {
 // these are the only switches shown.
 // (3.43.0) The Batch Card Tracker mails too, so an Admin can tick them for
 // themselves on that app's view; the same list as the server's.
-const SUBSCRIPTION_KEYS = ['stock.mail.rm', 'stock.mail.fg', 'stock.mail.trade', 'bct.pqa.alerts', 'bct.daily.summary', 'bct.evening.summary', 'bct.stuck.alerts',
+const SUBSCRIPTION_KEYS = ['stock.mail.rm', 'stock.mail.fg', 'stock.mail.trade', 'stock.mail.stores', 'bct.pqa.alerts', 'bct.daily.summary', 'bct.evening.summary', 'bct.stuck.alerts',
                            'stock.notify.partcodes', 'stock.notify.indents', 'stock.notify.stores', 'stock.notify.mine'];
 // Team & Access opened from another app (#access=bct) starts on that app's switches.
 let accessAppStart = 'stock';
@@ -14472,26 +14520,45 @@ const indentView = { filter: 'me', dept: '', data: null, loadedAt: 0, loading: n
   // Table or cards (3.34.0): the table unless this device chose cards; phones start on cards.
   mode: (function () { try { return localStorage.getItem('stock_indent_view') || (window.innerWidth < 700 ? 'cards' : 'table'); } catch (e) { return 'table'; } })() };
 let indentFormRefill = null;   // set while the New indent form is open
-function canIndents() { return INDENT_PERMS.some(function (k) { return can(k); }); }
-function indentCan(k) { return !!(indentView.data && indentView.data.can && indentView.data.can[k]); }
+function canIndents() { return INDENT_PERMS.some(function (k) { return can(k); }) || can('stock.store.request') || STORE_KINDS.some(function (k) { return can('stock.' + k + '.approve') || can('stock.' + k + '.post'); }); }
+// i: the indent it is about. One on a store (3.47.0) goes by that store's rights.
+function indentCan(k, i) {
+  const c = indentView.data && indentView.data.can; if (!c) return false;
+  if (i && i.Store && (k === 'approve' || k === 'issue')) return !!((c.stores || {})[i.Store] || {})[k];
+  return !!c[k];
+}
+// Where this person may ask for material: '' is Stores (raw material).
+function indentAsks() { return (can('stock.indent.raise') || can('stock.indent.any') ? [''] : []).concat(can('stock.store.request') ? STORE_KINDS : []); }
+function indentPlace(k) { return k && STORE_UI[k] ? 'the ' + STORE_UI[k].longName : 'Stores'; }
+function storeAskItems(k) { return ((indentView.data && indentView.data.storeItems) || {})[k] || []; }
+function indentItems(k) { return k ? storeAskItems(k) : rmItems(); }
+function indentItem(code, k) { return k ? storeAskItems(k).find(function (x) { return x.code.toUpperCase() === String(code || '').trim().toUpperCase(); }) : rmByCode(code); }
+function indentStoreChip(i) { return i.Store && STORE_UI[i.Store] ? '<span class="ind-from is-' + i.Store + '">' + escapeHtml(STORE_UI[i.Store].label) + '</span> ' : ''; }
+// What it is for: a batch, or in words.
+function indentWhy(i) { return indentStoreChip(i) + (i.Store ? '' : '<i class="muted">No batch:</i> ') + escapeHtml(i.No_Batch_Reason); }
+function indentMoveBal(d, i, code, by) {
+  if (!i.Store) { if (code in d.stock) d.stock[code] += by; return; }
+  const l = (d.storeItems || {})[i.Store]; if (!l) return;
+  d.storeItems = Object.assign({}, d.storeItems, { [i.Store]: l.map(function (x) { return x.code === code ? Object.assign({}, x, { balance: Math.round((x.balance + by) * 1e6) / 1e6 }) : x; }) });
+}
 // The list comes with the check for changes (3.45.0); what this device is
 // still saving is laid over it, so it shows as done from the moment it is sent.
 function takeIndents(names) {
   const P = stockLive.parts();
   if (!P.indents || !canIndents()) return;
-  const d = { indents: P.indents.indents.slice(), lines: P.indents.lines.slice(), batches: P.indentBatches || [], can: P.indentCan || {}, stock: {} };
+  const d = { indents: P.indents.indents.slice(), lines: P.indents.lines.slice(), batches: P.indentBatches || [], can: P.indentCan || {}, storeItems: P.storeItems || {}, stock: {} };
   (P.rmStock || []).forEach(function (r) { d.stock[r.RM_Code] = Math.round(((Number(r.OpeningStock) || 0) + (Number(r.TotalReceipts) || 0) - (Number(r.TotalIssues) || 0)) * 1e6) / 1e6; });
   indentOut.over(d);
   const first = !indentView.data;
   indentView.data = d; indentView.loadedAt = Date.now();
   syncIndentBadge();
-  if (indentFormRefill && (first || !names || names.indexOf('indentBatches') > -1)) indentFormRefill();
+  if (indentFormRefill && (first || !names || names.indexOf('indentBatches') > -1 || names.indexOf('storeItems') > -1)) indentFormRefill();
   if (!document.getElementById('page-indents').classList.contains('hidden')) renderIndentsPage();
   // An open indent follows too, unless someone is filling it in.
   const m = document.getElementById('indentModal');
   if (m && m.dataset.ind && !m.dataset.touched && indentFind(m.dataset.ind) && m.dataset.sig !== indentSig(m.dataset.ind)) openIndentDetail(m.dataset.ind);
 }
-function indentSig(no) { return JSON.stringify([indentFind(no), indentLinesOf(no), indentLinesOf(no).map(function (l) { return indentBal(l.RM_Code); })]); }
+function indentSig(no) { return JSON.stringify([indentFind(no), indentLinesOf(no), indentLinesOf(no).map(function (l) { return indentBal(l.RM_Code, (indentFind(no) || {}).Store); })]); }
 async function loadIndents(quiet) {
   if (!canIndents()) return;
   try { await stockLive.sync({ quiet: quiet ? 1 : 0, nudge: 1 }); takeIndents(); } catch (e) { if (!quiet) toast(e.message, true); }
@@ -14529,14 +14596,14 @@ const indentOut = CalgasSync.outbox({
   changed: function (it, r) { if (!state.booted) return; if (!r) takeIndents(); updateConnBadge(); },
   kinds: {
     raise: {
-      label: function (it) { return 'indent for ' + it.params.department + (it.params.batchNo ? ', ' + it.params.batchNo : ''); },
+      label: function (it) { return 'indent for ' + it.params.department + (it.params.fromStore ? ', from ' + indentPlace(it.params.fromStore) : '') + (it.params.batchNo ? ', ' + it.params.batchNo : ''); },
       run: indentRun('raiseIndent'),
-      done: function (r) { mergeIndentReply(r); toast(r.indent.Indent_No + ' is with Stores.'); indentPushSoon(); },
+      done: function (r) { mergeIndentReply(r); toast(r.indent.Indent_No + ' is with ' + indentPlace(r.indent.Store) + '.'); indentPushSoon(); },
       show: function (d, it) {
         const p = it.params, no = 'new:' + it.id, b = d.batches.find(function (x) { return x.batchNo === p.batchNo; }) || {};
-        d.indents.push({ Indent_No: no, _saving: it.id, Department: p.department, Batch_No: p.batchNo || '', Part_Code: b.part || '', Product: b.product || '', Batch_Qty: b.qty || '', No_Batch_Reason: p.batchNo ? '' : p.noBatchReason,
+        d.indents.push({ Indent_No: no, Store: p.fromStore || '', _saving: it.id, Department: p.department, Batch_No: p.batchNo || '', Part_Code: b.part || '', Product: b.product || '', Batch_Qty: b.qty || '', No_Batch_Reason: p.batchNo ? '' : p.noBatchReason,
           Required_By: p.requiredBy ? new Date(p.requiredBy + 'T12:00:00').getTime() : '', Priority: p.priority || 'Normal', Remarks: p.remarks || '', Status: 'Pending', Raised_By: (state.session || {}).username, Raised_At: it.at, Issues: 0, Confirmed_Issues: 0 });
-        p.lines.forEach(function (l, i) { const m = rmByCode(l.code) || {}; d.lines.push({ Line_ID: no + ':' + i, Indent_No: no, Line_No: i + 1, RM_Code: l.code, RM_Name: m.name || '', Unit: m.unit || '', Qty_Requested: l.qty, Qty_Approved: '', Qty_Issued: 0, Qty_Returned: 0, Line_Status: 'Pending', Remarks: l.remarks || '' }); });
+        p.lines.forEach(function (l, i) { const m = indentItem(l.code, p.fromStore) || {}; d.lines.push({ Line_ID: no + ':' + i, Indent_No: no, Line_No: i + 1, RM_Code: l.code, RM_Name: m.name || '', Unit: m.unit || '', Qty_Requested: l.qty, Qty_Approved: '', Qty_Issued: 0, Qty_Returned: 0, Line_Status: 'Pending', Remarks: l.remarks || '' }); });
       },
       again: function (it) { try { if (it.draft) localStorage.setItem(indentDraftKey(), it.draft); } catch (e) {} navigateTo('indents'); openIndentForm(); }
     },
@@ -14557,7 +14624,7 @@ const indentOut = CalgasSync.outbox({
           mine.forEach(function (l) { const g = given[l.Line_ID] || {}; if (p.rejectAll || g.reject) { l.Line_Status = 'Rejected'; l.Qty_Approved = 0; l.Reason = g.reason || p.note || ''; } else { l.Line_Status = 'Approved'; l.Qty_Approved = Number(g.qty || l.Qty_Requested); ok++; } });
           i.Status = ok ? 'Approved' : 'Rejected'; i.Decided_By = me; i.Decided_At = it.at; i.Decision_Note = p.note || '';
         } else if (it.action === 'issueIndent') {
-          mine.forEach(function (l) { const g = given[l.Line_ID]; if (!g) return; l.Qty_Issued = Math.round((Number(l.Qty_Issued) + g.qty) * 1e6) / 1e6; l.Line_Status = l.Qty_Issued + 1e-9 >= Number(l.Qty_Approved) ? 'Issued' : 'Part issued'; if (l.RM_Code in d.stock) d.stock[l.RM_Code] -= g.qty; });
+          mine.forEach(function (l) { const g = given[l.Line_ID]; if (!g) return; l.Qty_Issued = Math.round((Number(l.Qty_Issued) + g.qty) * 1e6) / 1e6; l.Line_Status = l.Qty_Issued + 1e-9 >= Number(l.Qty_Approved) ? 'Issued' : 'Part issued'; indentMoveBal(d, i, l.RM_Code, -g.qty); });
           i.Issues = Number(i.Issues || 0) + 1; i.Status = indentStatusNow(i, mine);
         } else if (it.action === 'receiveIndent') {
           i.Confirmed_Issues = Number(i.Issues); i.Received_By = me; i.Received_At = it.at; i.Receipt_Mode = p.mode === 'slip' ? 'Signed slip' : 'App'; i.Status = indentStatusNow(i, mine);
@@ -14566,7 +14633,7 @@ const indentOut = CalgasSync.outbox({
           else { mine.forEach(function (l) { if (['Approved', 'Part issued'].indexOf(l.Line_Status) > -1) { l.Line_Status = 'Closed short'; l.Reason = p.reason; } }); i.Status = indentStatusNow(i, mine); }
           i.Closed_Reason = p.reason;
         } else if (it.action === 'returnIndent') {
-          mine.forEach(function (l) { if (l.Line_ID === p.lineId) { l.Qty_Returned = Number(l.Qty_Returned || 0) + p.qty; if (l.RM_Code in d.stock) d.stock[l.RM_Code] += p.qty; } });
+          mine.forEach(function (l) { if (l.Line_ID === p.lineId) { l.Qty_Returned = Number(l.Qty_Returned || 0) + p.qty; indentMoveBal(d, i, l.RM_Code, p.qty); } });
         }
       },
       again: function (it) { navigateTo('indents'); openIndentDetail(it.params.indentNo); }
@@ -14578,8 +14645,8 @@ function indentFind(no) { return ((indentView.data && indentView.data.indents) |
 // What this person has to do on an indent, if anything.
 function indentTodo(i) {
   const mineDept = state.session && i.Department === state.session.department;
-  if (i.Status === 'Pending' && indentCan('approve')) return 'Approve';
-  if ((i.Status === 'Approved' || i.Status === 'Part issued') && indentCan('issue')) return 'Issue';
+  if (i.Status === 'Pending' && indentCan('approve', i)) return 'Approve';
+  if ((i.Status === 'Approved' || i.Status === 'Part issued') && indentCan('issue', i)) return 'Issue';
   if (Number(i.Issues) > Number(i.Confirmed_Issues || 0) && (mineDept || indentCan('any'))) return 'Confirm receipt';
   return '';
 }
@@ -14669,8 +14736,8 @@ function startStoreCode(kind) {
 const TOLD = [
   { group: 'Stock Management' },
   { key: 'stock.notify.partcodes', title: 'Part code to approve', sub: 'Someone asks for a new RM, FG, Trade or store code. Only Admins can approve.' },
-  { key: 'stock.notify.indents', title: 'New or cancelled indent', sub: 'For the people who approve indents.', need: 'stock.indent.approve', lack: 'can’t approve indents' },
-  { key: 'stock.notify.stores', title: 'Indent ready to issue, or received', sub: 'For the people who issue material.', need: 'stock.indent.issue', lack: 'can’t issue indents' },
+  { key: 'stock.notify.indents', title: 'New or cancelled indent', sub: 'For the people who approve them, in Stores and the other stores.', need: ['stock.indent.approve'].concat(STORE_KINDS.map(function (k) { return 'stock.' + k + '.approve'; })), lack: 'can’t approve indents' },
+  { key: 'stock.notify.stores', title: 'Indent ready to issue, or received', sub: 'For the people who issue material.', need: ['stock.indent.issue'].concat(STORE_KINDS.map(function (k) { return 'stock.' + k + '.post'; })), lack: 'can’t issue indents' },
   { key: 'stock.notify.mine', title: 'Progress of their own indents', sub: 'Approved, issued or rejected: told to whoever raised it.' },
   { group: 'Batch Card Tracker' },
   { key: 'bct.pqa.alerts', title: 'PQA sign-off alerts', sub: 'App notification and mail.' },
@@ -14680,12 +14747,13 @@ const TOLD = [
   { key: 'stock.mail.rm', title: 'Daily RM stock mail', sub: 'The workbook, every morning.' },
   { key: 'stock.mail.fg', title: 'Daily FG stock mail', sub: 'The workbook, every morning.' },
   { key: 'stock.mail.trade', title: 'Daily Trade stock mail', sub: 'The workbook, every morning.' },
+  { key: 'stock.mail.stores', title: 'Monthly mail: issued from the stores', sub: 'On the 1st: what each store issued last month, and to whom.' },
   { key: 'bct.daily.summary', title: 'Daily summary and batch PDFs', sub: 'From Batch Card Tracker.' }
 ];
 const told = { draft: {}, open: {} };
 function toldPeople() { return ((state.access && state.access.users) || []).filter(function (u) { return u.active; }).sort(function (a, b) { return String(a.name || a.username).localeCompare(String(b.name || b.username)); }); }
 function toldOn(u, key) { const d = told.draft[u.username]; return d && key in d ? d[key] : !!u.effective[key]; }
-function toldMay(u, t) { return !t.need || !!u.effective[t.need]; }
+function toldMay(u, t) { return !t.need || [].concat(t.need).some(function (k) { return !!u.effective[k]; }); }
 function renderTold() {
   const people = toldPeople();
   document.getElementById('toldList').innerHTML = TOLD.map(function (t) {
@@ -14774,7 +14842,8 @@ function rmItems() { return mergeStock(state.rmMaster || [], state.rmStock || []
 function rmByCode(code) { return rmItems().filter(function (i) { return String(i.code).toUpperCase() === String(code || '').trim().toUpperCase(); })[0]; }
 // Stock now: the indent list carries the ledger's figure for its items; else
 // the stock list's.
-function indentBal(code) {
+function indentBal(code, store) {
+  if (store) { const x = indentItem(code, store); return x ? Number(x.balance) || 0 : 0; }
   const s = indentView.data && indentView.data.stock;
   if (s && Object.prototype.hasOwnProperty.call(s, code)) return Number(s[code]) || 0;
   const it = rmByCode(code);
@@ -14784,9 +14853,9 @@ function indentBal(code) {
 function renderIndentsPage() {
   const body = document.getElementById('indentList');
   const d = indentView.data;
-  document.getElementById('indentNewBtn').classList.toggle('hidden', !(can('stock.indent.raise') || can('stock.indent.any')));
+  document.getElementById('indentNewBtn').classList.toggle('hidden', !indentAsks().length);
   if (!d) { body.innerHTML = '<div class="db-card tool-empty muted">Loading indents…</div>'; loadIndents(); return; }
-  const seesAll = indentCan('any') || indentCan('approve') || indentCan('issue');
+  const seesAll = indentCan('any') || indentCan('approve') || indentCan('issue') || STORE_KINDS.some(function (k) { return indentCan('approve', { Store: k }) || indentCan('issue', { Store: k }); });
   const deptSel = document.getElementById('indentDept');
   deptSel.classList.toggle('hidden', !seesAll);
   if (seesAll && !deptSel.options.length) { deptSel.innerHTML = '<option value="">All departments</option>' + stockDepartments().map(function (x) { return '<option>' + escapeHtml(x.name) + '</option>'; }).join(''); enhanceSelect_(deptSel); }
@@ -14808,7 +14877,7 @@ function renderIndentsPage() {
   body.classList.toggle('is-table', indentView.mode === 'table');
   if (indentView.mode === 'table' && list.length) {
     // One line per indent (3.34.0); a click opens it, as a card does.
-    body.innerHTML = '<div class="db-card ind-table-wrap"><table class="ind-table"><thead><tr><th>Indent</th><th>Status</th><th>Department</th><th>Batch · product</th><th>Items</th><th>Raised by</th><th>Raised</th><th>Needed by</th><th>Next</th></tr></thead><tbody>' +
+    body.innerHTML = '<div class="db-card ind-table-wrap"><table class="ind-table"><thead><tr><th>Indent</th><th>Status</th><th>Department</th><th>For</th><th>Items</th><th>Raised by</th><th>Raised</th><th>Needed by</th><th>Next</th></tr></thead><tbody>' +
       list.map(function (i) {
         const ls = indentLinesOf(i.Indent_No), todo = indentTodo(i);
         const late = i.Required_By && open.indexOf(i.Status) > -1 && i.Required_By < new Date().setHours(0, 0, 0, 0);
@@ -14816,7 +14885,7 @@ function renderIndentsPage() {
         return '<tr data-ind="' + escapeHtml(i.Indent_No) + '" tabindex="0"' + (todo ? ' class="is-todo"' : '') + '><td class="mono nowrap"><b>' + escapeHtml(indentNoText(i)) + '</b>' + indentSaving(i) + '</td>' +
           '<td>' + indentBadge(i.Status) + (i.Priority === 'Urgent' ? ' <span class="ind-st is-bad">Urgent</span>' : '') + '</td>' +
           '<td>' + escapeHtml(i.Department) + '</td>' +
-          '<td>' + (i.Batch_No ? '<span class="mono">' + escapeHtml(i.Batch_No) + '</span> <span class="muted">' + escapeHtml(i.Product || i.Part_Code) + (i.Batch_Qty ? ' (' + formatNum(i.Batch_Qty) + ')' : '') + '</span>' : '<i class="muted">No batch:</i> ' + escapeHtml(i.No_Batch_Reason)) + '</td>' +
+          '<td>' + (i.Batch_No ? '<span class="mono">' + escapeHtml(i.Batch_No) + '</span> <span class="muted">' + escapeHtml(i.Product || i.Part_Code) + (i.Batch_Qty ? ' (' + formatNum(i.Batch_Qty) + ')' : '') + '</span>' : indentWhy(i)) + '</td>' +
           '<td>' + items + '</td><td>' + escapeHtml(indentWho(i.Raised_By)) + '</td><td class="muted nowrap">' + indentWhen(i.Raised_At) + '</td>' +
           '<td class="nowrap' + (late ? ' ind-late' : '') + '">' + (i.Required_By ? indentDay(i.Required_By) : '<span class="muted">—</span>') + '</td>' +
           '<td>' + (todo ? '<b class="ind-todo">' + todo + '</b>' : '<span class="muted">—</span>') + '</td></tr>';
@@ -14829,7 +14898,7 @@ function renderIndentsPage() {
     return '<button type="button" class="db-card ind-card" data-ind="' + escapeHtml(i.Indent_No) + '">' +
       '<div class="ind-top"><b class="mono">' + escapeHtml(indentNoText(i)) + '</b>' + indentSaving(i) + indentBadge(i.Status) + (i.Priority === 'Urgent' ? '<span class="ind-st is-bad">Urgent</span>' : '') +
         '<span class="tool-spacer"></span><span class="muted">' + indentWhen(i.Raised_At) + '</span></div>' +
-      '<div class="ind-mid"><b>' + escapeHtml(i.Department) + '</b> · ' + (i.Batch_No ? '<span class="mono">' + escapeHtml(i.Batch_No) + '</span> ' + escapeHtml(i.Product || i.Part_Code) + (i.Batch_Qty ? ' (' + formatNum(i.Batch_Qty) + ')' : '') : '<i>No batch:</i> ' + escapeHtml(i.No_Batch_Reason)) + '</div>' +
+      '<div class="ind-mid"><b>' + escapeHtml(i.Department) + '</b> · ' + (i.Batch_No ? '<span class="mono">' + escapeHtml(i.Batch_No) + '</span> ' + escapeHtml(i.Product || i.Part_Code) + (i.Batch_Qty ? ' (' + formatNum(i.Batch_Qty) + ')' : '') : indentWhy(i)) + '</div>' +
       '<div class="ind-items">' + ls.slice(0, 3).map(function (l) { return '<span><span class="mono">' + escapeHtml(l.RM_Code) + '</span> ' + qtyPlain(l.Qty_Requested) + ' ' + escapeHtml(l.Unit) + '</span>'; }).join(' · ') + (ls.length > 3 ? ' · +' + (ls.length - 3) + ' more' : '') + '</div>' +
       '<div class="ind-foot muted">' + escapeHtml(indentWho(i.Raised_By)) + (i.Required_By ? ' · needed by <span class="' + (late ? 'ind-late' : '') + '">' + indentDay(i.Required_By) + '</span>' : '') + (todo ? ' · <b class="ind-todo">' + todo + '</b>' : '') + '</div></button>';
   }).join('') : '<div class="db-card tool-empty"><div class="db-allclear">' + (indentView.filter === 'me' ? '✓ Nothing waiting for you.' : 'No indents here.') + '</div></div>';
@@ -14869,7 +14938,7 @@ function saveIndentDraftNow() {
   const lines = Array.from(m.querySelectorAll('#indLines .ind-line')).map(function (r) {
     return { code: r.querySelector('[data-k="code"]').value, qty: r.querySelector('[data-k="qty"]').value, remarks: r.querySelector('[data-k="remarks"]').value };
   }).filter(function (l) { return l.code || l.qty || l.remarks; });
-  const d = { at: Date.now(), dept: v('#indDept'), batch: v('#indBatch'), reason: v('#indReason'), due: v('#indDue'),
+  const d = { at: Date.now(), from: m.dataset.from || '', dept: v('#indDept'), batch: v('#indBatch'), reason: v('#indReason'), due: v('#indDue'),
               priority: (m.querySelector('#indPri .is-on') || {}).dataset ? m.querySelector('#indPri .is-on').dataset.p : 'Normal', remarks: v('#indRemarks'), lines: lines };
   if (!lines.length && !d.batch && !d.reason && !d.due && !d.remarks && d.priority === 'Normal') { dropIndentDraft(); return; }
   try { localStorage.setItem(indentDraftKey(), JSON.stringify(d)); } catch (e) {}
@@ -14900,20 +14969,26 @@ const INDENT_STAGE_NAMES = ['Winding', 'Spray', 'Heat Stabilizing', 'Short Clear
 function openIndentForm(pre) {
   pre = pre || {};
   const anyDept = can('stock.indent.any') || (state.session && state.session.role === 'Admin');
-  const depts = stockDepartments().map(function (x) { return x.name; });
+  // Who is asked: Stores for raw material, or one of the other stores (3.47.0).
+  const asks = indentAsks(), kept = pre.batchNo || pre.fresh ? null : readIndentDraft();
+  let from = pre.batchNo ? '' : pre.from !== undefined ? pre.from : kept ? kept.from || '' : '';
+  if (asks.indexOf(from) < 0) from = asks[0] || '';
+  const find = function (c) { return indentItem(c, from); }, balOf = function (c) { return indentBal(c, from); };
+  const depts = (from ? state.departments || [] : stockDepartments()).map(function (x) { return x.name; });
   const myDept = state.session ? state.session.department : '';
   const ownListed = depts.indexOf(myDept) > -1;
   const recalled = recalledIndentDept();
   const startDept = ownListed ? myDept : (depts.indexOf(recalled) > -1 ? recalled : '');
   let deptTouched = false;
   let batches = [];
-  const items = rmItems();
-  const m = indentModal(indentHead('NEW INDENT', 'Ask Stores for material', 'Pick the batch it is for. Stores approves and issues it.') +
+  const items = indentItems(from);
+  const m = indentModal(indentHead('NEW INDENT', 'Ask ' + indentPlace(from) + ' for material', from ? 'An approver decides, then the store issues it to you.' : 'Pick the batch it is for. Stores approves and issues it.') +
+    (asks.length > 1 ? '<div class="ind-froms" role="group" aria-label="Who to ask">' + asks.map(function (k) { return '<button type="button" data-from="' + k + '" aria-pressed="' + (k === from) + '" class="' + (k === from ? 'is-on' : '') + '">' + (k ? escapeHtml(STORE_UI[k].label) : 'Raw material') + '</button>'; }).join('') + '</div>' : '') +
     '<div class="ind-form">' +
       '<div class="field"><label for="indDept">Department <span class="req">*</span></label><select id="indDept" ' + (anyDept ? '' : 'disabled') + '>' + (startDept ? '' : '<option value="">Pick the department</option>') + depts.map(function (x) { return '<option ' + (x === startDept ? 'selected' : '') + '>' + escapeHtml(x) + '</option>'; }).join('') + '</select><div class="hint" id="indDeptHint">' + (!ownListed && startDept ? 'The department you used last.' : '') + '</div></div>' +
-      '<div class="field"><label for="indBatch">For batch</label><select id="indBatch"><option value="">Not for a batch</option></select><div class="hint" id="indBatchHint"></div>' +
+      '<div class="field' + (from ? ' hidden' : '') + '"><label for="indBatch">For batch</label><select id="indBatch"><option value="">Not for a batch</option></select><div class="hint" id="indBatchHint"></div>' +
         '<button type="button" class="link-btn hidden" id="indFromBom">Fill from the batch’s BOM</button></div>' +
-      '<div class="field hidden" id="indReasonWrap"><label for="indReason">Why isn’t it for a batch? <span class="req">*</span></label><input id="indReason" maxlength="300" placeholder="e.g. maintenance of winding machine M-2"></div>' +
+      '<div class="field hidden" id="indReasonWrap"><label for="indReason">' + (from ? 'What is it for?' : 'Why isn’t it for a batch?') + ' <span class="req">*</span></label><input id="indReason" maxlength="300" placeholder="' + (from === 'hr' ? 'e.g. office stationery for January' : 'e.g. maintenance of winding machine M-2') + '"></div>' +
       '<div class="field"><label for="indDue">Needed by</label><input type="date" id="indDue"></div>' +
       '<div class="field"><label>Priority</label><div class="seg" id="indPri"><button type="button" class="is-on" data-p="Normal">Normal</button><button type="button" data-p="Urgent">Urgent</button></div></div>' +
     '</div>' +
@@ -14922,12 +14997,19 @@ function openIndentForm(pre) {
     '<div id="indLines"></div><button type="button" class="btn-ghost btn-compact" id="indAddLine">+ Add item</button>' +
     '<div class="field" style="margin-top:12px"><label for="indRemarks">Remarks</label><input id="indRemarks" maxlength="500"></div>' +
     '<div class="modal-error" id="indErr"></div>' +
-    '<div class="modal-actions"><button type="button" class="btn-ghost" data-x="cancel">Cancel</button><button type="button" class="btn-primary" id="indSend">Send to Stores</button></div>', true);
+    '<div class="modal-actions"><button type="button" class="btn-ghost" data-x="cancel">Cancel</button><button type="button" class="btn-primary" id="indSend">Send to ' + escapeHtml(indentPlace(from).replace(/^the /, '')) + '</button></div>', true);
   const lines = m.querySelector('#indLines');
   // A form left part-filled — closed with \u2715, by a swipe, or the app
   // closed — opens again as it was. Cancel throws it away (3.33.1).
-  const draft = pre.batchNo ? null : readIndentDraft();
-  m.dataset.draft = '1';
+  const draft = kept && (kept.from || '') === from ? kept : null;
+  m.dataset.draft = '1'; m.dataset.from = from;
+  m.querySelectorAll('[data-from]').forEach(function (b) { b.addEventListener('click', async function () {
+    if (b.dataset.from === from) return;
+    const typed = Array.from(m.querySelectorAll('#indLines [data-k="qty"]')).some(function (x) { return x.value; });
+    if (typed && !await confirmDialog('Each store has its own items, so the ones typed here are cleared.', { title: 'Ask another store?', confirmText: 'Change', danger: false })) return;
+    m.dataset.draft = ''; dropIndentDraft(); openIndentForm({ from: b.dataset.from });
+  }); });
+  if (from && !items.length) { const w = document.createElement('div'); w.className = 'ind-draft-note'; w.textContent = 'The ' + STORE_UI[from].longName + ' has no items yet. They are added in the store.'; m.querySelector('.ind-form').before(w); }
   // Each item is picked from the app's own dropdown (type to filter, one item
   // per line), like Category and the other lists.
   const sortedItems = items.slice().sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); });
@@ -14957,7 +15039,7 @@ function openIndentForm(pre) {
     enhanceSelect_(cat);
     enhanceSelect_(code);
     cat.addEventListener('change', function () {
-      const keep = code.value, it = rmByCode(keep);
+      const keep = code.value, it = find(keep);
       code.innerHTML = itemOptionsFor(cat.value);
       code.value = it && (!cat.value || it.category === cat.value) ? keep : '';
       code.dispatchEvent(new Event('change'));
@@ -14965,9 +15047,9 @@ function openIndentForm(pre) {
     });
     const qty = row.querySelector('[data-k="qty"]');
     function showInfo() {
-      const it = rmByCode(code.value);
+      const it = find(code.value);
       const twice = it && Array.from(lines.querySelectorAll('select[data-k="code"]')).filter(function (x) { return x.value === it.code; }).length > 1;
-      const bal = it ? indentBal(it.code) : 0, q = Number(qty.value);
+      const bal = it ? balOf(it.code) : 0, q = Number(qty.value);
       row.querySelector('[data-k="unit"]').textContent = it ? it.unit : '';
       const info = row.querySelector('[data-k="info"]');
       const over = it && !twice && q > bal + 1e-9;
@@ -15001,7 +15083,7 @@ function openIndentForm(pre) {
     (draft.lines || []).forEach(function (l, n) {
       const row = n === 0 ? lines.querySelector('.ind-line') : addLine();
       const c = row.querySelector('[data-k="code"]');
-      if (l.code && rmByCode(l.code)) { c.value = rmByCode(l.code).code; c.dispatchEvent(new Event('change')); }
+      if (l.code && find(l.code)) { c.value = find(l.code).code; c.dispatchEvent(new Event('change')); }
       row.querySelector('[data-k="qty"]').value = l.qty || '';
       row.querySelector('[data-k="remarks"]').value = l.remarks || '';
       row.querySelector('[data-k="qty"]').dispatchEvent(new Event('input'));
@@ -15010,7 +15092,7 @@ function openIndentForm(pre) {
     note.className = 'ind-draft-note';
     note.innerHTML = 'Opened as you left it ' + escapeHtml(timeAgo(new Date(draft.at))) + '. <button type="button" class="link-btn" id="indDraftClear">Start again</button>';
     m.querySelector('.ind-form').before(note);
-    note.querySelector('#indDraftClear').addEventListener('click', function () { dropIndentDraft(); m.dataset.draft = ''; openIndentForm(); });
+    note.querySelector('#indDraftClear').addEventListener('click', function () { dropIndentDraft(); m.dataset.draft = ''; openIndentForm({ from: from }); });
   }
   enhanceSelect_(m.querySelector('#indDept'));
   m.querySelector('#indDept').addEventListener('change', function () { deptTouched = true; m.querySelector('#indDeptHint').textContent = ''; if (/department/.test(m.querySelector('#indErr').textContent)) m.querySelector('#indErr').textContent = ''; });
@@ -15047,6 +15129,8 @@ function openIndentForm(pre) {
     }).join('');
     sel.value = keep;
     syncBatch();
+    // The store's items may have arrived, or changed, since the form opened.
+    if (from && !lines.querySelector('.ind-line [data-k="code"]').options[1] && indentItems(from).length) { openIndentForm({ from: from }); return; }
     m._refilling = true;
     lines.querySelectorAll('.ind-line select[data-k="code"]').forEach(function (c) { if (c.value) c.dispatchEvent(new Event('change')); });
     m._refilling = false;
@@ -15108,26 +15192,26 @@ function openIndentForm(pre) {
     const rows = Array.from(lines.querySelectorAll('.ind-line')).map(function (r) { return { code: r.querySelector('[data-k="code"]').value.trim(), qty: Number(r.querySelector('[data-k="qty"]').value), remarks: r.querySelector('[data-k="remarks"]').value.trim() }; }).filter(function (r) { return r.code || r.qty; });
     if (!m.querySelector('#indDept').value) { err.textContent = 'Pick the department the material is for.'; return; }
     if (!rows.length) { err.textContent = 'Add at least one item.'; return; }
-    const bad = rows.filter(function (r) { return !rmByCode(r.code); })[0];
-    if (bad) { err.textContent = (bad.code || 'An item') + ' isn’t an active RM item. Pick it from the list.'; return; }
+    const bad = rows.filter(function (r) { return !find(r.code); })[0];
+    if (bad) { err.textContent = (bad.code || 'An item') + ' isn’t an active item. Pick it from the list.'; return; }
     const seen = {}, dup = rows.filter(function (r) { const k = String(r.code).toUpperCase(); if (seen[k]) return true; seen[k] = 1; return false; })[0];
     if (dup) { err.textContent = dup.code + ' is on the indent twice. Keep one line and put the total there.'; return; }
     const noQty = rows.filter(function (r) { return !(r.qty > 0); })[0];
     if (noQty) { err.textContent = 'Enter the quantity for ' + noQty.code + '.'; return; }
-    const over = rows.filter(function (r) { return r.qty > indentBal(rmByCode(r.code).code) + 1e-9; })[0];
-    if (over) { const it = rmByCode(over.code); err.textContent = it.code + ': only ' + qtyPlain(Math.max(0, indentBal(it.code))) + ' ' + it.unit + ' in stock, so you can’t ask for ' + qtyPlain(over.qty) + '.'; return; }
-    if (!sel.value && m.querySelector('#indReason').value.trim().length < 3) { err.textContent = 'Pick the batch, or say why it isn’t for a batch.'; return; }
+    const over = rows.filter(function (r) { return r.qty > balOf(r.code) + 1e-9; })[0];
+    if (over) { const it = find(over.code); err.textContent = it.code + ': only ' + qtyPlain(Math.max(0, balOf(it.code))) + ' ' + it.unit + ' in stock, so you can’t ask for ' + qtyPlain(over.qty) + '.'; return; }
+    if (!sel.value && m.querySelector('#indReason').value.trim().length < 3) { err.textContent = from ? 'Say what it is for.' : 'Pick the batch, or say why it isn’t for a batch.'; return; }
     saveIndentDraftNow();
     let draft = ''; try { draft = localStorage.getItem(indentDraftKey()) || ''; } catch (x) {}
-    const params = { department: m.querySelector('#indDept').value, batchNo: sel.value, noBatchReason: m.querySelector('#indReason').value,
+    const params = { fromStore: from || undefined, department: m.querySelector('#indDept').value, batchNo: sel.value, noBatchReason: m.querySelector('#indReason').value,
       requiredBy: m.querySelector('#indDue').value, priority: (m.querySelector('#indPri .is-on') || {}).dataset.p, remarks: m.querySelector('#indRemarks').value,
-      lines: rows.map(function (r) { return { code: rmByCode(r.code).code, qty: r.qty, remarks: r.remarks }; }), clientTxnId: clientTxnId };
+      lines: rows.map(function (r) { return { code: find(r.code).code, qty: r.qty, remarks: r.remarks }; }), clientTxnId: clientTxnId };
     m.dataset.draft = ''; dropIndentDraft(); clearTimeout(indentDraftTimer);
     rememberIndentDept(params.department);
     closeIndentModal();
     indentView.filter = 'open';
     indentOut.add('raise', { params: params, draft: draft });
-    toast('Sent to Stores.'); renderIndentsPage();
+    toast('Sent to ' + indentPlace(from) + '.'); renderIndentsPage();
   });
 }
 
@@ -15136,14 +15220,14 @@ function openIndentDetail(no) {
   if (!i) return;
   if (String(no).indexOf('new:') === 0) { toast('Still being sent. It opens once it has its number.'); return; }
   const ls = indentLinesOf(no);
-  const deciding = i.Status === 'Pending' && indentCan('approve');
-  const issuing = (i.Status === 'Approved' || i.Status === 'Part issued') && indentCan('issue');
+  const deciding = i.Status === 'Pending' && indentCan('approve', i);
+  const issuing = (i.Status === 'Approved' || i.Status === 'Part issued') && indentCan('issue', i);
   const mineDept = state.session && i.Department === state.session.department;
   const confirmable = Number(i.Issues) > Number(i.Confirmed_Issues || 0);
   // One card per item: what was asked, approved and issued, the stock now,
   // and (for the approver or Stores) the quantity to approve or issue.
   const rows = ls.map(function (l) {
-    const bal = indentBal(l.RM_Code), left = Math.max(0, Number(l.Qty_Approved || 0) - Number(l.Qty_Issued || 0));
+    const bal = indentBal(l.RM_Code, i.Store), left = Math.max(0, Number(l.Qty_Approved || 0) - Number(l.Qty_Issued || 0));
     const live = ['Approved', 'Part issued'].indexOf(l.Line_Status) > -1, unit = escapeHtml(l.Unit);
     const short = (deciding && Number(l.Qty_Requested) > bal + 1e-9) || (issuing && live && left > bal + 1e-9);
     let act = '';
@@ -15170,13 +15254,13 @@ function openIndentDetail(no) {
   }).join('');
   const acts = [];
   acts.push('<button type="button" class="btn-ghost btn-compact" data-ia="print">Print slip</button>');
-  if (i.Status === 'Pending' && (i.Raised_By === (state.session && state.session.username) || indentCan('approve'))) acts.push('<button type="button" class="btn-ghost btn-compact" data-ia="cancel">Cancel indent</button>');
+  if (i.Status === 'Pending' && (i.Raised_By === (state.session && state.session.username) || indentCan('approve', i))) acts.push('<button type="button" class="btn-ghost btn-compact" data-ia="cancel">Cancel indent</button>');
   if (deciding) acts.push('<button type="button" class="btn-ghost btn-compact" data-ia="rejectAll">Reject all</button><button type="button" class="btn-primary btn-compact" data-ia="decide">Save decision</button>');
   if (issuing) acts.push('<button type="button" class="btn-ghost btn-compact" data-ia="short">Close the rest short</button><button type="button" class="btn-primary btn-compact" data-ia="issue">Issue</button>');
   if (confirmable && (mineDept || indentCan('any'))) acts.push('<button type="button" class="btn-primary btn-compact" data-ia="received">Received</button>');
-  if (confirmable && indentCan('issue')) acts.push('<button type="button" class="btn-ghost btn-compact" data-ia="slip">Signed slip filed</button>');
-  if (indentCan('issue') && ls.some(function (l) { return Number(l.Qty_Issued) > Number(l.Qty_Returned || 0); })) acts.push('<button type="button" class="btn-ghost btn-compact" data-ia="return">Return unused…</button>');
-  const m = indentModal(indentHead('INDENT', i.Indent_No, indentBadge(i.Status) + indentSaving(i) + ' · ' + escapeHtml(i.Department) + ' · ' + (i.Batch_No ? 'batch <span class="mono">' + escapeHtml(i.Batch_No) + '</span> ' + escapeHtml(i.Product || '') : 'no batch: ' + escapeHtml(i.No_Batch_Reason))) +
+  if (confirmable && indentCan('issue', i)) acts.push('<button type="button" class="btn-ghost btn-compact" data-ia="slip">Signed slip filed</button>');
+  if (indentCan('issue', i) && ls.some(function (l) { return Number(l.Qty_Issued) > Number(l.Qty_Returned || 0); })) acts.push('<button type="button" class="btn-ghost btn-compact" data-ia="return">Return unused…</button>');
+  const m = indentModal(indentHead('INDENT', i.Indent_No, indentBadge(i.Status) + indentSaving(i) + ' · ' + escapeHtml(i.Department) + ' · ' + (i.Batch_No ? 'batch <span class="mono">' + escapeHtml(i.Batch_No) + '</span> ' + escapeHtml(i.Product || '') : i.Store ? indentWhy(i) : 'no batch: ' + escapeHtml(i.No_Batch_Reason))) +
     '<div class="ind-meta muted">Raised by ' + escapeHtml(indentWho(i.Raised_By)) + ', ' + indentWhen(i.Raised_At) + (i.Required_By ? ' · needed by ' + indentDay(i.Required_By) : '') + (i.Priority === 'Urgent' ? ' · <b>Urgent</b>' : '') +
       (i.Decided_By ? '<br>' + (i.Status === 'Rejected' ? 'Rejected' : 'Approved') + ' by ' + escapeHtml(indentWho(i.Decided_By)) + ', ' + indentWhen(i.Decided_At) + (i.Decision_Note ? ' — ' + escapeHtml(i.Decision_Note) : '') : '') +
       (i.Received_By ? '<br>Received (' + escapeHtml(i.Receipt_Mode) + ') — ' + escapeHtml(indentWho(i.Received_By)) + ', ' + indentWhen(i.Received_At) : '') +
@@ -15224,7 +15308,7 @@ function openIndentDetail(no) {
           if (m.querySelector('[data-why="' + l.Line_ID + '"]').value.trim().length < 3) { err.textContent = 'Say why ' + l.RM_Code + ' is rejected.'; return; }
           continue;
         }
-        const q = Number(m.querySelector('[data-approve="' + l.Line_ID + '"]').value), bal = indentBal(l.RM_Code);
+        const q = Number(m.querySelector('[data-approve="' + l.Line_ID + '"]').value), bal = indentBal(l.RM_Code, i.Store);
         if (!(q > 0)) { err.textContent = 'Enter the quantity to approve for ' + l.RM_Code + ', or reject it.'; return; }
         if (q > Number(l.Qty_Requested) + 1e-9) { err.textContent = l.RM_Code + ': you can’t approve more than the ' + qtyPlain(l.Qty_Requested) + ' asked for.'; return; }
         if (q > bal + 1e-9) { err.textContent = l.RM_Code + ': only ' + qtyPlain(Math.max(0, bal)) + ' ' + l.Unit + ' in stock, so you can’t approve ' + qtyPlain(q) + '.'; return; }
@@ -15240,11 +15324,11 @@ function openIndentDetail(no) {
       if (!lines.length) { err.textContent = 'Enter the quantity to issue.'; return; }
       for (const x of lines) {
         const l = ls.filter(function (y) { return y.Line_ID === x.lineId; })[0];
-        const left = Number(l.Qty_Approved || 0) - Number(l.Qty_Issued || 0), bal = indentBal(l.RM_Code);
+        const left = Number(l.Qty_Approved || 0) - Number(l.Qty_Issued || 0), bal = indentBal(l.RM_Code, i.Store);
         if (x.qty > left + 1e-9) { err.textContent = l.RM_Code + ': only ' + qtyPlain(left) + ' ' + l.Unit + ' approved and not yet issued.'; return; }
         if (x.qty > bal + 1e-9) { err.textContent = l.RM_Code + ': only ' + qtyPlain(Math.max(0, bal)) + ' ' + l.Unit + ' in stock.'; return; }
       }
-      return run(b, 'issueIndent', { lines: lines, clientTxnId: issueTxn }, 'Issued and posted to the RM ledger.');
+      return run(b, 'issueIndent', { lines: lines, clientTxnId: issueTxn }, 'Issued and posted to the ledger.');
     }
     if (a === 'received') return run(b, 'receiveIndent', { mode: 'app' }, 'Receipt confirmed.');
     if (a === 'slip') return run(b, 'receiveIndent', { mode: 'slip' }, 'Signed slip recorded.');
@@ -15259,7 +15343,7 @@ function openIndentDetail(no) {
       return ask('<div class="ind-form"><div class="field"><label for="askItem">Item that came back</label><select id="askItem">' + opts.map(function (l) { return '<option value="' + l.Line_ID + '">' + escapeHtml(l.RM_Code) + ' · up to ' + qtyPlain(Number(l.Qty_Issued) - Number(l.Qty_Returned || 0)) + ' ' + escapeHtml(l.Unit) + '</option>'; }).join('') + '</select></div>' +
         '<div class="field"><label for="askQty">Quantity</label><input id="askQty" type="number" inputmode="decimal" min="0" step="any"></div><div class="field"><label for="askWhy">Why</label><input id="askWhy" maxlength="300" value="Left over"></div></div>',
         'Post the return', function (btn, box) {
-          run(btn, 'returnIndent', { lineId: box.querySelector('#askItem').value, qty: Number(box.querySelector('#askQty').value), reason: box.querySelector('#askWhy').value, clientTxnId: newClientTxnId() }, 'Return posted to the RM ledger.');
+          run(btn, 'returnIndent', { lineId: box.querySelector('#askItem').value, qty: Number(box.querySelector('#askQty').value), reason: box.querySelector('#askWhy').value, clientTxnId: newClientTxnId() }, 'Return posted to the ledger.');
         });
     }
   });
@@ -15273,11 +15357,11 @@ function printIndentSlip(no) {
     '@page{size:A4;margin:12mm}body{font:12px/1.4 Arial,sans-serif;color:#111}h1{font-size:16px;margin:0}table{width:100%;border-collapse:collapse;margin-top:10px}' +
     'td,th{border:1px solid #444;padding:5px 6px;text-align:left;vertical-align:top}th{background:#eee}.r{text-align:right}.top{display:flex;justify-content:space-between;align-items:flex-start}.sig td{height:54px;vertical-align:bottom;width:25%}' +
     '</style></head><body><div class="top"><div><h1>' + esc(typeof COMPANY_NAME === 'string' ? COMPANY_NAME : 'CALGAS') + '</h1><div>Material indent and issue slip</div></div><div style="text-align:right"><b style="font-size:15px">' + esc(no) + '</b><br>' + esc(indentWhen(i.Raised_At)) + '</div></div>' +
-    '<table><tr><td><b>Department</b><br>' + esc(i.Department) + '</td><td><b>Batch</b><br>' + (i.Batch_No ? esc(i.Batch_No) + ' · ' + esc(i.Product || i.Part_Code) + (i.Batch_Qty ? ' (' + i.Batch_Qty + ')' : '') : 'No batch: ' + esc(i.No_Batch_Reason)) + '</td><td><b>Needed by</b><br>' + esc(indentDay(i.Required_By) || '—') + (i.Priority === 'Urgent' ? ' · URGENT' : '') + '</td><td><b>Status</b><br>' + esc(i.Status) + '</td></tr></table>' +
+    '<table><tr><td><b>Department</b><br>' + esc(i.Department) + '</td><td><b>' + (i.Store ? 'From ' + esc(indentPlace(i.Store)) + ', for' : 'Batch') + '</b><br>' + (i.Batch_No ? esc(i.Batch_No) + ' · ' + esc(i.Product || i.Part_Code) + (i.Batch_Qty ? ' (' + i.Batch_Qty + ')' : '') : i.Store ? esc(i.No_Batch_Reason) : 'No batch: ' + esc(i.No_Batch_Reason)) + '</td><td><b>Needed by</b><br>' + esc(indentDay(i.Required_By) || '—') + (i.Priority === 'Urgent' ? ' · URGENT' : '') + '</td><td><b>Status</b><br>' + esc(i.Status) + '</td></tr></table>' +
     '<table><thead><tr><th>#</th><th>Code</th><th>Item</th><th>Unit</th><th class="r">Asked</th><th class="r">Approved</th><th class="r">Issued</th><th>Remarks</th></tr></thead><tbody>' +
     ls.map(function (l) { return '<tr><td>' + l.Line_No + '</td><td>' + esc(l.RM_Code) + '</td><td>' + esc(l.RM_Name) + '</td><td>' + esc(l.Unit) + '</td><td class="r">' + qtyPlain(l.Qty_Requested) + '</td><td class="r">' + (l.Qty_Approved === '' ? '' : qtyPlain(l.Qty_Approved)) + '</td><td class="r">' + qtyPlain(l.Qty_Issued) + '</td><td>' + esc([l.Remarks, l.Reason].filter(Boolean).join(' · ')) + '</td></tr>'; }).join('') +
     '</tbody></table>' + (i.Remarks ? '<p>Remarks: ' + esc(i.Remarks) + '</p>' : '') +
-    '<table class="sig"><tr><td>Requested by<br><b>' + esc(indentWho(i.Raised_By)) + '</b></td><td>Approved by<br><b>' + esc(i.Decided_By ? indentWho(i.Decided_By) : '') + '</b></td><td>Issued by (Stores)</td><td>Received by</td></tr></table>' +
+    '<table class="sig"><tr><td>Requested by<br><b>' + esc(indentWho(i.Raised_By)) + '</b></td><td>Approved by<br><b>' + esc(i.Decided_By ? indentWho(i.Decided_By) : '') + '</b></td><td>Issued by (' + esc(i.Store ? STORE_UI[i.Store].longName : 'Stores') + ')</td><td>Received by</td></tr></table>' +
     '<p style="font-size:10px;color:#555">Printed ' + esc(new Date().toLocaleString('en-IN')) + ' from Stock Management.</p></body></html>';
   const f = document.createElement('iframe');
   f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
