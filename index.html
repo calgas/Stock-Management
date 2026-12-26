@@ -3546,7 +3546,18 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
           <select id="userRole" data-sort="none" required></select>
           <input type="text" id="userRoleNew" class="hidden" placeholder="Name the new role, e.g. Shift Incharge" maxlength="40" style="margin-top:8px">
         </div>
-        <div class="field" id="userDeptField"><label for="userDept">Department</label><select id="userDept"></select></div>
+        <div class="field" id="userDeptField"><label for="userDept">Department</label><select id="userDept" data-add-new="department" data-add-hint="Its access level is asked next."></select></div>
+        <div class="field span-2 hidden" id="newDeptBox" role="group" aria-labelledby="newDeptTitle" style="border:1px solid var(--line);border-radius:12px;padding:14px 16px">
+          <b id="newDeptTitle"></b>
+          <div class="form-grid" style="margin-top:10px">
+            <div class="field"><label for="newDeptTier">Access level</label>
+              <select id="newDeptTier" class="no-combo"><option>HOD</option><option>Production</option><option>Manager</option><option>Management</option></select>
+              <div class="hint">What its people can do unless you change it below.</div></div>
+            <label class="field" style="flex-direction:row;display:flex;gap:9px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px"><input type="checkbox" id="newDeptStock" checked style="width:18px;height:18px"> Stock is issued to this department</label>
+          </div>
+          <div class="form-error" id="newDeptError"></div>
+          <div style="display:flex;gap:10px;margin-top:10px"><button type="button" class="btn btn-primary" id="newDeptAdd">Add department</button><button type="button" class="btn btn-ghost" id="newDeptCancel">Cancel</button></div>
+        </div>
         <div class="field"><label for="userEmail">Email</label><input type="email" id="userEmail" required><div class="hint">Used for password reset codes.</div></div>
         <div class="field"><label for="userPhone">Phone (optional)</label><input type="text" id="userPhone"></div>
         <div class="field span-2" id="userAccessSection">
@@ -3750,7 +3761,7 @@ body.has-me-chip .rail-collapse { margin-bottom: 16px; }
 /* =========================================================================
    CONFIG & PWA SETUP
    ========================================================================= */
-const APP_VERSION = '3.47.0';
+const APP_VERSION = '3.48.0';
 const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbzs_aW0G-NvVvs-_Yk41d4esq1lkKVBTzQEQTrbbIKe7kQfoYdXD3cuhd6Wt2UQ6MU0/exec';
 const COMPANY_NAME = 'CALGAS CAPACITORS';
 const COMPANY_LOGO_ICON_URL = './logo/icon-192.png';
@@ -5283,7 +5294,7 @@ const MUTATING_ACTIONS = {
   addRMItem: true, updateRMItem: true, deleteRMItem: true, reactivateRMItem: true,
   addFGItem: true, updateFGItem: true, deleteFGItem: true, reactivateFGItem: true,
   bulkAddRMItems: true, bulkAddFGItems: true,
-  addUser: true, updateUser: true, deactivateUser: true, reactivateUser: true,
+  addUser: true, addDepartment: true, updateUser: true, deactivateUser: true, reactivateUser: true,
   adminResetUserPassword: true, changePassword: true,
   sendTestStockMail: true, requestPasswordReset: true, resetPasswordWithOtp: true,
   // Added with ledger corrections and access control, and missing from here
@@ -11184,12 +11195,43 @@ async function loadAccessControl() {
   return state.access;
 }
 
+function fillUserDepartments() {
+  document.getElementById('userDept').innerHTML = '<option value="">No department</option>' + state.departments.map(function (d) { return '<option value="' + escapeHtml(d.name) + '">' + escapeHtml(d.name) + '</option>'; }).join('');
+}
+// A department that isn't in the list yet (3.48.0): typed in the person's form,
+// its access level is asked for, and it joins the list at once.
+let newDeptName = '';
+function openNewDept(name) {
+  newDeptName = String(name || '').replace(/\s+/g, ' ').trim();
+  document.getElementById('newDeptTitle').textContent = 'New department “' + newDeptName + '”';
+  const role = chosenRole(), tier = { Manager: 'Manager', Management: 'Management', HOD: 'HOD' }[role] || (role === 'Admin' ? 'HOD' : 'Production');
+  document.getElementById('newDeptTier').value = tier;
+  document.getElementById('newDeptStock').checked = true;
+  document.getElementById('newDeptError').textContent = '';
+  document.getElementById('newDeptBox').classList.remove('hidden');
+  document.getElementById('newDeptTier').focus();
+}
+function closeNewDept() { newDeptName = ''; document.getElementById('newDeptBox').classList.add('hidden'); }
+async function addNewDept() {
+  const btn = document.getElementById('newDeptAdd'), err = document.getElementById('newDeptError');
+  err.textContent = ''; setBtnLoading(btn, 'Adding…');
+  try {
+    const r = await api('addDepartment', { name: newDeptName, tier: document.getElementById('newDeptTier').value, stockUse: document.getElementById('newDeptStock').checked });
+    state.departments = r.departments;
+    fillUserDepartments();
+    const sel = document.getElementById('userDept');
+    sel.value = r.name; closeNewDept();
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+    toast(r.name + ' added to the departments.');
+  } catch (e) { err.textContent = e.message; } finally { clearBtnLoading(btn, 'Add department'); }
+}
+
 function renderUsersPage() {
   // Rendered from the access data when it's there; on the first paint it
   // may not be yet, so the table falls back to the plain user rows and is
   // repainted by ensureAccessControl below.
   ensureAccessControl();
-  document.getElementById('userDept').innerHTML = '<option value="">No department</option>' + state.departments.map(function (d) { return '<option value="' + escapeHtml(d.name) + '">' + escapeHtml(d.name) + '</option>'; }).join('');
+  fillUserDepartments();
   const q = state.userSearch.toLowerCase(); let rows = state.users;
   if (q) rows = rows.filter(function (u) { return (u.Name || '').toLowerCase().indexOf(q) > -1 || (u.Username || '').toLowerCase().indexOf(q) > -1; });
   const body = document.getElementById('usersTableBody');
@@ -11216,6 +11258,7 @@ function openUserModal(username) {
   document.getElementById('userRole').value = isEdit ? user.Role : 'Supervisor'; document.getElementById('userDept').value = isEdit ? (user.Department || '') : '';
   document.getElementById('userEmail').value = isEdit ? (user.Email || '') : ''; document.getElementById('userPhone').value = isEdit ? (user.Phone || '') : '';
   renderUserAccess(isEdit ? username : null);
+  closeNewDept();
   document.getElementById('userAddNote').classList.toggle('hidden', isEdit); document.getElementById('userResendBtn').classList.toggle('hidden', !isEdit);
   document.getElementById('userTestMailBtn').classList.toggle('hidden', !isEdit);
   document.getElementById('userSubmit').textContent = isEdit ? 'Save changes' : 'Add person'; document.getElementById('userError').textContent = '';
@@ -11226,7 +11269,9 @@ function openUserModal(username) {
 function closeUserModal() { document.getElementById('userModal').classList.add('hidden'); activeUserMode = null; }
 async function handleUserSubmit(e) {
   e.preventDefault(); const errEl = document.getElementById('userError'); const btn = document.getElementById('userSubmit');
-  errEl.textContent = ''; setBtnLoading(btn, activeUserMode === 'add' ? 'Adding…' : 'Saving…');
+  errEl.textContent = '';
+  if (newDeptName) { errEl.textContent = 'Add the new department “' + newDeptName + '” first, or cancel it.'; return; }
+  setBtnLoading(btn, activeUserMode === 'add' ? 'Adding…' : 'Saving…');
   if (document.getElementById('userRole').value === '__new__' && !chosenRole()) {
     errEl.textContent = 'Name the new role, or pick one from the list.';
     clearBtnLoading(btn, activeUserMode === 'add' ? 'Add person' : 'Save changes');
@@ -14417,6 +14462,9 @@ function wireStaticEvents() {
   });
   document.getElementById('userRoleNew').addEventListener('input', refreshAccessPreview);
   document.getElementById('userDept').addEventListener('change', refreshAccessPreview);
+  document.getElementById('userDept').addEventListener('combo-new', function (e) { openNewDept(e.detail.text); });
+  document.getElementById('newDeptAdd').addEventListener('click', addNewDept);
+  document.getElementById('newDeptCancel').addEventListener('click', closeNewDept);
   document.getElementById('fixCloseBtn').addEventListener('click', closeFixModal);
   document.getElementById('fixCancelBtn').addEventListener('click', closeFixModal);
   document.getElementById('fixSaveBtn').addEventListener('click', saveFix);
